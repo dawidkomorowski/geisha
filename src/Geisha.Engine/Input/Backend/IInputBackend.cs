@@ -10,8 +10,6 @@
 public interface IInputBackend
 {
     // TODO: Add documentation.
-    // TODO: Allow to control from input system.
-    // TODO: Should it be part of engine configuration?
     bool UseDefaultDeadZones { get; set; }
 
     // TODO: HardwareInput type is getting bigger with each new device being supported and the current implementation allocates per frame.

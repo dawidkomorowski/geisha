@@ -95,6 +95,22 @@ public class InputSystemTests
         _inputBackend.Configure().GetControllerState(ControllerIndex.Four).Returns(hardwareInput.Controller4);
     }
 
+    [Test]
+    public void UseDefaultDeadZones_ShouldUpdateInputBackend()
+    {
+        // Arrange
+        _inputBackend.UseDefaultDeadZones = true;
+
+        // Act & Assert 1
+        Assert.That(_inputSystem.UseDefaultDeadZones, Is.True);
+
+        // Act 2
+        _inputSystem.UseDefaultDeadZones = false;
+
+        // Assert 2
+        Assert.That(_inputBackend.UseDefaultDeadZones, Is.False);
+    }
+
     #region Common test cases
 
     [TestCase(false, false, 0)]

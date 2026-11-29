@@ -20,6 +20,12 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
 
     #region Implementation of IInputSystem
 
+    public bool UseDefaultDeadZones
+    {
+        get => _inputBackend.UseDefaultDeadZones;
+        set => _inputBackend.UseDefaultDeadZones = value;
+    }
+
     public ControllerState GetControllerState(ControllerIndex controllerIndex) => _inputBackend.GetControllerState(controllerIndex);
 
     public void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration) =>
