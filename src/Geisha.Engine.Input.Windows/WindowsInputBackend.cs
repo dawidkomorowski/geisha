@@ -34,6 +34,10 @@ public sealed class WindowsInputBackend : IInputBackend
     }
 
     // TODO: Add documentation.
+    // TODO: What should be a default value? True makes sense if by default the engine should have reasonable controller handling.
+    public bool UseDefaultDeadZones { get; set; } = true;
+
+    // TODO: Add documentation.
     public KeyboardInput GetKeyboardInput()
     {
         NativeKeyboard.SetBuilderToCurrentState(_keyboardInputBuilder);
@@ -71,7 +75,7 @@ public sealed class WindowsInputBackend : IInputBackend
     }
 
     // TODO: Add documentation.
-    public ControllerState GetControllerState(ControllerIndex controllerIndex) => XInputController.GetState(controllerIndex);
+    public ControllerState GetControllerState(ControllerIndex controllerIndex) => XInputController.GetState(controllerIndex, UseDefaultDeadZones);
 
     // TODO: Add documentation.
     public void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration) => XInputController.SetVibration(controllerIndex, vibration);

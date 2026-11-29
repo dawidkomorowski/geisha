@@ -49,7 +49,7 @@ internal static class XInputController
         _ => throw new ArgumentOutOfRangeException(nameof(controllerIndex), controllerIndex, null)
     };
 
-    public static ControllerState GetState(ControllerIndex controllerIndex)
+    public static ControllerState GetState(ControllerIndex controllerIndex, bool useDefaultDeadZones)
     {
         var controllerContext = GetControllerContext(controllerIndex);
 
@@ -65,8 +65,15 @@ internal static class XInputController
         var isConnected = controllerContext.Controller.GetState(out var xInputState);
         controllerContext.UpdateConnectionStatus(isConnected);
 
-        var leftTriggerNormalized = NormalizeXInputTrigger(xInputState.Gamepad.LeftTrigger);
-        var rightTriggerNormalized = NormalizeXInputTrigger(xInputState.Gamepad.RightTrigger);
+        byte triggerThreshold = 0;
+
+        if (useDefaultDeadZones)
+        {
+            triggerThreshold = Gamepad.TriggerThreshold;
+        }
+
+        var leftTriggerNormalized = NormalizeXInputTrigger(xInputState.Gamepad.LeftTrigger, triggerThreshold);
+        var rightTriggerNormalized = NormalizeXInputTrigger(xInputState.Gamepad.RightTrigger, triggerThreshold);
 
         var leftThumbXNormalized = NormalizeXInputThumb(xInputState.Gamepad.LeftThumbX);
         var leftThumbYNormalized = NormalizeXInputThumb(xInputState.Gamepad.LeftThumbY);
@@ -121,7 +128,8 @@ internal static class XInputController
         }
     }
 
-    private static double NormalizeXInputTrigger(byte value) => (double)value / byte.MaxValue;
+    private static double NormalizeXInputTrigger(byte value, byte threshold) =>
+        value <= threshold ? 0 : (double)(value - threshold) / (byte.MaxValue - threshold);
 
     private static double NormalizeXInputThumb(short value) => value >= 0 ? (double)value / short.MaxValue : (double)value / -short.MinValue;
 

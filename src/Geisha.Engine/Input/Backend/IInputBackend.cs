@@ -9,6 +9,11 @@
 /// </remarks>
 public interface IInputBackend
 {
+    // TODO: Add documentation.
+    // TODO: Allow to control from input system.
+    // TODO: Should it be part of engine configuration?
+    bool UseDefaultDeadZones { get; set; }
+
     // TODO: HardwareInput type is getting bigger with each new device being supported and the current implementation allocates per frame.
     //       If the HardwareInput is meant to nicely hold snapshot of direct input state of all devices for InputComponents then maybe it should
     //       be managed by Input System - Input System performs pooling of HardwareInput or explicitly mutates single instance (???) and it calls
