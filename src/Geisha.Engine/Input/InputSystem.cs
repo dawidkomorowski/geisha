@@ -93,10 +93,10 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
 
     #endregion
 
-    private static double BoolToDouble(bool b)
-    {
-        return b ? 1 : 0;
-    }
+    private static double ActionStateToAxisState(bool actionState) => actionState ? 1 : 0;
+
+    private static bool AxisStateToActionState(double axisState, double threshold) =>
+        double.IsNegative(threshold) ? axisState <= threshold : axisState >= threshold;
 
     #region Action mapping handling
 
@@ -172,10 +172,26 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
                 };
             case InputSource.InputKind.ControllerButton:
+            {
                 var (index, button) = inputSource.AsControllerButton();
                 return hardwareInput.GetControllerState(index)[button];
-            case InputSource.InputKind.MouseAxis:
+            }
             case InputSource.InputKind.ControllerAxis:
+            {
+                var (index, axis) = inputSource.AsControllerAxis();
+                var controllerState = hardwareInput.GetControllerState(index);
+                return axis switch
+                {
+                    ControllerAxis.LeftThumbX => AxisStateToActionState(controllerState.LeftThumb.X, hardwareAction.Threshold),
+                    ControllerAxis.LeftThumbY => AxisStateToActionState(controllerState.LeftThumb.Y, hardwareAction.Threshold),
+                    ControllerAxis.RightThumbX => AxisStateToActionState(controllerState.RightThumb.X, hardwareAction.Threshold),
+                    ControllerAxis.RightThumbY => AxisStateToActionState(controllerState.RightThumb.Y, hardwareAction.Threshold),
+                    ControllerAxis.LeftTrigger => AxisStateToActionState(controllerState.LeftTrigger, hardwareAction.Threshold),
+                    ControllerAxis.RightTrigger => AxisStateToActionState(controllerState.RightTrigger, hardwareAction.Threshold),
+                    _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
+                };
+            }
+            case InputSource.InputKind.MouseAxis:
             default:
                 throw new InvalidOperationException($"Unexpected {nameof(InputSource.InputKind)}: {inputSource.Kind}");
         }
@@ -217,7 +233,7 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
         switch (inputSource.Kind)
         {
             case InputSource.InputKind.KeyboardKey:
-                return BoolToDouble(hardwareInput.KeyboardInput[inputSource.AsKeyboardKey()]);
+                return ActionStateToAxisState(hardwareInput.KeyboardInput[inputSource.AsKeyboardKey()]);
             case InputSource.InputKind.MouseAxis:
                 return inputSource.AsMouseAxis() switch
                 {

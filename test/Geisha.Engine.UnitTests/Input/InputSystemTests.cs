@@ -725,11 +725,11 @@ public class InputSystemTests
     [TestCase(true, true, true, true, true, true, true)]
     [TestCase(true, false, true, false, true, false, true)]
     [TestCase(false, true, false, true, false, true, true)]
-    public void ProcessInput_Controller_ShouldSetActionStatesAccordingToControllerStateAndInputMapping(bool dPadRight, bool dPadLeft, bool dPadUp,
+    public void ProcessInput_Controller_ShouldSetActionStatesAccordingToControllerButtonStateAndInputMapping(bool dPadRight, bool dPadLeft, bool dPadUp,
         bool buttonA, bool expectedRight, bool expectedLeft, bool expectedJump)
     {
         // Arrange
-        _inputScene.AddInputWithControllerActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
+        _inputScene.AddInputWithControllerButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
 
         var buttons = ControllerButtons.None;
         buttons |= dPadRight ? ControllerButtons.DPadRight : ControllerButtons.None;
@@ -754,15 +754,52 @@ public class InputSystemTests
         Assert.That(inputComponent.GetActionState(jump.ActionName), Is.EqualTo(expectedJump));
     }
 
+    [TestCase(0, 0, 0, false, false, false)]
+    [TestCase(0.49, 0.49, 0.49, false, false, false)]
+    [TestCase(-0.49, -0.49, 0, false, false, false)]
+    [TestCase(0.5, 0, 0, true, false, false)]
+    [TestCase(1, 0, 0, true, false, false)]
+    [TestCase(-0.5, 0, 0, false, true, false)]
+    [TestCase(-1, 0, 0, false, true, false)]
+    [TestCase(0, 0.5, 0, false, false, true)]
+    [TestCase(0, 1, 0, false, false, true)]
+    [TestCase(0, 0, 0.5, false, false, true)]
+    [TestCase(0, 0, 1, false, false, true)]
+    [TestCase(1, 0, 1, true, false, true)]
+    [TestCase(0.5, 0.5, 0, true, false, true)]
+    public void ProcessInput_Controller_ShouldSetActionStatesAccordingToControllerAxisStateAndInputMapping(double xPos, double yPos, double trigger,
+        bool expectedRight, bool expectedLeft, bool expectedJump)
+    {
+        // Arrange
+        _inputScene.AddInputWithControllerAxisActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
+
+        var controllerState = new ControllerState
+        {
+            Index = ControllerIndex.One,
+            LeftThumb = new Vector2(xPos, yPos),
+            RightTrigger = trigger
+        };
+
+        MockControllerState(ControllerIndex.One, controllerState);
+
+        // Act
+        _inputSystem.ProcessInput();
+
+        // Assert
+        Assert.That(inputComponent.GetActionState(moveRight.ActionName), Is.EqualTo(expectedRight));
+        Assert.That(inputComponent.GetActionState(moveLeft.ActionName), Is.EqualTo(expectedLeft));
+        Assert.That(inputComponent.GetActionState(jump.ActionName), Is.EqualTo(expectedJump));
+    }
+
 
     [TestCase(0, 0, 0, 0)]
     [TestCase(0.5, 0.7, 0.5, 0.7)]
     [TestCase(-0.5, -0.7, -0.5, -0.7)]
-    public void ProcessInput_Controller_ShouldSetAxisStatesAccordingToControllerStateAndInputMapping(double xPos, double yPos, double expectedLookRight,
+    public void ProcessInput_Controller_ShouldSetAxisStatesAccordingToControllerAxisStateAndInputMapping(double xPos, double yPos, double expectedLookRight,
         double expectedLookUp)
     {
         // Arrange
-        _inputScene.AddInputWithControllerAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
+        _inputScene.AddInputWithControllerAxisAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
 
         var controllerState = new ControllerState
         {
@@ -788,7 +825,7 @@ public class InputSystemTests
         bool dPadUp, bool buttonA, int expectedRightCount, int expectedLeftCount, int expectedJumpCount)
     {
         // Arrange
-        _inputScene.AddInputWithControllerActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
+        _inputScene.AddInputWithControllerButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
 
         var moveRightCallCounter = 0;
         var moveLeftCallCounter = 0;
@@ -832,7 +869,7 @@ public class InputSystemTests
         double expectedLookUp)
     {
         // Arrange
-        _inputScene.AddInputWithControllerAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
+        _inputScene.AddInputWithControllerAxisAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
 
         var lookRightCallCounter = 0;
         var lookUpCallCounter = 0;
@@ -988,7 +1025,7 @@ public class InputSystemTests
             inputComponent.InputMapping = inputMapping;
         }
 
-        public void AddInputWithControllerActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
+        public void AddInputWithControllerButtonActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
             out ActionMapping jump)
         {
             var inputMapping = InputMapping
@@ -1008,7 +1045,27 @@ public class InputSystemTests
             inputComponent.InputMapping = inputMapping;
         }
 
-        public void AddInputWithControllerAxisMapping(out InputComponent inputComponent, out AxisMapping lookRight, out AxisMapping lookUp)
+        public void AddInputWithControllerAxisActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
+            out ActionMapping jump)
+        {
+            var inputMapping = InputMapping
+                .CreateBuilder()
+                .MapAction(nameof(moveRight), ControllerIndex.One, ControllerAxis.LeftThumbX, 0.5)
+                .MapAction(nameof(moveLeft), ControllerIndex.One, ControllerAxis.LeftThumbX, -0.5)
+                .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.LeftThumbY, 0.5)
+                .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.RightTrigger, 0.5)
+                .Build();
+
+            moveRight = GetActionMapping(inputMapping, nameof(moveRight));
+            moveLeft = GetActionMapping(inputMapping, nameof(moveLeft));
+            jump = GetActionMapping(inputMapping, nameof(jump));
+
+            var entity = Scene.CreateEntity();
+            inputComponent = entity.CreateComponent<InputComponent>();
+            inputComponent.InputMapping = inputMapping;
+        }
+
+        public void AddInputWithControllerAxisAxisMapping(out InputComponent inputComponent, out AxisMapping lookRight, out AxisMapping lookUp)
         {
             var inputMapping = InputMapping
                 .CreateBuilder()
