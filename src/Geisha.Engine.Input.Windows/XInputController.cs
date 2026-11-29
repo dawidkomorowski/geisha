@@ -8,6 +8,8 @@ namespace Geisha.Engine.Input.Windows;
 
 internal static class XInputController
 {
+    public static void Enable(bool value) => Controller.SetReporting(value);
+
     private sealed class ControllerContext
     {
         private static readonly TimeSpan ReconnectInterval = TimeSpan.FromSeconds(2);
@@ -33,7 +35,6 @@ internal static class XInputController
             }
         }
     }
-
 
     private static readonly ControllerContext Controller1 = new(UserIndex.One);
     private static readonly ControllerContext Controller2 = new(UserIndex.Two);

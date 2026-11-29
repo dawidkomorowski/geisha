@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using Geisha.Engine.Core.Math;
 using Geisha.Engine.Input.Backend;
@@ -31,6 +32,8 @@ public sealed class WindowsInputBackend : IInputBackend
         _form.MouseUp += FormOnMouseUp;
         _form.MouseMove += FormOnMouseMove;
         _form.MouseWheel += FormOnMouseWheel;
+        _form.LostFocus += FormOnLostFocus;
+        _form.GotFocus += FormOnGotFocus;
     }
 
     // TODO: Add documentation.
@@ -155,6 +158,16 @@ public sealed class WindowsInputBackend : IInputBackend
     private void FormOnMouseWheel(object? sender, MouseEventArgs e)
     {
         _mouseInputBuilder.ScrollDelta = e.Delta;
+    }
+
+    private static void FormOnLostFocus(object? sender, EventArgs e)
+    {
+        XInputController.Enable(false);
+    }
+
+    private static void FormOnGotFocus(object? sender, EventArgs e)
+    {
+        XInputController.Enable(true);
     }
 
     #endregion
