@@ -6,7 +6,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Description>$(Geisha_DescriptionPrefix) This package provides implementation of input backend for Windows using WinForms and Win32.</Description>
+    <Description>$(Geisha_DescriptionPrefix) This package provides implementation of input backend for Windows using WinForms, Win32 and XInput.</Description>
   </PropertyGroup>
 
   <ItemGroup>

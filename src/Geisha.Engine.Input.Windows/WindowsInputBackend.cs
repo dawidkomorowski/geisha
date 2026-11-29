@@ -7,7 +7,7 @@ using Geisha.Engine.Input.Backend;
 namespace Geisha.Engine.Input.Windows;
 
 /// <summary>
-///     Input backend implementation for Windows. This implementation depends on WinForms, Win32, XInput.
+///     Input backend implementation for Windows. This implementation depends on WinForms, Win32 and XInput.
 /// </summary>
 public sealed class WindowsInputBackend : IInputBackend
 {
