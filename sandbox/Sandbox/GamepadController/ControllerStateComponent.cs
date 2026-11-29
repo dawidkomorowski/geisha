@@ -22,7 +22,8 @@ internal sealed class ControllerStateComponent : BehaviorComponent
     {
         InputSystem,
         InputComponent,
-        InputMapping
+        InputMapping,
+        InputMappingAxisToAction
     }
 
     private ControllerInputSource _controllerInputSource = ControllerInputSource.InputSystem;
@@ -74,26 +75,36 @@ internal sealed class ControllerStateComponent : BehaviorComponent
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction("ToggleVibration", Key.M)
             .MapAction("ToggleInputSource", Key.I)
-            .MapAction("ControllerButton.A", ControllerIndex.One, ControllerButton.A)
-            .MapAction("ControllerButton.B", ControllerIndex.One, ControllerButton.B)
-            .MapAction("ControllerButton.X", ControllerIndex.One, ControllerButton.X)
-            .MapAction("ControllerButton.Y", ControllerIndex.One, ControllerButton.Y)
-            .MapAction("ControllerButton.DPadUp", ControllerIndex.One, ControllerButton.DPadUp)
-            .MapAction("ControllerButton.DPadDown", ControllerIndex.One, ControllerButton.DPadDown)
-            .MapAction("ControllerButton.DPadLeft", ControllerIndex.One, ControllerButton.DPadLeft)
-            .MapAction("ControllerButton.DPadRight", ControllerIndex.One, ControllerButton.DPadRight)
-            .MapAction("ControllerButton.Start", ControllerIndex.One, ControllerButton.Start)
-            .MapAction("ControllerButton.Back", ControllerIndex.One, ControllerButton.Back)
-            .MapAction("ControllerButton.LeftThumb", ControllerIndex.One, ControllerButton.LeftThumb)
-            .MapAction("ControllerButton.RightThumb", ControllerIndex.One, ControllerButton.RightThumb)
-            .MapAction("ControllerButton.LeftShoulder", ControllerIndex.One, ControllerButton.LeftShoulder)
-            .MapAction("ControllerButton.RightShoulder", ControllerIndex.One, ControllerButton.RightShoulder)
-            .MapAxis("ControllerAxis.LeftThumbX", ControllerIndex.One, ControllerAxis.LeftThumbX, 1d)
-            .MapAxis("ControllerAxis.LeftThumbY", ControllerIndex.One, ControllerAxis.LeftThumbY, 1d)
-            .MapAxis("ControllerAxis.RightThumbX", ControllerIndex.One, ControllerAxis.RightThumbX, 1d)
-            .MapAxis("ControllerAxis.RightThumbY", ControllerIndex.One, ControllerAxis.RightThumbY, 1d)
-            .MapAxis("ControllerAxis.LeftTrigger", ControllerIndex.One, ControllerAxis.LeftTrigger, 1d)
-            .MapAxis("ControllerAxis.RightTrigger", ControllerIndex.One, ControllerAxis.RightTrigger, 1d)
+            .MapAction("Action.ControllerButton.A", ControllerIndex.One, ControllerButton.A)
+            .MapAction("Action.ControllerButton.B", ControllerIndex.One, ControllerButton.B)
+            .MapAction("Action.ControllerButton.X", ControllerIndex.One, ControllerButton.X)
+            .MapAction("Action.ControllerButton.Y", ControllerIndex.One, ControllerButton.Y)
+            .MapAction("Action.ControllerButton.DPadUp", ControllerIndex.One, ControllerButton.DPadUp)
+            .MapAction("Action.ControllerButton.DPadDown", ControllerIndex.One, ControllerButton.DPadDown)
+            .MapAction("Action.ControllerButton.DPadLeft", ControllerIndex.One, ControllerButton.DPadLeft)
+            .MapAction("Action.ControllerButton.DPadRight", ControllerIndex.One, ControllerButton.DPadRight)
+            .MapAction("Action.ControllerButton.Start", ControllerIndex.One, ControllerButton.Start)
+            .MapAction("Action.ControllerButton.Back", ControllerIndex.One, ControllerButton.Back)
+            .MapAction("Action.ControllerButton.LeftThumb", ControllerIndex.One, ControllerButton.LeftThumb)
+            .MapAction("Action.ControllerButton.RightThumb", ControllerIndex.One, ControllerButton.RightThumb)
+            .MapAction("Action.ControllerButton.LeftShoulder", ControllerIndex.One, ControllerButton.LeftShoulder)
+            .MapAction("Action.ControllerButton.RightShoulder", ControllerIndex.One, ControllerButton.RightShoulder)
+            .MapAxis("Axis.ControllerAxis.LeftThumbX", ControllerIndex.One, ControllerAxis.LeftThumbX, 1d)
+            .MapAxis("Axis.ControllerAxis.LeftThumbY", ControllerIndex.One, ControllerAxis.LeftThumbY, 1d)
+            .MapAxis("Axis.ControllerAxis.RightThumbX", ControllerIndex.One, ControllerAxis.RightThumbX, 1d)
+            .MapAxis("Axis.ControllerAxis.RightThumbY", ControllerIndex.One, ControllerAxis.RightThumbY, 1d)
+            .MapAxis("Axis.ControllerAxis.LeftTrigger", ControllerIndex.One, ControllerAxis.LeftTrigger, 1d)
+            .MapAxis("Axis.ControllerAxis.RightTrigger", ControllerIndex.One, ControllerAxis.RightTrigger, 1d)
+            .MapAction("Action.ControllerAxis.LeftThumbX.Right", ControllerIndex.One, ControllerAxis.LeftThumbX, 0.5)
+            .MapAction("Action.ControllerAxis.LeftThumbX.Left", ControllerIndex.One, ControllerAxis.LeftThumbX, -0.5)
+            .MapAction("Action.ControllerAxis.LeftThumbY.Up", ControllerIndex.One, ControllerAxis.LeftThumbY, 0.5)
+            .MapAction("Action.ControllerAxis.LeftThumbY.Down", ControllerIndex.One, ControllerAxis.LeftThumbY, -0.5)
+            .MapAction("Action.ControllerAxis.RightThumbX.Right", ControllerIndex.One, ControllerAxis.RightThumbX, 0.5)
+            .MapAction("Action.ControllerAxis.RightThumbX.Left", ControllerIndex.One, ControllerAxis.RightThumbX, -0.5)
+            .MapAction("Action.ControllerAxis.RightThumbY.Up", ControllerIndex.One, ControllerAxis.RightThumbY, 0.5)
+            .MapAction("Action.ControllerAxis.RightThumbY.Down", ControllerIndex.One, ControllerAxis.RightThumbY, -0.5)
+            .MapAction("Action.ControllerAxis.LeftTrigger", ControllerIndex.One, ControllerAxis.LeftTrigger, 0.5)
+            .MapAction("Action.ControllerAxis.RightTrigger", ControllerIndex.One, ControllerAxis.RightTrigger, 0.5)
             .Build();
         _inputComponent.BindAction("ToggleVibration", () => { _vibrationEnabled = !_vibrationEnabled; });
         _inputComponent.BindAction("ToggleInputSource", () =>
@@ -102,7 +113,8 @@ internal sealed class ControllerStateComponent : BehaviorComponent
             {
                 ControllerInputSource.InputSystem => ControllerInputSource.InputComponent,
                 ControllerInputSource.InputComponent => ControllerInputSource.InputMapping,
-                ControllerInputSource.InputMapping => ControllerInputSource.InputSystem,
+                ControllerInputSource.InputMapping => ControllerInputSource.InputMappingAxisToAction,
+                ControllerInputSource.InputMappingAxisToAction => ControllerInputSource.InputSystem,
                 _ => throw new InvalidOperationException("Invalid controller input source.")
             };
         });
@@ -149,7 +161,8 @@ internal sealed class ControllerStateComponent : BehaviorComponent
         {
             ControllerInputSource.InputSystem => _inputSystem.GetControllerState(ControllerIndex.One),
             ControllerInputSource.InputComponent => _inputComponent.HardwareInput.Controller1,
-            ControllerInputSource.InputMapping => GetControllerStateFromMappedInput(_inputComponent),
+            ControllerInputSource.InputMapping => GetControllerStateFromMappedInput(_inputComponent, false),
+            ControllerInputSource.InputMappingAxisToAction => GetControllerStateFromMappedInput(_inputComponent, true),
             _ => throw new InvalidOperationException("Invalid controller input source.")
         };
 
@@ -233,23 +246,23 @@ internal sealed class ControllerStateComponent : BehaviorComponent
         }
     }
 
-    private static ControllerState GetControllerStateFromMappedInput(InputComponent inputComponent)
+    private static ControllerState GetControllerStateFromMappedInput(InputComponent inputComponent, bool axisToAction)
     {
         var buttons = ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.A") ? ControllerButtons.A : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.B") ? ControllerButtons.B : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.X") ? ControllerButtons.X : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.Y") ? ControllerButtons.Y : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.DPadUp") ? ControllerButtons.DPadUp : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.DPadDown") ? ControllerButtons.DPadDown : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.DPadLeft") ? ControllerButtons.DPadLeft : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.DPadRight") ? ControllerButtons.DPadRight : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.Start") ? ControllerButtons.Start : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.Back") ? ControllerButtons.Back : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.LeftThumb") ? ControllerButtons.LeftThumb : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.RightThumb") ? ControllerButtons.RightThumb : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.LeftShoulder") ? ControllerButtons.LeftShoulder : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("ControllerButton.RightShoulder") ? ControllerButtons.RightShoulder : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.A") ? ControllerButtons.A : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.B") ? ControllerButtons.B : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.X") ? ControllerButtons.X : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.Y") ? ControllerButtons.Y : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadUp") ? ControllerButtons.DPadUp : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadDown") ? ControllerButtons.DPadDown : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadLeft") ? ControllerButtons.DPadLeft : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadRight") ? ControllerButtons.DPadRight : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.Start") ? ControllerButtons.Start : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.Back") ? ControllerButtons.Back : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.LeftThumb") ? ControllerButtons.LeftThumb : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.RightThumb") ? ControllerButtons.RightThumb : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.LeftShoulder") ? ControllerButtons.LeftShoulder : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.RightShoulder") ? ControllerButtons.RightShoulder : ControllerButtons.None;
 
         return new ControllerState
         {
@@ -257,10 +270,46 @@ internal sealed class ControllerStateComponent : BehaviorComponent
             PacketNumber = inputComponent.HardwareInput.Controller1.PacketNumber,
             IsConnected = inputComponent.HardwareInput.Controller1.IsConnected,
             Buttons = buttons,
-            LeftThumb = new Vector2(inputComponent.GetAxisState("ControllerAxis.LeftThumbX"), inputComponent.GetAxisState("ControllerAxis.LeftThumbY")),
-            RightThumb = new Vector2(inputComponent.GetAxisState("ControllerAxis.RightThumbX"), inputComponent.GetAxisState("ControllerAxis.RightThumbY")),
-            LeftTrigger = inputComponent.GetAxisState("ControllerAxis.LeftTrigger"),
-            RightTrigger = inputComponent.GetAxisState("ControllerAxis.RightTrigger")
+            LeftThumb = axisToAction
+                ? new Vector2(
+                    inputComponent.GetActionState("Action.ControllerAxis.LeftThumbX.Right")
+                        ? 1
+                        : inputComponent.GetActionState("Action.ControllerAxis.LeftThumbX.Left")
+                            ? -1
+                            : 0,
+                    inputComponent.GetActionState("Action.ControllerAxis.LeftThumbY.Up")
+                        ? 1
+                        : inputComponent.GetActionState("Action.ControllerAxis.LeftThumbY.Down")
+                            ? -1
+                            : 0
+                ).Unit
+                : new Vector2(
+                    inputComponent.GetAxisState("Axis.ControllerAxis.LeftThumbX"),
+                    inputComponent.GetAxisState("Axis.ControllerAxis.LeftThumbY")
+                ),
+            RightThumb = axisToAction
+                ? new Vector2(
+                    inputComponent.GetActionState("Action.ControllerAxis.RightThumbX.Right")
+                        ? 1
+                        : inputComponent.GetActionState("Action.ControllerAxis.RightThumbX.Left")
+                            ? -1
+                            : 0,
+                    inputComponent.GetActionState("Action.ControllerAxis.RightThumbY.Up")
+                        ? 1
+                        : inputComponent.GetActionState("Action.ControllerAxis.RightThumbY.Down")
+                            ? -1
+                            : 0
+                ).Unit
+                : new Vector2(
+                    inputComponent.GetAxisState("Axis.ControllerAxis.RightThumbX"),
+                    inputComponent.GetAxisState("Axis.ControllerAxis.RightThumbY")
+                ),
+            LeftTrigger = axisToAction
+                ? inputComponent.GetActionState("Action.ControllerAxis.LeftTrigger") ? 1 : 0
+                : inputComponent.GetAxisState("Axis.ControllerAxis.LeftTrigger"),
+            RightTrigger = axisToAction
+                ? inputComponent.GetActionState("Action.ControllerAxis.RightTrigger") ? 1 : 0
+                : inputComponent.GetAxisState("Axis.ControllerAxis.RightTrigger")
         };
     }
 }
