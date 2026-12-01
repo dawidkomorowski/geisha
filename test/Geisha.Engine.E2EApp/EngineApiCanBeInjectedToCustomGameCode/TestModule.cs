@@ -1,12 +1,11 @@
-namespace Geisha.Engine.E2EApp.EngineApiCanBeInjectedToCustomGameCode
+namespace Geisha.Engine.E2EApp.EngineApiCanBeInjectedToCustomGameCode;
+
+internal static class TestModule
 {
-    internal static class TestModule
+    public static void RegisterComponents(IComponentsRegistry componentsRegistry)
     {
-        public static void RegisterComponents(IComponentsRegistry componentsRegistry)
-        {
-            componentsRegistry.RegisterSceneBehaviorFactory<TestSceneBehaviorFactory>();
-            componentsRegistry.RegisterComponentFactory<TestComponentFactory>();
-            componentsRegistry.RegisterSystem<TestSystem>();
-        }
+        componentsRegistry.RegisterSceneBehaviorFactory<TestSceneBehaviorFactory>();
+        componentsRegistry.RegisterComponentFactory<TestComponentFactory>();
+        componentsRegistry.RegisterSystem<TestSystem>();
     }
 }

@@ -5,6 +5,7 @@ using Geisha.Engine.Core.Coroutines;
 using Geisha.Engine.Core.Diagnostics;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Core.SceneModel.Serialization;
+using Geisha.Engine.Input;
 using Geisha.Engine.Physics.Systems;
 using Geisha.Engine.Rendering.Systems;
 
@@ -25,6 +26,7 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
     private readonly IPhysicsSystem _physicsSystem;
     private readonly ITimeSystem _timeSystem;
     private readonly IRenderingSystem _renderingSystem;
+    private readonly IInputSystem _inputSystem;
 
     public TestSceneBehaviorFactory
     (
@@ -38,7 +40,9 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
         ICoroutineSystem coroutineSystem,
         IPhysicsSystem physicsSystem,
         ITimeSystem timeSystem,
-        IRenderingSystem renderingSystem)
+        IRenderingSystem renderingSystem,
+        IInputSystem inputSystem
+    )
     {
         _audioBackend = audioBackend;
         _engineManager = engineManager;
@@ -51,6 +55,7 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
         _physicsSystem = physicsSystem;
         _timeSystem = timeSystem;
         _renderingSystem = renderingSystem;
+        _inputSystem = inputSystem;
     }
 
     public string BehaviorName => SceneBehaviorName;
@@ -68,7 +73,8 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
             _coroutineSystem,
             _physicsSystem,
             _timeSystem,
-            _renderingSystem
+            _renderingSystem,
+            _inputSystem
         );
 
     private sealed class TestSceneBehavior : SceneBehavior
@@ -84,6 +90,7 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
         private readonly IPhysicsSystem _physicsSystem;
         private readonly ITimeSystem _timeSystem;
         private readonly IRenderingSystem _renderingSystem;
+        private readonly IInputSystem _inputSystem;
 
         public TestSceneBehavior
         (
@@ -98,7 +105,9 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
             ICoroutineSystem coroutineSystem,
             IPhysicsSystem physicsSystem,
             ITimeSystem timeSystem,
-            IRenderingSystem renderingSystem) : base(scene)
+            IRenderingSystem renderingSystem,
+            IInputSystem inputSystem
+        ) : base(scene)
         {
             _audioBackend = audioBackend;
             _engineManager = engineManager;
@@ -111,6 +120,7 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
             _physicsSystem = physicsSystem;
             _timeSystem = timeSystem;
             _renderingSystem = renderingSystem;
+            _inputSystem = inputSystem;
         }
 
         public override string Name => SceneBehaviorName;
@@ -142,6 +152,8 @@ internal sealed class TestSceneBehaviorFactory : ISceneBehaviorFactory
                 "Engine API Injected Into SceneBehavior", _timeSystem.GetType().ToString());
             E2ETestApi.PublishMessage("CAEACD21-47B1-4A13-AC3B-60996483D771",
                 "Engine API Injected Into SceneBehavior", _renderingSystem.GetType().ToString());
+            E2ETestApi.PublishMessage("CDE2B910-DD4F-46D1-B356-41056272D873",
+                "Engine API Injected Into SceneBehavior", _inputSystem.GetType().ToString());
 
             Scene.CreateEntity().CreateComponent<TestComponent>();
         }
