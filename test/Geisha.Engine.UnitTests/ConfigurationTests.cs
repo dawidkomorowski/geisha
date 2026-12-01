@@ -39,6 +39,8 @@ public class ConfigurationTests
         Assert.That(actual.Core.StartUpScene, Is.EqualTo("Path to start up scene file"));
         Assert.That(actual.Core.StartUpSceneBehavior, Is.EqualTo("Name of scene behavior for empty start up scene"));
 
+        Assert.That(actual.Input.UseDefaultDeadZones, Is.False);
+
         Assert.That(actual.Physics.Substeps, Is.EqualTo(12));
         Assert.That(actual.Physics.VelocityIterations, Is.EqualTo(34));
         Assert.That(actual.Physics.PositionIterations, Is.EqualTo(56));
@@ -84,6 +86,10 @@ public class ConfigurationTests
                 ShowGameLoopStatistics = true,
                 StartUpScene = "Path to start up scene file",
                 StartUpSceneBehavior = "Name of scene behavior for empty start up scene"
+            },
+            Input = configuration.Input with
+            {
+                UseDefaultDeadZones = false
             },
             Physics = configuration.Physics with
             {

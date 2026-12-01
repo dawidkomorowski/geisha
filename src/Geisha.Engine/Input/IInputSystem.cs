@@ -4,7 +4,6 @@ namespace Geisha.Engine.Input;
 public interface IInputSystem
 {
     // TODO: Add documentation.
-    // TODO: Should it be part of engine configuration?
     bool UseDefaultDeadZones { get; set; }
 
     // TODO: Add documentation.

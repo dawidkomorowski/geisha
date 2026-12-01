@@ -21,6 +21,9 @@
     //"StartUpScene": ""
     "StartUpSceneBehavior": "GamepadControllerSandbox"
   },
+  "Input": {
+    "UseDefaultDeadZones": true
+  },
   "Physics": {
     "Substeps": 1,
     "VelocityIterations": 4,

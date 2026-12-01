@@ -7,6 +7,7 @@ using Geisha.Engine.Audio;
 using Geisha.Engine.Core;
 using Geisha.Engine.Core.Logging;
 using Geisha.Engine.Core.Math;
+using Geisha.Engine.Input;
 using Geisha.Engine.Physics;
 using Geisha.Engine.Rendering;
 using Geisha.Engine.Windowing;
@@ -22,6 +23,7 @@ public sealed record Configuration
     {
         Audio = new AudioConfiguration();
         Core = new CoreConfiguration();
+        Input = new InputConfiguration();
         Physics = new PhysicsConfiguration();
         Rendering = new RenderingConfiguration();
         Windowing = new WindowingConfiguration();
@@ -36,6 +38,9 @@ public sealed record Configuration
     ///     <see cref="CoreConfiguration" /> loaded from Core configuration section.
     /// </summary>
     public CoreConfiguration Core { get; init; }
+
+    // TODO: Add documentation.
+    public InputConfiguration Input { get; init; }
 
     /// <summary>
     ///     <see cref="PhysicsConfiguration" /> loaded from Physics configuration section.
@@ -112,6 +117,10 @@ public sealed record Configuration
         if (fileContent.Core?.StartUpSceneBehavior is not null)
             coreConfiguration = coreConfiguration with { StartUpSceneBehavior = fileContent.Core.StartUpSceneBehavior };
 
+        var inputConfiguration = new InputConfiguration();
+        if (fileContent.Input?.UseDefaultDeadZones is not null)
+            inputConfiguration = inputConfiguration with { UseDefaultDeadZones = fileContent.Input.UseDefaultDeadZones.Value };
+
         var physicsConfiguration = new PhysicsConfiguration();
         if (fileContent.Physics?.Substeps is not null)
             physicsConfiguration = physicsConfiguration with { Substeps = fileContent.Physics.Substeps.Value };
@@ -152,6 +161,7 @@ public sealed record Configuration
         {
             Audio = audioConfiguration,
             Core = coreConfiguration,
+            Input = inputConfiguration,
             Physics = physicsConfiguration,
             Rendering = renderingConfiguration,
             Windowing = windowingConfiguration
@@ -173,6 +183,7 @@ public sealed record Configuration
     {
         public AudioSection? Audio { get; init; }
         public CoreSection? Core { get; init; }
+        public InputSection? Input { get; init; }
         public PhysicsSection? Physics { get; init; }
         public RenderingSection? Rendering { get; init; }
         public WindowingSection? Windowing { get; init; }
@@ -208,6 +219,13 @@ public sealed record Configuration
         public bool? ShowTotalTime { get; init; }
         public string? StartUpScene { get; init; }
         public string? StartUpSceneBehavior { get; init; }
+    }
+
+    // ReSharper disable once ClassNeverInstantiated.Local
+    [SuppressMessage("ReSharper", "UnusedAutoPropertyAccessor.Local")]
+    private sealed record InputSection
+    {
+        public bool? UseDefaultDeadZones { get; init; }
     }
 
     // ReSharper disable once ClassNeverInstantiated.Local
