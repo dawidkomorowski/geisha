@@ -949,7 +949,45 @@ public class InputSystemTests
         Assert.That(lookUpState, Is.EqualTo(expectedLookUp));
     }
 
-    // TODO: Add tests covering different controller index.
+    [Test]
+    public void ProcessInput_Controller_ShouldRespectMappingForMultipleControllers()
+    {
+        // Arrange
+        var inputMapping = InputMapping
+            .CreateBuilder()
+            .MapAction("Controller1", ControllerIndex.One, ControllerButton.A)
+            .MapAction("Controller2", ControllerIndex.Two, ControllerButton.A)
+            .Build();
+
+        var inputComponent = _inputScene.AddInput();
+        inputComponent.InputMapping = inputMapping;
+
+        MockInput(new HardwareInput
+        {
+            Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.A },
+            Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.None }
+        });
+
+        // Act 1
+        _inputSystem.ProcessInput();
+
+        // Assert 1
+        Assert.That(inputComponent.GetActionState("Controller1"), Is.True);
+        Assert.That(inputComponent.GetActionState("Controller2"), Is.False);
+
+        // Act 2
+        MockInput(new HardwareInput
+        {
+            Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.None },
+            Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.A }
+        });
+
+        _inputSystem.ProcessInput();
+
+        // Assert 2
+        Assert.That(inputComponent.GetActionState("Controller1"), Is.False);
+        Assert.That(inputComponent.GetActionState("Controller2"), Is.True);
+    }
 
     #endregion
 
