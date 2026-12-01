@@ -11,6 +11,7 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
 {
     private readonly IInputBackend _inputBackend;
     private readonly List<InputComponent> _inputComponents = new();
+    private HardwareInput _hardwareInput = HardwareInput.Empty;
 
     public InputSystem(IInputBackend inputBackend)
     {
@@ -26,7 +27,9 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
         set => _inputBackend.UseDefaultDeadZones = value;
     }
 
-    public ControllerState GetControllerState(ControllerIndex controllerIndex) => _inputBackend.GetControllerState(controllerIndex);
+    public HardwareInput GetHardwareInput() => _hardwareInput;
+
+    public ControllerState GetControllerState(ControllerIndex controllerIndex) => _hardwareInput.GetControllerState(controllerIndex);
 
     public void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration) =>
         _inputBackend.SetControllerVibration(controllerIndex, vibration);
@@ -44,7 +47,7 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
         var controllerState3 = _inputBackend.GetControllerState(ControllerIndex.Three);
         var controllerState4 = _inputBackend.GetControllerState(ControllerIndex.Four);
 
-        var hardwareInput = new HardwareInput
+        _hardwareInput = new HardwareInput
         {
             KeyboardInput = keyboardInput,
             MouseInput = mouseInput,
@@ -58,7 +61,7 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
         {
             if (!inputComponent.Enabled) continue;
 
-            inputComponent.HardwareInput = hardwareInput;
+            inputComponent.HardwareInput = _hardwareInput;
 
             HandleActionMappings(inputComponent);
             HandleAxisMappings(inputComponent);

@@ -111,6 +111,30 @@ public class InputSystemTests
         Assert.That(_inputBackend.UseDefaultDeadZones, Is.False);
     }
 
+    [Test]
+    public void GetHardwareInput_ShouldReturnInputSnapshot()
+    {
+        // Arrange
+        var hardwareInput1 = new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Enter = true }.Build() };
+        var hardwareInput2 = new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Space = true }.Build() };
+
+        MockInput(hardwareInput1);
+
+        // Act
+        var actual1 = _inputSystem.GetHardwareInput();
+        _inputSystem.ProcessInput();
+        var actual2 = _inputSystem.GetHardwareInput();
+        MockInput(hardwareInput2);
+        var actual3 = _inputSystem.GetHardwareInput();
+
+        // Assert
+        Assert.That(actual1, Is.EqualTo(HardwareInput.Empty));
+        Assert.That(actual2.KeyboardInput.Enter, Is.True);
+        Assert.That(actual2.KeyboardInput.Space, Is.False);
+        Assert.That(actual3.KeyboardInput.Enter, Is.True);
+        Assert.That(actual3.KeyboardInput.Space, Is.False);
+    }
+
     #region Common test cases
 
     [TestCase(false, false, 0)]
@@ -703,21 +727,23 @@ public class InputSystemTests
     [TestCase(ControllerIndex.Two)]
     [TestCase(ControllerIndex.Three)]
     [TestCase(ControllerIndex.Four)]
-    public void GetControllerState_ShouldReturnInputBackendControllerState(ControllerIndex controllerIndex)
+    public void GetControllerState_ShouldReturnSnapshotOfControllerState(ControllerIndex controllerIndex)
     {
         // Arrange
-        var controllerState = new ControllerState
-        {
-            PacketNumber = 123
-        };
+        var controllerState1 = new ControllerState { PacketNumber = 123 };
+        var controllerState2 = new ControllerState { PacketNumber = 456 };
 
-        MockControllerState(controllerIndex, controllerState);
+        MockControllerState(controllerIndex, controllerState1);
 
         // Act
-        var actual = _inputSystem.GetControllerState(controllerIndex);
+        _inputSystem.ProcessInput();
+        var actual1 = _inputSystem.GetControllerState(controllerIndex);
+        MockControllerState(controllerIndex, controllerState2);
+        var actual2 = _inputSystem.GetControllerState(controllerIndex);
 
         // Assert
-        Assert.That(actual, Is.EqualTo(controllerState));
+        Assert.That(actual1, Is.EqualTo(controllerState1));
+        Assert.That(actual2, Is.EqualTo(controllerState1));
     }
 
     [Test]
