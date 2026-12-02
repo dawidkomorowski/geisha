@@ -37,6 +37,21 @@ public readonly record struct SerializableHardwareAction
     /// </summary>
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public MouseButton? MouseButton { get; init; }
+
+    // TODO: Add documentation.
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ControllerIndex? ControllerIndex { get; init; }
+
+    // TODO: Add documentation.
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ControllerButton? ControllerButton { get; init; }
+
+    // TODO: Add documentation.
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ControllerAxis? ControllerAxis { get; init; }
+
+    // TODO: Add documentation.
+    public double? Threshold { get; init; }
 }
 
 /// <summary>

@@ -39,7 +39,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
             {
                 switch (serializableHardwareAction)
                 {
-                    case { Key: not null, MouseButton: null }:
+                    case { Key: not null, MouseButton: null, ControllerIndex: null, ControllerButton: null, ControllerAxis: null }:
                     {
                         hardwareActions.Add(new HardwareAction
                         {
@@ -47,7 +47,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
-                    case { Key: null, MouseButton: not null }:
+                    case { Key: null, MouseButton: not null, ControllerIndex: null, ControllerButton: null, ControllerAxis: null }:
                     {
                         hardwareActions.Add(new HardwareAction
                         {
@@ -55,8 +55,31 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
+                    case { Key: null, MouseButton: null, ControllerIndex: not null, ControllerButton: not null, ControllerAxis: null }:
+                    {
+                        hardwareActions.Add(new HardwareAction
+                        {
+                            InputSource = InputSource.Create(
+                                serializableHardwareAction.ControllerIndex.Value,
+                                serializableHardwareAction.ControllerButton.Value
+                            )
+                        });
+                        break;
+                    }
+                    case { Key: null, MouseButton: null, ControllerIndex: not null, ControllerButton: null, ControllerAxis: not null }:
+                    {
+                        hardwareActions.Add(new HardwareAction
+                        {
+                            InputSource = InputSource.Create(
+                                serializableHardwareAction.ControllerIndex.Value,
+                                serializableHardwareAction.ControllerAxis.Value
+                            ),
+                            Threshold = serializableHardwareAction.Threshold ?? 0d
+                        });
+                        break;
+                    }
                     default:
-                        throw new InvalidOperationException("Hardware action must specify exactly one input device key or button.");
+                        throw new InvalidOperationException("Hardware action must specify exactly one input device key, button or axis.");
                 }
             }
 

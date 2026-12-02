@@ -58,7 +58,125 @@ public class InputMappingAssetLoaderTests
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies multiple input devices."),
+        ).SetName("Hardware action specifies multiple input devices [Key, MouseButton]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            Key = Key.Space,
+                            ControllerButton = ControllerButton.A
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies multiple input devices [Key, ControllerButton]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            Key = Key.Space,
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies multiple input devices [Key, ControllerAxis]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            MouseButton = MouseButton.Left,
+                            ControllerButton = ControllerButton.A
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies multiple input devices [MouseButton, ControllerButton]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            MouseButton = MouseButton.Left,
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies multiple input devices [MouseButton, ControllerAxis]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerButton = ControllerButton.A,
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies multiple input devices [ControllerButton, ControllerAxis]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerButton = ControllerButton.A
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies ControllerButton without ControllerIndex."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Invalid Action"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            }
+        ).SetName("Hardware action specifies ControllerAxis without ControllerIndex."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -141,6 +259,7 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
                     Is.EqualTo(InputSource.Create(Key.Space)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
             }),
         new LoadTestCase("Multiple keyboard keys mapped as single action",
             new InputMappingAssetContent
@@ -164,8 +283,10 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(2));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).InputSource,
                     Is.EqualTo(InputSource.Create(Key.C)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).Threshold, Is.Zero);
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).InputSource,
                     Is.EqualTo(InputSource.Create(Key.LeftCtrl)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).Threshold, Is.Zero);
             }),
         new LoadTestCase("Left mouse button mapped as action",
             new InputMappingAssetContent
@@ -188,6 +309,7 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.Left)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
             }),
         new LoadTestCase("Middle mouse button mapped as action",
             new InputMappingAssetContent
@@ -210,6 +332,7 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.Middle)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
             }),
         new LoadTestCase("Right mouse button mapped as action",
             new InputMappingAssetContent
@@ -232,6 +355,7 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.Right)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
             }),
         new LoadTestCase("Extended mouse button 1 mapped as action",
             new InputMappingAssetContent
@@ -254,6 +378,7 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.XButton1)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
             }),
         new LoadTestCase("Extended mouse button 2 mapped as action",
             new InputMappingAssetContent
@@ -276,6 +401,124 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.XButton2)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+            }),
+        new LoadTestCase("Single controller button mapped as action",
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Action Controller1.A"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerButton = ControllerButton.A
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            },
+            mapping =>
+            {
+                Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
+
+                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.A"));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.A)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+            }),
+        new LoadTestCase("Single controller axis without threshold mapped as action",
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Action Controller1.RightTrigger"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            },
+            mapping =>
+            {
+                Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
+
+                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+            }),
+        new LoadTestCase("Single controller axis with threshold mapped as action",
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Action Controller1.RightTrigger"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerAxis = ControllerAxis.RightTrigger,
+                            Threshold = 0.5
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            },
+            mapping =>
+            {
+                Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
+
+                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.EqualTo(0.5));
+            }),
+        new LoadTestCase("Multiple controllers mapped as single action",
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
+                {
+                    ["Action Controller1.A and Controller2.A"] = new[]
+                    {
+                        new SerializableHardwareAction
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerButton = ControllerButton.A
+                        },
+                        new SerializableHardwareAction
+                        {
+                            ControllerIndex = ControllerIndex.Two,
+                            ControllerButton = ControllerButton.A
+                        }
+                    }
+                },
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
+            },
+            mapping =>
+            {
+                Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
+
+                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.A and Controller2.A"));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(2));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.A)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.Two, ControllerButton.A)));
+                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).Threshold, Is.Zero);
             }),
         new LoadTestCase("Multiple keyboard keys mapped as single axis",
             new InputMappingAssetContent
