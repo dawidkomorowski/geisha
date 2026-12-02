@@ -7,11 +7,20 @@
       "Jump": [
         {
           "Key": "Space"
+        },
+        {
+          "ControllerIndex": "One",
+          "ControllerButton": "A"
         }
       ],
       "Fire": [
         {
           "MouseButton": "Left"
+        },
+        {
+          "ControllerIndex": "One",
+          "ControllerAxis": "RightTrigger",
+          "Threshold": 0.5
         }
       ]
     },
@@ -24,6 +33,11 @@
         {
           "Key": "S",
           "Scale": -1
+        },
+        {
+          "ControllerIndex": "One",
+          "ControllerAxis": "LeftThumbY",
+          "Scale": 1
         }
       ],
       "MoveRight": [
@@ -34,17 +48,32 @@
         {
           "Key": "A",
           "Scale": -1
+        },
+        {
+          "ControllerIndex": "One",
+          "ControllerAxis": "LeftThumbX",
+          "Scale": 1
         }
       ],
       "LookUp": [
         {
           "MouseAxis": "Y",
           "Scale": 1
+        },
+        {
+          "ControllerIndex": "One",
+          "ControllerAxis": "RightThumbY",
+          "Scale": 1
         }
       ],
       "LookRight": [
         {
           "MouseAxis": "X",
+          "Scale": 1
+        },
+        {
+          "ControllerIndex": "One",
+          "ControllerAxis": "RightThumbX",
           "Scale": 1
         }
       ]

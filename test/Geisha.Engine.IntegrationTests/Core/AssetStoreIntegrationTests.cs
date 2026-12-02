@@ -80,42 +80,63 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
         Assert.That(inputMapping.ActionMappings.Count, Is.EqualTo(2));
         // Action mapping
         Assert.That(inputMapping.ActionMappings[0].ActionName, Is.EqualTo("Jump"));
-        Assert.That(inputMapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+        Assert.That(inputMapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(2));
         Assert.That(inputMapping.ActionMappings[0].HardwareActions[0].InputSource,
             Is.EqualTo(InputSource.Create(Key.Space)));
+        Assert.That(inputMapping.ActionMappings[0].HardwareActions[1].InputSource,
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.A)));
 
         Assert.That(inputMapping.ActionMappings[1].ActionName, Is.EqualTo("Fire"));
-        Assert.That(inputMapping.ActionMappings[1].HardwareActions, Has.Length.EqualTo(1));
+        Assert.That(inputMapping.ActionMappings[1].HardwareActions, Has.Length.EqualTo(2));
         Assert.That(inputMapping.ActionMappings[1].HardwareActions[0].InputSource,
             Is.EqualTo(InputSource.Create(MouseButton.Left)));
+        Assert.That(inputMapping.ActionMappings[1].HardwareActions[1].InputSource,
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+        Assert.That(inputMapping.ActionMappings[1].HardwareActions[1].Threshold, Is.EqualTo(0.5));
 
         Assert.That(inputMapping.AxisMappings.Count, Is.EqualTo(4));
         // Axis mapping 1
         Assert.That(inputMapping.AxisMappings[0].AxisName, Is.EqualTo("MoveForward"));
-        Assert.That(inputMapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(2));
-        Assert.That(inputMapping.AxisMappings[0].HardwareAxes[0].InputSource, Is.EqualTo(InputSource.Create(Key.W)));
+        Assert.That(inputMapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(3));
+        Assert.That(inputMapping.AxisMappings[0].HardwareAxes[0].InputSource,
+            Is.EqualTo(InputSource.Create(Key.W)));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1));
-        Assert.That(inputMapping.AxisMappings[0].HardwareAxes[1].InputSource, Is.EqualTo(InputSource.Create(Key.S)));
+        Assert.That(inputMapping.AxisMappings[0].HardwareAxes[1].InputSource,
+            Is.EqualTo(InputSource.Create(Key.S)));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[1].Scale, Is.EqualTo(-1));
+        Assert.That(inputMapping.AxisMappings[0].HardwareAxes[2].InputSource,
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftThumbY)));
+        Assert.That(inputMapping.AxisMappings[0].HardwareAxes[2].Scale, Is.EqualTo(1));
         // Axis mapping 2
         Assert.That(inputMapping.AxisMappings[1].AxisName, Is.EqualTo("MoveRight"));
-        Assert.That(inputMapping.AxisMappings[1].HardwareAxes, Has.Length.EqualTo(2));
-        Assert.That(inputMapping.AxisMappings[1].HardwareAxes[0].InputSource, Is.EqualTo(InputSource.Create(Key.D)));
+        Assert.That(inputMapping.AxisMappings[1].HardwareAxes, Has.Length.EqualTo(3));
+        Assert.That(inputMapping.AxisMappings[1].HardwareAxes[0].InputSource,
+            Is.EqualTo(InputSource.Create(Key.D)));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[0].Scale, Is.EqualTo(1));
-        Assert.That(inputMapping.AxisMappings[1].HardwareAxes[1].InputSource, Is.EqualTo(InputSource.Create(Key.A)));
+        Assert.That(inputMapping.AxisMappings[1].HardwareAxes[1].InputSource,
+            Is.EqualTo(InputSource.Create(Key.A)));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[1].Scale, Is.EqualTo(-1));
+        Assert.That(inputMapping.AxisMappings[1].HardwareAxes[2].InputSource,
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftThumbX)));
+        Assert.That(inputMapping.AxisMappings[1].HardwareAxes[2].Scale, Is.EqualTo(1));
         // Axis mapping 3
         Assert.That(inputMapping.AxisMappings[2].AxisName, Is.EqualTo("LookUp"));
-        Assert.That(inputMapping.AxisMappings[2].HardwareAxes, Has.Length.EqualTo(1));
+        Assert.That(inputMapping.AxisMappings[2].HardwareAxes, Has.Length.EqualTo(2));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[0].InputSource,
             Is.EqualTo(InputSource.Create(MouseAxis.Y)));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[0].Scale, Is.EqualTo(1));
+        Assert.That(inputMapping.AxisMappings[2].HardwareAxes[1].InputSource,
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightThumbY)));
+        Assert.That(inputMapping.AxisMappings[2].HardwareAxes[1].Scale, Is.EqualTo(1));
         // Axis mapping 4
         Assert.That(inputMapping.AxisMappings[3].AxisName, Is.EqualTo("LookRight"));
-        Assert.That(inputMapping.AxisMappings[3].HardwareAxes, Has.Length.EqualTo(1));
+        Assert.That(inputMapping.AxisMappings[3].HardwareAxes, Has.Length.EqualTo(2));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[0].InputSource,
             Is.EqualTo(InputSource.Create(MouseAxis.X)));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[0].Scale, Is.EqualTo(1));
+        Assert.That(inputMapping.AxisMappings[3].HardwareAxes[1].InputSource,
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightThumbX)));
+        Assert.That(inputMapping.AxisMappings[3].HardwareAxes[1].Scale, Is.EqualTo(1));
     }
 
     [Test]
