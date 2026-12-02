@@ -5,7 +5,7 @@ namespace Geisha.Engine.Input;
 
 // TODO: Add documentation.
 // TODO: Other types use name "input" for similar state concept like KeyboardInput, MouseInput. Is it valid naming?
-// TODO: Should the naming be taken directly from XInput or be more generic/familiar e.g. Shoulder -> Bumper.
+// TODO: Should the naming be taken directly from XInput or be more generic/familiar e.g. Shoulder -> Bumper., Thumb -> Stick etc.
 public readonly record struct ControllerState
 {
     public ControllerIndex Index { get; init; }
