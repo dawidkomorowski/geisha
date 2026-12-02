@@ -71,6 +71,14 @@ public readonly record struct SerializableHardwareAxis
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public MouseAxis? MouseAxis { get; init; }
 
+    // TODO: Add documentation.
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ControllerIndex? ControllerIndex { get; init; }
+
+    // TODO: Add documentation.
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ControllerAxis? ControllerAxis { get; init; }
+
     /// <summary>
     ///     Scaling factor of hardware axis state to logical axis state.
     /// </summary>

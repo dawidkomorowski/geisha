@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Geisha.Engine.Core.Assets;
 using Geisha.Engine.Core.FileSystem;
 using Geisha.Engine.Input;
@@ -206,7 +205,57 @@ public class InputMappingAssetLoaderTests
                     }
                 }
             }
-        ).SetName("Hardware axis specifies multiple input devices.")
+        ).SetName("Hardware axis specifies multiple input devices [Key, MouseAxis]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
+                {
+                    ["Invalid Axis"] = new[]
+                    {
+                        new SerializableHardwareAxis
+                        {
+                            Key = Key.Up,
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                }
+            }
+        ).SetName("Hardware axis specifies multiple input devices [Key, ControllerAxis]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
+                {
+                    ["Invalid Axis"] = new[]
+                    {
+                        new SerializableHardwareAxis
+                        {
+                            MouseAxis = MouseAxis.X,
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                }
+            }
+        ).SetName("Hardware axis specifies multiple input devices [MouseAxis, ControllerAxis]."),
+        new TestCaseData(
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
+                {
+                    ["Invalid Axis"] = new[]
+                    {
+                        new SerializableHardwareAxis
+                        {
+                            ControllerAxis = ControllerAxis.RightTrigger
+                        }
+                    }
+                }
+            }
+        ).SetName("Hardware axis specifies ControllerAxis without ControllerIndex.")
     };
 
     [TestCaseSource(nameof(LoadThrowsExceptionTestCases))]

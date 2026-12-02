@@ -100,7 +100,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
             {
                 switch (serializableHardwareAxis)
                 {
-                    case { Key: not null, MouseAxis: null }:
+                    case { Key: not null, MouseAxis: null, ControllerIndex: null, ControllerAxis: null }:
                     {
                         hardwareAxes.Add(new HardwareAxis
                         {
@@ -109,7 +109,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
-                    case { Key: null, MouseAxis: not null }:
+                    case { Key: null, MouseAxis: not null, ControllerIndex: null, ControllerAxis: null }:
                     {
                         hardwareAxes.Add(new HardwareAxis
                         {
