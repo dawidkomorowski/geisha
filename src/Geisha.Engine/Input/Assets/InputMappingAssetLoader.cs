@@ -118,6 +118,19 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
+                    case { Key: null, MouseAxis: null, ControllerIndex: not null, ControllerAxis: not null }:
+                    {
+                        hardwareAxes.Add(new HardwareAxis
+                        {
+                            InputSource = InputSource.Create
+                            (
+                                serializableHardwareAxis.ControllerIndex.Value,
+                                serializableHardwareAxis.ControllerAxis.Value
+                            ),
+                            Scale = serializableHardwareAxis.Scale
+                        });
+                        break;
+                    }
                     default:
                         throw new InvalidOperationException("Hardware axis must specify exactly one input device key or axis.");
                 }

@@ -641,6 +641,71 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseAxis.Y)));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
+            }),
+        new LoadTestCase("Controller axis RightTrigger mapped as axis",
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
+                {
+                    ["Axis Controller1.RightTrigger"] = new[]
+                    {
+                        new SerializableHardwareAxis
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerAxis = ControllerAxis.RightTrigger,
+                            Scale = 1.02
+                        }
+                    }
+                }
+            },
+            mapping =>
+            {
+                Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
+                Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
+
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Controller1.RightTrigger"));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
+            }),
+        new LoadTestCase("Multiple controllers mapped as single axis",
+            new InputMappingAssetContent
+            {
+                ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
+                AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
+                {
+                    ["Axis Controller1.RightTrigger and Controller2.RightTrigger"] = new[]
+                    {
+                        new SerializableHardwareAxis
+                        {
+                            ControllerIndex = ControllerIndex.One,
+                            ControllerAxis = ControllerAxis.RightTrigger,
+                            Scale = 0.1
+                        },
+                        new SerializableHardwareAxis
+                        {
+                            ControllerIndex = ControllerIndex.Two,
+                            ControllerAxis = ControllerAxis.RightTrigger,
+                            Scale = 0.2
+                        }
+                    }
+                }
+            },
+            mapping =>
+            {
+                Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
+                Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
+
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Controller1.RightTrigger and Controller2.RightTrigger"));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(2));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(0.1));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[1].InputSource,
+                    Is.EqualTo(InputSource.Create(ControllerIndex.Two, ControllerAxis.RightTrigger)));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[1].Scale, Is.EqualTo(0.2));
             })
     };
 
