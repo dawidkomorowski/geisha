@@ -255,11 +255,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Key.Space"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Key.Space"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(Key.Space)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Multiple keyboard keys mapped as single action",
             new InputMappingAssetContent
@@ -279,14 +279,14 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Key.C and Key.LeftCtrl"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(2));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Key.C and Key.LeftCtrl"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(2));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(Key.C)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).Threshold, Is.Zero);
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).InputSource,
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[1].InputSource,
                     Is.EqualTo(InputSource.Create(Key.LeftCtrl)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[1].Threshold, Is.Zero);
             }),
         new LoadTestCase("Left mouse button mapped as action",
             new InputMappingAssetContent
@@ -305,11 +305,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action MouseButton.Left"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action MouseButton.Left"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.Left)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Middle mouse button mapped as action",
             new InputMappingAssetContent
@@ -328,11 +328,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action MouseButton.Middle"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action MouseButton.Middle"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.Middle)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Right mouse button mapped as action",
             new InputMappingAssetContent
@@ -351,11 +351,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action MouseButton.Right"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action MouseButton.Right"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.Right)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Extended mouse button 1 mapped as action",
             new InputMappingAssetContent
@@ -374,11 +374,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action MouseButton.XButton1"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action MouseButton.XButton1"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.XButton1)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Extended mouse button 2 mapped as action",
             new InputMappingAssetContent
@@ -397,11 +397,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action MouseButton.XButton2"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action MouseButton.XButton2"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseButton.XButton2)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Single controller button mapped as action",
             new InputMappingAssetContent
@@ -424,11 +424,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.A"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.A"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.A)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Single controller axis without threshold mapped as action",
             new InputMappingAssetContent
@@ -451,11 +451,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
         new LoadTestCase("Single controller axis with threshold mapped as action",
             new InputMappingAssetContent
@@ -479,11 +479,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(1));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.Single().Threshold, Is.EqualTo(0.5));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.EqualTo(0.5));
             }),
         new LoadTestCase("Multiple controllers mapped as single action",
             new InputMappingAssetContent
@@ -511,14 +511,14 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings.Single().ActionName, Is.EqualTo("Action Controller1.A and Controller2.A"));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions, Has.Length.EqualTo(2));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).InputSource,
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.A and Controller2.A"));
+                Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(2));
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
                     Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.A)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(0).Threshold, Is.Zero);
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).InputSource,
+                Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[1].InputSource,
                     Is.EqualTo(InputSource.Create(ControllerIndex.Two, ControllerButton.A)));
-                Assert.That(mapping.ActionMappings.Single().HardwareActions.ElementAt(1).Threshold, Is.Zero);
+                Assert.That(mapping.ActionMappings[0].HardwareActions[1].Threshold, Is.Zero);
             }),
         new LoadTestCase("Multiple keyboard keys mapped as single axis",
             new InputMappingAssetContent
@@ -538,14 +538,14 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
 
-                Assert.That(mapping.AxisMappings.Single().AxisName, Is.EqualTo("Axis Key.Up and Key.Down"));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes, Has.Length.EqualTo(2));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.ElementAt(0).InputSource,
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Key.Up and Key.Down"));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(2));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
                     Is.EqualTo(InputSource.Create(Key.Up)));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.ElementAt(0).Scale, Is.EqualTo(1.02));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.ElementAt(1).InputSource,
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[1].InputSource,
                     Is.EqualTo(InputSource.Create(Key.Down)));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.ElementAt(1).Scale, Is.EqualTo(-1.03));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[1].Scale, Is.EqualTo(-1.03));
             }),
         new LoadTestCase("Mouse axis X mapped as axis",
             new InputMappingAssetContent
@@ -564,11 +564,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
 
-                Assert.That(mapping.AxisMappings.Single().AxisName, Is.EqualTo("Axis MouseAxis.X"));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes, Has.Length.EqualTo(1));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.Single().InputSource,
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis MouseAxis.X"));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseAxis.X)));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.Single().Scale, Is.EqualTo(1.02));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
             }),
         new LoadTestCase("Mouse axis Y mapped as axis",
             new InputMappingAssetContent
@@ -587,11 +587,11 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
 
-                Assert.That(mapping.AxisMappings.Single().AxisName, Is.EqualTo("Axis MouseAxis.Y"));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes, Has.Length.EqualTo(1));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.Single().InputSource,
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis MouseAxis.Y"));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(1));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
                     Is.EqualTo(InputSource.Create(MouseAxis.Y)));
-                Assert.That(mapping.AxisMappings.Single().HardwareAxes.Single().Scale, Is.EqualTo(1.02));
+                Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
             })
     };
 
