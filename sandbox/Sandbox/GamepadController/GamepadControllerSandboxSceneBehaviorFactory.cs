@@ -128,8 +128,8 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
             var rightStickImage = CreateImage(rightStickRoot, Vector2.Zero);
             var rightStickTransform = rightStickImage.Entity.GetComponent<Transform2DComponent>();
 
-            var leftBumperImage = CreateImage(imageGroup, new Vector2(-200, 125));
-            var rightBumperImage = CreateImage(imageGroup, new Vector2(200, 125));
+            var leftShoulderImage = CreateImage(imageGroup, new Vector2(-200, 125));
+            var rightShoulderImage = CreateImage(imageGroup, new Vector2(200, 125));
 
             var leftTriggerGroup = imageGroup.CreateChildEntity();
             var leftTriggerTransform = leftTriggerGroup.CreateComponent<Transform2DComponent>();
@@ -174,8 +174,8 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
             controllerStateComponent.RightStickImage = rightStickImage;
             controllerStateComponent.RightStickTransform = rightStickTransform;
 
-            controllerStateComponent.LeftBumperImage = leftBumperImage;
-            controllerStateComponent.RightBumperImage = rightBumperImage;
+            controllerStateComponent.LeftShoulderImage = leftShoulderImage;
+            controllerStateComponent.RightShoulderImage = rightShoulderImage;
 
             controllerStateComponent.LeftTriggerHighImage = leftTriggerHighImage;
             controllerStateComponent.LeftTriggerLowImage = leftTriggerLowImage;
