@@ -17,7 +17,6 @@ public readonly record struct ControllerState
     public Vector2 LeftThumb { get; init; }
     public Vector2 RightThumb { get; init; }
 
-    // TODO: Should the names be prefixed with Button? Or Maybe XPressed? Or something other?
     public bool ButtonDPadUp => (Buttons & ControllerButtons.DPadUp) != ControllerButtons.None;
     public bool ButtonDPadDown => (Buttons & ControllerButtons.DPadDown) != ControllerButtons.None;
     public bool ButtonDPadLeft => (Buttons & ControllerButtons.DPadLeft) != ControllerButtons.None;
