@@ -168,7 +168,7 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
             controllerStateComponent.StartImage = startImage;
             controllerStateComponent.BackImage = backImage;
 
-            controllerStateComponent.LeftStrickImage = leftStickImage;
+            controllerStateComponent.LeftStickImage = leftStickImage;
             controllerStateComponent.LeftStickTransform = leftStickTransform;
 
             controllerStateComponent.RightStickImage = rightStickImage;

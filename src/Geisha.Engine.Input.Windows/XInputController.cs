@@ -67,20 +67,20 @@ internal static class XInputController
         controllerContext.UpdateConnectionStatus(isConnected);
 
         byte triggerThreshold = 0;
-        short leftThumbDeadZone = 0;
-        short rightThumbDeadZone = 0;
+        short leftStickDeadZone = 0;
+        short rightStickDeadZone = 0;
 
         if (useDefaultDeadZones)
         {
             triggerThreshold = Gamepad.TriggerThreshold;
-            leftThumbDeadZone = Gamepad.LeftThumbDeadZone;
-            rightThumbDeadZone = Gamepad.RightThumbDeadZone;
+            leftStickDeadZone = Gamepad.LeftThumbDeadZone;
+            rightStickDeadZone = Gamepad.RightThumbDeadZone;
         }
 
         var leftTriggerNormalized = NormalizeXInputTrigger(xInputState.Gamepad.LeftTrigger, triggerThreshold);
         var rightTriggerNormalized = NormalizeXInputTrigger(xInputState.Gamepad.RightTrigger, triggerThreshold);
-        var leftThumbNormalized = NormalizeXInputThumb(xInputState.Gamepad.LeftThumbX, xInputState.Gamepad.LeftThumbY, leftThumbDeadZone);
-        var rightThumbNormalized = NormalizeXInputThumb(xInputState.Gamepad.RightThumbX, xInputState.Gamepad.RightThumbY, rightThumbDeadZone);
+        var leftStickNormalized = NormalizeXInputStick(xInputState.Gamepad.LeftThumbX, xInputState.Gamepad.LeftThumbY, leftStickDeadZone);
+        var rightStickNormalized = NormalizeXInputStick(xInputState.Gamepad.RightThumbX, xInputState.Gamepad.RightThumbY, rightStickDeadZone);
 
         return new ControllerState
         {
@@ -90,8 +90,8 @@ internal static class XInputController
             Buttons = (ControllerButtons)xInputState.Gamepad.Buttons,
             LeftTrigger = leftTriggerNormalized,
             RightTrigger = rightTriggerNormalized,
-            LeftThumb = leftThumbNormalized,
-            RightThumb = rightThumbNormalized
+            LeftStick = leftStickNormalized,
+            RightStick = rightStickNormalized
         };
     }
 
@@ -132,21 +132,21 @@ internal static class XInputController
     private static double NormalizeXInputTrigger(byte value, byte threshold) =>
         value <= threshold ? 0 : (double)(value - threshold) / (byte.MaxValue - threshold);
 
-    private static Vector2 NormalizeXInputThumb(short x, short y, short deadZone)
+    private static Vector2 NormalizeXInputStick(short x, short y, short deadZone)
     {
         var normalizedX = NormalizeShort(x);
         var normalizedY = NormalizeShort(y);
         var normalizedDeadZone = NormalizeShort(deadZone);
 
-        var thumbVector = new Vector2(normalizedX, normalizedY);
-        var length = thumbVector.Length;
+        var stickVector = new Vector2(normalizedX, normalizedY);
+        var length = stickVector.Length;
         if (length <= normalizedDeadZone)
         {
             return Vector2.Zero;
         }
 
         var rescaledLength = (Math.Clamp(length, 0, 1) - normalizedDeadZone) / (1d - normalizedDeadZone);
-        return thumbVector.OfLength(rescaledLength);
+        return stickVector.OfLength(rescaledLength);
     }
 
     private static double NormalizeShort(short value) => value >= 0 ? (double)value / short.MaxValue : (double)value / -short.MinValue;

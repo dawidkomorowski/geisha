@@ -238,10 +238,10 @@ public class InputSystemTests
         {
             KeyboardInput = new KeyboardInputBuilder { Up = true }.Build(),
             MouseInput = new MouseInputBuilder { Position = new Vector2(12, 34) }.Build(),
-            Controller1 = new ControllerState { Index = ControllerIndex.One, LeftThumb = new Vector2(1, 2) },
-            Controller2 = new ControllerState { Index = ControllerIndex.Two, LeftThumb = new Vector2(3, 4) },
-            Controller3 = new ControllerState { Index = ControllerIndex.Three, LeftThumb = new Vector2(5, 6) },
-            Controller4 = new ControllerState { Index = ControllerIndex.Four, LeftThumb = new Vector2(7, 8) }
+            Controller1 = new ControllerState { Index = ControllerIndex.One, LeftStick = new Vector2(1, 2) },
+            Controller2 = new ControllerState { Index = ControllerIndex.Two, LeftStick = new Vector2(3, 4) },
+            Controller3 = new ControllerState { Index = ControllerIndex.Three, LeftStick = new Vector2(5, 6) },
+            Controller4 = new ControllerState { Index = ControllerIndex.Four, LeftStick = new Vector2(7, 8) }
         });
 
         // Act
@@ -252,13 +252,13 @@ public class InputSystemTests
         Assert.That(hardwareInput.KeyboardInput.Up, Is.True);
         Assert.That(hardwareInput.MouseInput.Position, Is.EqualTo(new Vector2(12, 34)));
         Assert.That(hardwareInput.Controller1.Index, Is.EqualTo(ControllerIndex.One));
-        Assert.That(hardwareInput.Controller1.LeftThumb, Is.EqualTo(new Vector2(1, 2)));
+        Assert.That(hardwareInput.Controller1.LeftStick, Is.EqualTo(new Vector2(1, 2)));
         Assert.That(hardwareInput.Controller2.Index, Is.EqualTo(ControllerIndex.Two));
-        Assert.That(hardwareInput.Controller2.LeftThumb, Is.EqualTo(new Vector2(3, 4)));
+        Assert.That(hardwareInput.Controller2.LeftStick, Is.EqualTo(new Vector2(3, 4)));
         Assert.That(hardwareInput.Controller3.Index, Is.EqualTo(ControllerIndex.Three));
-        Assert.That(hardwareInput.Controller3.LeftThumb, Is.EqualTo(new Vector2(5, 6)));
+        Assert.That(hardwareInput.Controller3.LeftStick, Is.EqualTo(new Vector2(5, 6)));
         Assert.That(hardwareInput.Controller4.Index, Is.EqualTo(ControllerIndex.Four));
-        Assert.That(hardwareInput.Controller4.LeftThumb, Is.EqualTo(new Vector2(7, 8)));
+        Assert.That(hardwareInput.Controller4.LeftStick, Is.EqualTo(new Vector2(7, 8)));
     }
 
     [Test]
@@ -818,7 +818,7 @@ public class InputSystemTests
         var controllerState = new ControllerState
         {
             Index = ControllerIndex.One,
-            LeftThumb = new Vector2(xPos, yPos),
+            LeftStick = new Vector2(xPos, yPos),
             RightTrigger = trigger
         };
 
@@ -846,7 +846,7 @@ public class InputSystemTests
         var controllerState = new ControllerState
         {
             Index = ControllerIndex.One,
-            RightThumb = new Vector2(xPos, yPos)
+            RightStick = new Vector2(xPos, yPos)
         };
 
         MockControllerState(ControllerIndex.One, controllerState);
@@ -933,7 +933,7 @@ public class InputSystemTests
         var controllerState = new ControllerState
         {
             Index = ControllerIndex.One,
-            RightThumb = new Vector2(xPos, yPos)
+            RightStick = new Vector2(xPos, yPos)
         };
 
         MockControllerState(ControllerIndex.One, controllerState);
@@ -1130,9 +1130,9 @@ public class InputSystemTests
         {
             var inputMapping = InputMapping
                 .CreateBuilder()
-                .MapAction(nameof(moveRight), ControllerIndex.One, ControllerAxis.LeftThumbX, 0.5)
-                .MapAction(nameof(moveLeft), ControllerIndex.One, ControllerAxis.LeftThumbX, -0.5)
-                .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.LeftThumbY, 0.5)
+                .MapAction(nameof(moveRight), ControllerIndex.One, ControllerAxis.LeftStickX, 0.5)
+                .MapAction(nameof(moveLeft), ControllerIndex.One, ControllerAxis.LeftStickX, -0.5)
+                .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.LeftStickY, 0.5)
                 .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.RightTrigger, 0.5)
                 .Build();
 
@@ -1149,8 +1149,8 @@ public class InputSystemTests
         {
             var inputMapping = InputMapping
                 .CreateBuilder()
-                .MapAxis(nameof(lookRight), ControllerIndex.One, ControllerAxis.RightThumbX, 1.0)
-                .MapAxis(nameof(lookUp), ControllerIndex.One, ControllerAxis.RightThumbY, 1.0)
+                .MapAxis(nameof(lookRight), ControllerIndex.One, ControllerAxis.RightStickX, 1.0)
+                .MapAxis(nameof(lookUp), ControllerIndex.One, ControllerAxis.RightStickY, 1.0)
                 .Build();
 
             lookRight = GetAxisMapping(inputMapping, nameof(lookRight));

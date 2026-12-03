@@ -36,7 +36,7 @@
         },
         {
           "ControllerIndex": "One",
-          "ControllerAxis": "LeftThumbY",
+          "ControllerAxis": "LeftStickY",
           "Scale": 1
         }
       ],
@@ -51,7 +51,7 @@
         },
         {
           "ControllerIndex": "One",
-          "ControllerAxis": "LeftThumbX",
+          "ControllerAxis": "LeftStickX",
           "Scale": 1
         }
       ],
@@ -62,7 +62,7 @@
         },
         {
           "ControllerIndex": "One",
-          "ControllerAxis": "RightThumbY",
+          "ControllerAxis": "RightStickY",
           "Scale": 1
         }
       ],
@@ -73,7 +73,7 @@
         },
         {
           "ControllerIndex": "One",
-          "ControllerAxis": "RightThumbX",
+          "ControllerAxis": "RightStickX",
           "Scale": 1
         }
       ]

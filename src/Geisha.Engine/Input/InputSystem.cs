@@ -191,10 +191,10 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                 var controllerState = hardwareInput.GetControllerState(index);
                 return axis switch
                 {
-                    ControllerAxis.LeftThumbX => AxisStateToActionState(controllerState.LeftThumb.X, hardwareAction.Threshold),
-                    ControllerAxis.LeftThumbY => AxisStateToActionState(controllerState.LeftThumb.Y, hardwareAction.Threshold),
-                    ControllerAxis.RightThumbX => AxisStateToActionState(controllerState.RightThumb.X, hardwareAction.Threshold),
-                    ControllerAxis.RightThumbY => AxisStateToActionState(controllerState.RightThumb.Y, hardwareAction.Threshold),
+                    ControllerAxis.LeftStickX => AxisStateToActionState(controllerState.LeftStick.X, hardwareAction.Threshold),
+                    ControllerAxis.LeftStickY => AxisStateToActionState(controllerState.LeftStick.Y, hardwareAction.Threshold),
+                    ControllerAxis.RightStickX => AxisStateToActionState(controllerState.RightStick.X, hardwareAction.Threshold),
+                    ControllerAxis.RightStickY => AxisStateToActionState(controllerState.RightStick.Y, hardwareAction.Threshold),
                     ControllerAxis.LeftTrigger => AxisStateToActionState(controllerState.LeftTrigger, hardwareAction.Threshold),
                     ControllerAxis.RightTrigger => AxisStateToActionState(controllerState.RightTrigger, hardwareAction.Threshold),
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
@@ -255,10 +255,10 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                 var controllerState = hardwareInput.GetControllerState(index);
                 return axis switch
                 {
-                    ControllerAxis.LeftThumbX => controllerState.LeftThumb.X,
-                    ControllerAxis.LeftThumbY => controllerState.LeftThumb.Y,
-                    ControllerAxis.RightThumbX => controllerState.RightThumb.X,
-                    ControllerAxis.RightThumbY => controllerState.RightThumb.Y,
+                    ControllerAxis.LeftStickX => controllerState.LeftStick.X,
+                    ControllerAxis.LeftStickY => controllerState.LeftStick.Y,
+                    ControllerAxis.RightStickX => controllerState.RightStick.X,
+                    ControllerAxis.RightStickY => controllerState.RightStick.Y,
                     ControllerAxis.LeftTrigger => controllerState.LeftTrigger,
                     ControllerAxis.RightTrigger => controllerState.RightTrigger,
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?

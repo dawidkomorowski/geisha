@@ -3,10 +3,10 @@
 // TODO: Add documentation.
 public enum ControllerAxis
 {
-    LeftThumbX,
-    LeftThumbY,
-    RightThumbX,
-    RightThumbY,
+    LeftStickX,
+    LeftStickY,
+    RightStickX,
+    RightStickY,
     LeftTrigger,
     RightTrigger
 }

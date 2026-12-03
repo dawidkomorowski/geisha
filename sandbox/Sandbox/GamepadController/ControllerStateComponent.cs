@@ -54,7 +54,7 @@ internal sealed class ControllerStateComponent : BehaviorComponent
     public SpriteRendererComponent? StartImage { get; set; }
     public SpriteRendererComponent? BackImage { get; set; }
 
-    public SpriteRendererComponent? LeftStrickImage { get; set; }
+    public SpriteRendererComponent? LeftStickImage { get; set; }
     public Transform2DComponent? LeftStickTransform { get; set; }
 
     public SpriteRendererComponent? RightStickImage { get; set; }
@@ -85,24 +85,24 @@ internal sealed class ControllerStateComponent : BehaviorComponent
             .MapAction("Action.ControllerButton.DPadRight", ControllerIndex.One, ControllerButton.DPadRight)
             .MapAction("Action.ControllerButton.Start", ControllerIndex.One, ControllerButton.Start)
             .MapAction("Action.ControllerButton.Back", ControllerIndex.One, ControllerButton.Back)
-            .MapAction("Action.ControllerButton.LeftThumb", ControllerIndex.One, ControllerButton.LeftThumb)
-            .MapAction("Action.ControllerButton.RightThumb", ControllerIndex.One, ControllerButton.RightThumb)
+            .MapAction("Action.ControllerButton.LeftStick", ControllerIndex.One, ControllerButton.LeftStick)
+            .MapAction("Action.ControllerButton.RightStick", ControllerIndex.One, ControllerButton.RightStick)
             .MapAction("Action.ControllerButton.LeftShoulder", ControllerIndex.One, ControllerButton.LeftShoulder)
             .MapAction("Action.ControllerButton.RightShoulder", ControllerIndex.One, ControllerButton.RightShoulder)
-            .MapAxis("Axis.ControllerAxis.LeftThumbX", ControllerIndex.One, ControllerAxis.LeftThumbX, 1d)
-            .MapAxis("Axis.ControllerAxis.LeftThumbY", ControllerIndex.One, ControllerAxis.LeftThumbY, 1d)
-            .MapAxis("Axis.ControllerAxis.RightThumbX", ControllerIndex.One, ControllerAxis.RightThumbX, 1d)
-            .MapAxis("Axis.ControllerAxis.RightThumbY", ControllerIndex.One, ControllerAxis.RightThumbY, 1d)
+            .MapAxis("Axis.ControllerAxis.LeftStickX", ControllerIndex.One, ControllerAxis.LeftStickX, 1d)
+            .MapAxis("Axis.ControllerAxis.LeftStickY", ControllerIndex.One, ControllerAxis.LeftStickY, 1d)
+            .MapAxis("Axis.ControllerAxis.RightStickX", ControllerIndex.One, ControllerAxis.RightStickX, 1d)
+            .MapAxis("Axis.ControllerAxis.RightStickY", ControllerIndex.One, ControllerAxis.RightStickY, 1d)
             .MapAxis("Axis.ControllerAxis.LeftTrigger", ControllerIndex.One, ControllerAxis.LeftTrigger, 1d)
             .MapAxis("Axis.ControllerAxis.RightTrigger", ControllerIndex.One, ControllerAxis.RightTrigger, 1d)
-            .MapAction("Action.ControllerAxis.LeftThumbX.Right", ControllerIndex.One, ControllerAxis.LeftThumbX, 0.5)
-            .MapAction("Action.ControllerAxis.LeftThumbX.Left", ControllerIndex.One, ControllerAxis.LeftThumbX, -0.5)
-            .MapAction("Action.ControllerAxis.LeftThumbY.Up", ControllerIndex.One, ControllerAxis.LeftThumbY, 0.5)
-            .MapAction("Action.ControllerAxis.LeftThumbY.Down", ControllerIndex.One, ControllerAxis.LeftThumbY, -0.5)
-            .MapAction("Action.ControllerAxis.RightThumbX.Right", ControllerIndex.One, ControllerAxis.RightThumbX, 0.5)
-            .MapAction("Action.ControllerAxis.RightThumbX.Left", ControllerIndex.One, ControllerAxis.RightThumbX, -0.5)
-            .MapAction("Action.ControllerAxis.RightThumbY.Up", ControllerIndex.One, ControllerAxis.RightThumbY, 0.5)
-            .MapAction("Action.ControllerAxis.RightThumbY.Down", ControllerIndex.One, ControllerAxis.RightThumbY, -0.5)
+            .MapAction("Action.ControllerAxis.LeftStickX.Right", ControllerIndex.One, ControllerAxis.LeftStickX, 0.5)
+            .MapAction("Action.ControllerAxis.LeftStickX.Left", ControllerIndex.One, ControllerAxis.LeftStickX, -0.5)
+            .MapAction("Action.ControllerAxis.LeftStickY.Up", ControllerIndex.One, ControllerAxis.LeftStickY, 0.5)
+            .MapAction("Action.ControllerAxis.LeftStickY.Down", ControllerIndex.One, ControllerAxis.LeftStickY, -0.5)
+            .MapAction("Action.ControllerAxis.RightStickX.Right", ControllerIndex.One, ControllerAxis.RightStickX, 0.5)
+            .MapAction("Action.ControllerAxis.RightStickX.Left", ControllerIndex.One, ControllerAxis.RightStickX, -0.5)
+            .MapAction("Action.ControllerAxis.RightStickY.Up", ControllerIndex.One, ControllerAxis.RightStickY, 0.5)
+            .MapAction("Action.ControllerAxis.RightStickY.Down", ControllerIndex.One, ControllerAxis.RightStickY, -0.5)
             .MapAction("Action.ControllerAxis.LeftTrigger", ControllerIndex.One, ControllerAxis.LeftTrigger, 0.5)
             .MapAction("Action.ControllerAxis.RightTrigger", ControllerIndex.One, ControllerAxis.RightTrigger, 0.5)
             .Build();
@@ -142,7 +142,7 @@ internal sealed class ControllerStateComponent : BehaviorComponent
         if (StartImage is null) return;
         if (BackImage is null) return;
 
-        if (LeftStrickImage is null) return;
+        if (LeftStickImage is null) return;
         if (LeftStickTransform is null) return;
 
         if (RightStickImage is null) return;
@@ -202,15 +202,15 @@ internal sealed class ControllerStateComponent : BehaviorComponent
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("448abad2-aec2-4c23-977c-7db72df81394"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("78b192ed-8121-4b89-9d20-9c3708e1a9b1"));
 
-        LeftStrickImage.Sprite = controllerState.ButtonLeftThumb
+        LeftStickImage.Sprite = controllerState.ButtonLeftStick
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("f785cc71-7078-44da-b5df-0d59927e60b7"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("6cbfa428-2af1-4333-bbb6-95f301b18d5d"));
-        LeftStickTransform.Translation = controllerState.LeftThumb * 25;
+        LeftStickTransform.Translation = controllerState.LeftStick * 25;
 
-        RightStickImage.Sprite = controllerState.ButtonRightThumb
+        RightStickImage.Sprite = controllerState.ButtonRightStick
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("8e9efdfd-201d-40fe-a47a-a4c0f1b9bac4"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("05dd403a-ab7a-41dd-98ea-e60f7fc8673b"));
-        RightStickTransform.Translation = controllerState.RightThumb * 25;
+        RightStickTransform.Translation = controllerState.RightStick * 25;
 
         LeftBumperImage.Sprite = controllerState.ButtonLeftShoulder
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("5f5e00ed-e738-4c05-82ff-d2f02b572678"))
@@ -259,8 +259,8 @@ internal sealed class ControllerStateComponent : BehaviorComponent
         buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadRight") ? ControllerButtons.DPadRight : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.Start") ? ControllerButtons.Start : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.Back") ? ControllerButtons.Back : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("Action.ControllerButton.LeftThumb") ? ControllerButtons.LeftThumb : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("Action.ControllerButton.RightThumb") ? ControllerButtons.RightThumb : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.LeftStick") ? ControllerButtons.LeftStick : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.RightStick") ? ControllerButtons.RightStick : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.LeftShoulder") ? ControllerButtons.LeftShoulder : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.RightShoulder") ? ControllerButtons.RightShoulder : ControllerButtons.None;
 
@@ -270,39 +270,39 @@ internal sealed class ControllerStateComponent : BehaviorComponent
             PacketNumber = inputComponent.HardwareInput.Controller1.PacketNumber,
             IsConnected = inputComponent.HardwareInput.Controller1.IsConnected,
             Buttons = buttons,
-            LeftThumb = axisToAction
+            LeftStick = axisToAction
                 ? new Vector2(
-                    inputComponent.GetActionState("Action.ControllerAxis.LeftThumbX.Right")
+                    inputComponent.GetActionState("Action.ControllerAxis.LeftStickX.Right")
                         ? 1
-                        : inputComponent.GetActionState("Action.ControllerAxis.LeftThumbX.Left")
+                        : inputComponent.GetActionState("Action.ControllerAxis.LeftStickX.Left")
                             ? -1
                             : 0,
-                    inputComponent.GetActionState("Action.ControllerAxis.LeftThumbY.Up")
+                    inputComponent.GetActionState("Action.ControllerAxis.LeftStickY.Up")
                         ? 1
-                        : inputComponent.GetActionState("Action.ControllerAxis.LeftThumbY.Down")
+                        : inputComponent.GetActionState("Action.ControllerAxis.LeftStickY.Down")
                             ? -1
                             : 0
                 ).Unit
                 : new Vector2(
-                    inputComponent.GetAxisState("Axis.ControllerAxis.LeftThumbX"),
-                    inputComponent.GetAxisState("Axis.ControllerAxis.LeftThumbY")
+                    inputComponent.GetAxisState("Axis.ControllerAxis.LeftStickX"),
+                    inputComponent.GetAxisState("Axis.ControllerAxis.LeftStickY")
                 ),
-            RightThumb = axisToAction
+            RightStick = axisToAction
                 ? new Vector2(
-                    inputComponent.GetActionState("Action.ControllerAxis.RightThumbX.Right")
+                    inputComponent.GetActionState("Action.ControllerAxis.RightStickX.Right")
                         ? 1
-                        : inputComponent.GetActionState("Action.ControllerAxis.RightThumbX.Left")
+                        : inputComponent.GetActionState("Action.ControllerAxis.RightStickX.Left")
                             ? -1
                             : 0,
-                    inputComponent.GetActionState("Action.ControllerAxis.RightThumbY.Up")
+                    inputComponent.GetActionState("Action.ControllerAxis.RightStickY.Up")
                         ? 1
-                        : inputComponent.GetActionState("Action.ControllerAxis.RightThumbY.Down")
+                        : inputComponent.GetActionState("Action.ControllerAxis.RightStickY.Down")
                             ? -1
                             : 0
                 ).Unit
                 : new Vector2(
-                    inputComponent.GetAxisState("Axis.ControllerAxis.RightThumbX"),
-                    inputComponent.GetAxisState("Axis.ControllerAxis.RightThumbY")
+                    inputComponent.GetAxisState("Axis.ControllerAxis.RightStickX"),
+                    inputComponent.GetAxisState("Axis.ControllerAxis.RightStickY")
                 ),
             LeftTrigger = axisToAction
                 ? inputComponent.GetActionState("Action.ControllerAxis.LeftTrigger") ? 1 : 0

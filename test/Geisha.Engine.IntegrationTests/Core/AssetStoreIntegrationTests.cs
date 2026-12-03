@@ -105,7 +105,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(Key.S)));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[1].Scale, Is.EqualTo(-1));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[2].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftThumbY)));
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftStickY)));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[2].Scale, Is.EqualTo(1));
         // Axis mapping 2
         Assert.That(inputMapping.AxisMappings[1].AxisName, Is.EqualTo("MoveRight"));
@@ -117,7 +117,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(Key.A)));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[1].Scale, Is.EqualTo(-1));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[2].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftThumbX)));
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftStickX)));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[2].Scale, Is.EqualTo(1));
         // Axis mapping 3
         Assert.That(inputMapping.AxisMappings[2].AxisName, Is.EqualTo("LookUp"));
@@ -126,7 +126,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(MouseAxis.Y)));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[0].Scale, Is.EqualTo(1));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightThumbY)));
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightStickY)));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[1].Scale, Is.EqualTo(1));
         // Axis mapping 4
         Assert.That(inputMapping.AxisMappings[3].AxisName, Is.EqualTo("LookRight"));
@@ -135,7 +135,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(MouseAxis.X)));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[0].Scale, Is.EqualTo(1));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightThumbX)));
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightStickX)));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[1].Scale, Is.EqualTo(1));
     }
 
