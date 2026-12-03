@@ -10,7 +10,7 @@
         },
         {
           "ControllerIndex": "One",
-          "ControllerButton": "A"
+          "ControllerButton": "FaceBottom"
         }
       ],
       "Fire": [

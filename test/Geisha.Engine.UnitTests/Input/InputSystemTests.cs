@@ -768,7 +768,7 @@ public class InputSystemTests
     [TestCase(true, false, true, false, true, false, true)]
     [TestCase(false, true, false, true, false, true, true)]
     public void ProcessInput_Controller_ShouldSetActionStatesAccordingToControllerButtonStateAndInputMapping(bool dPadRight, bool dPadLeft, bool dPadUp,
-        bool buttonA, bool expectedRight, bool expectedLeft, bool expectedJump)
+        bool buttonFaceBottom, bool expectedRight, bool expectedLeft, bool expectedJump)
     {
         // Arrange
         _inputScene.AddInputWithControllerButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
@@ -777,7 +777,7 @@ public class InputSystemTests
         buttons |= dPadRight ? ControllerButtons.DPadRight : ControllerButtons.None;
         buttons |= dPadLeft ? ControllerButtons.DPadLeft : ControllerButtons.None;
         buttons |= dPadUp ? ControllerButtons.DPadUp : ControllerButtons.None;
-        buttons |= buttonA ? ControllerButtons.A : ControllerButtons.None;
+        buttons |= buttonFaceBottom ? ControllerButtons.FaceBottom : ControllerButtons.None;
 
         var controllerState = new ControllerState
         {
@@ -864,7 +864,7 @@ public class InputSystemTests
     [TestCase(true, false, true, false, 1, 0, 1)]
     [TestCase(false, true, false, true, 0, 1, 1)]
     public void ProcessInput_Controller_ShouldCallActionBindingsAccordingToControllerStateAndInputMapping(bool dPadRight, bool dPadLeft,
-        bool dPadUp, bool buttonA, int expectedRightCount, int expectedLeftCount, int expectedJumpCount)
+        bool dPadUp, bool buttonFaceBottom, int expectedRightCount, int expectedLeftCount, int expectedJumpCount)
     {
         // Arrange
         _inputScene.AddInputWithControllerButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
@@ -885,7 +885,7 @@ public class InputSystemTests
         buttons |= dPadRight ? ControllerButtons.DPadRight : ControllerButtons.None;
         buttons |= dPadLeft ? ControllerButtons.DPadLeft : ControllerButtons.None;
         buttons |= dPadUp ? ControllerButtons.DPadUp : ControllerButtons.None;
-        buttons |= buttonA ? ControllerButtons.A : ControllerButtons.None;
+        buttons |= buttonFaceBottom ? ControllerButtons.FaceBottom : ControllerButtons.None;
 
         var controllerState = new ControllerState
         {
@@ -955,8 +955,8 @@ public class InputSystemTests
         // Arrange
         var inputMapping = InputMapping
             .CreateBuilder()
-            .MapAction("Controller1", ControllerIndex.One, ControllerButton.A)
-            .MapAction("Controller2", ControllerIndex.Two, ControllerButton.A)
+            .MapAction("Controller1", ControllerIndex.One, ControllerButton.FaceBottom)
+            .MapAction("Controller2", ControllerIndex.Two, ControllerButton.FaceBottom)
             .Build();
 
         var inputComponent = _inputScene.AddInput();
@@ -964,7 +964,7 @@ public class InputSystemTests
 
         MockInput(new HardwareInput
         {
-            Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.A },
+            Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.FaceBottom },
             Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.None }
         });
 
@@ -979,7 +979,7 @@ public class InputSystemTests
         MockInput(new HardwareInput
         {
             Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.None },
-            Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.A }
+            Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.FaceBottom }
         });
 
         _inputSystem.ProcessInput();
@@ -1113,7 +1113,7 @@ public class InputSystemTests
                 .MapAction(nameof(moveRight), ControllerIndex.One, ControllerButton.DPadRight)
                 .MapAction(nameof(moveLeft), ControllerIndex.One, ControllerButton.DPadLeft)
                 .MapAction(nameof(jump), ControllerIndex.One, ControllerButton.DPadUp)
-                .MapAction(nameof(jump), ControllerIndex.One, ControllerButton.A)
+                .MapAction(nameof(jump), ControllerIndex.One, ControllerButton.FaceBottom)
                 .Build();
 
             moveRight = GetActionMapping(inputMapping, nameof(moveRight));

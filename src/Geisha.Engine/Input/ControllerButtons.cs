@@ -18,8 +18,8 @@ public enum ControllerButtons
     RightStick = 0x80,
     LeftShoulder = 0x100,
     RightShoulder = 0x200,
-    A = 0x1000,
-    B = 0x2000,
-    X = 0x4000,
-    Y = 0x8000
+    FaceBottom = 0x1000,
+    FaceRight = 0x2000,
+    FaceLeft = 0x4000,
+    FaceTop = 0x8000
 }

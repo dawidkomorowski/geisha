@@ -41,10 +41,10 @@ internal sealed class ControllerStateComponent : BehaviorComponent
 
     public SpriteRendererComponent? XboxGuideImage { get; set; }
 
-    public SpriteRendererComponent? ButonAImage { get; set; }
-    public SpriteRendererComponent? ButonBImage { get; set; }
-    public SpriteRendererComponent? ButonXImage { get; set; }
-    public SpriteRendererComponent? ButonYImage { get; set; }
+    public SpriteRendererComponent? FaceBottomImage { get; set; }
+    public SpriteRendererComponent? FaceRightImage { get; set; }
+    public SpriteRendererComponent? FaceLeftImage { get; set; }
+    public SpriteRendererComponent? FaceTopImage { get; set; }
 
     public SpriteRendererComponent? DPadUpImage { get; set; }
     public SpriteRendererComponent? DPadDownImage { get; set; }
@@ -75,10 +75,10 @@ internal sealed class ControllerStateComponent : BehaviorComponent
         _inputComponent.InputMapping = InputMapping.CreateBuilder()
             .MapAction("ToggleVibration", Key.M)
             .MapAction("ToggleInputSource", Key.I)
-            .MapAction("Action.ControllerButton.A", ControllerIndex.One, ControllerButton.A)
-            .MapAction("Action.ControllerButton.B", ControllerIndex.One, ControllerButton.B)
-            .MapAction("Action.ControllerButton.X", ControllerIndex.One, ControllerButton.X)
-            .MapAction("Action.ControllerButton.Y", ControllerIndex.One, ControllerButton.Y)
+            .MapAction("Action.ControllerButton.FaceBottom", ControllerIndex.One, ControllerButton.FaceBottom)
+            .MapAction("Action.ControllerButton.FaceRight", ControllerIndex.One, ControllerButton.FaceRight)
+            .MapAction("Action.ControllerButton.FaceLeft", ControllerIndex.One, ControllerButton.FaceLeft)
+            .MapAction("Action.ControllerButton.FaceTop", ControllerIndex.One, ControllerButton.FaceTop)
             .MapAction("Action.ControllerButton.DPadUp", ControllerIndex.One, ControllerButton.DPadUp)
             .MapAction("Action.ControllerButton.DPadDown", ControllerIndex.One, ControllerButton.DPadDown)
             .MapAction("Action.ControllerButton.DPadLeft", ControllerIndex.One, ControllerButton.DPadLeft)
@@ -129,10 +129,10 @@ internal sealed class ControllerStateComponent : BehaviorComponent
 
         if (XboxGuideImage is null) return;
 
-        if (ButonAImage is null) return;
-        if (ButonBImage is null) return;
-        if (ButonXImage is null) return;
-        if (ButonYImage is null) return;
+        if (FaceBottomImage is null) return;
+        if (FaceRightImage is null) return;
+        if (FaceLeftImage is null) return;
+        if (FaceTopImage is null) return;
 
         if (DPadUpImage is null) return;
         if (DPadDownImage is null) return;
@@ -173,19 +173,19 @@ internal sealed class ControllerStateComponent : BehaviorComponent
 
         XboxGuideImage.Opacity = controllerState.IsConnected ? 1.0 : 0.5;
 
-        ButonAImage.Sprite = controllerState.ButtonA
+        FaceBottomImage.Sprite = controllerState.ButtonFaceBottom
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("ce9750b2-c9b3-4e4a-8bfa-4ff1f2ed5e65"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("ea57a9e0-815e-4789-b48c-64b33e14c14f"));
 
-        ButonBImage.Sprite = controllerState.ButtonB
+        FaceRightImage.Sprite = controllerState.ButtonFaceRight
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("3a9ff6f9-cecf-4f15-ad99-f6f557682f7a"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("e1761492-b779-4a4f-871e-188356feed46"));
 
-        ButonXImage.Sprite = controllerState.ButtonX
+        FaceLeftImage.Sprite = controllerState.ButtonFaceLeft
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("a6d8b6f3-f246-42fe-9c14-25159614d5fb"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("c4949127-9b35-4b96-b80c-5bbbe7dd130b"));
 
-        ButonYImage.Sprite = controllerState.ButtonY
+        FaceTopImage.Sprite = controllerState.ButtonFaceTop
             ? _assetStore.GetAsset<Sprite>(AssetId.Parse("1ae66fce-c0f9-474e-bddf-7718d24d219d"))
             : _assetStore.GetAsset<Sprite>(AssetId.Parse("ef1ad0db-accb-4cf7-9612-faa854a17f2f"));
 
@@ -249,10 +249,10 @@ internal sealed class ControllerStateComponent : BehaviorComponent
     private static ControllerState GetControllerStateFromMappedInput(InputComponent inputComponent, bool axisToAction)
     {
         var buttons = ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("Action.ControllerButton.A") ? ControllerButtons.A : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("Action.ControllerButton.B") ? ControllerButtons.B : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("Action.ControllerButton.X") ? ControllerButtons.X : ControllerButtons.None;
-        buttons |= inputComponent.GetActionState("Action.ControllerButton.Y") ? ControllerButtons.Y : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.FaceBottom") ? ControllerButtons.FaceBottom : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.FaceRight") ? ControllerButtons.FaceRight : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.FaceLeft") ? ControllerButtons.FaceLeft : ControllerButtons.None;
+        buttons |= inputComponent.GetActionState("Action.ControllerButton.FaceTop") ? ControllerButtons.FaceTop : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadUp") ? ControllerButtons.DPadUp : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadDown") ? ControllerButtons.DPadDown : ControllerButtons.None;
         buttons |= inputComponent.GetActionState("Action.ControllerButton.DPadLeft") ? ControllerButtons.DPadLeft : ControllerButtons.None;

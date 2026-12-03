@@ -84,7 +84,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
         Assert.That(inputMapping.ActionMappings[0].HardwareActions[0].InputSource,
             Is.EqualTo(InputSource.Create(Key.Space)));
         Assert.That(inputMapping.ActionMappings[0].HardwareActions[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.A)));
+            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.FaceBottom)));
 
         Assert.That(inputMapping.ActionMappings[1].ActionName, Is.EqualTo("Fire"));
         Assert.That(inputMapping.ActionMappings[1].HardwareActions, Has.Length.EqualTo(2));

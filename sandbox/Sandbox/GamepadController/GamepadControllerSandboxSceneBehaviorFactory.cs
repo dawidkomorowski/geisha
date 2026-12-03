@@ -74,14 +74,14 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
 
             var xboxGuideImage = CreateImage(imageGroup, new Vector2(0, 75), "1d1770d0-9a2f-4be6-b722-9af88e4b17c9");
 
-            var abxyGroup = imageGroup.CreateChildEntity();
-            var abxyGroupTransform = abxyGroup.CreateComponent<Transform2DComponent>();
-            abxyGroupTransform.Translation = new Vector2(200, 0);
+            var faceButtonsGroup = imageGroup.CreateChildEntity();
+            var faceButtonsGroupTransform = faceButtonsGroup.CreateComponent<Transform2DComponent>();
+            faceButtonsGroupTransform.Translation = new Vector2(200, 0);
 
-            var buttonAImage = CreateImage(abxyGroup, new Vector2(0, -50));
-            var buttonBImage = CreateImage(abxyGroup, new Vector2(50, 0));
-            var buttonXImage = CreateImage(abxyGroup, new Vector2(-50, 0));
-            var buttonYImage = CreateImage(abxyGroup, new Vector2(0, 50));
+            var faceBottomImage = CreateImage(faceButtonsGroup, new Vector2(0, -50));
+            var faceRightImage = CreateImage(faceButtonsGroup, new Vector2(50, 0));
+            var faceLeftImage = CreateImage(faceButtonsGroup, new Vector2(-50, 0));
+            var faceTopImage = CreateImage(faceButtonsGroup, new Vector2(0, 50));
 
             var dPadGroup = imageGroup.CreateChildEntity();
             var dPadGroupTransform = dPadGroup.CreateComponent<Transform2DComponent>();
@@ -155,10 +155,10 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
 
             controllerStateComponent.XboxGuideImage = xboxGuideImage;
 
-            controllerStateComponent.ButonAImage = buttonAImage;
-            controllerStateComponent.ButonBImage = buttonBImage;
-            controllerStateComponent.ButonXImage = buttonXImage;
-            controllerStateComponent.ButonYImage = buttonYImage;
+            controllerStateComponent.FaceBottomImage = faceBottomImage;
+            controllerStateComponent.FaceRightImage = faceRightImage;
+            controllerStateComponent.FaceLeftImage = faceLeftImage;
+            controllerStateComponent.FaceTopImage = faceTopImage;
 
             controllerStateComponent.DPadUpImage = dPadUpImage;
             controllerStateComponent.DPadDownImage = dPadDownImage;

@@ -13,8 +13,8 @@ public enum ControllerButton
     RightStick,
     LeftShoulder,
     RightShoulder,
-    A,
-    B,
-    X,
-    Y
+    FaceBottom,
+    FaceRight,
+    FaceLeft,
+    FaceTop
 }

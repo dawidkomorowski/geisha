@@ -26,10 +26,10 @@ public readonly record struct ControllerState
     public bool ButtonRightStick => (Buttons & ControllerButtons.RightStick) != ControllerButtons.None;
     public bool ButtonLeftShoulder => (Buttons & ControllerButtons.LeftShoulder) != ControllerButtons.None;
     public bool ButtonRightShoulder => (Buttons & ControllerButtons.RightShoulder) != ControllerButtons.None;
-    public bool ButtonA => (Buttons & ControllerButtons.A) != ControllerButtons.None;
-    public bool ButtonB => (Buttons & ControllerButtons.B) != ControllerButtons.None;
-    public bool ButtonX => (Buttons & ControllerButtons.X) != ControllerButtons.None;
-    public bool ButtonY => (Buttons & ControllerButtons.Y) != ControllerButtons.None;
+    public bool ButtonFaceBottom => (Buttons & ControllerButtons.FaceBottom) != ControllerButtons.None;
+    public bool ButtonFaceRight => (Buttons & ControllerButtons.FaceRight) != ControllerButtons.None;
+    public bool ButtonFaceLeft => (Buttons & ControllerButtons.FaceLeft) != ControllerButtons.None;
+    public bool ButtonFaceTop => (Buttons & ControllerButtons.FaceTop) != ControllerButtons.None;
 
     public bool this[ControllerButton button] => button switch
     {
@@ -43,10 +43,10 @@ public readonly record struct ControllerState
         ControllerButton.RightStick => ButtonRightStick,
         ControllerButton.LeftShoulder => ButtonLeftShoulder,
         ControllerButton.RightShoulder => ButtonRightShoulder,
-        ControllerButton.A => ButtonA,
-        ControllerButton.B => ButtonB,
-        ControllerButton.X => ButtonX,
-        ControllerButton.Y => ButtonY,
+        ControllerButton.FaceBottom => ButtonFaceBottom,
+        ControllerButton.FaceRight => ButtonFaceRight,
+        ControllerButton.FaceLeft => ButtonFaceLeft,
+        ControllerButton.FaceTop => ButtonFaceTop,
         _ => throw new ArgumentOutOfRangeException(nameof(button), button, null)
     };
 }
