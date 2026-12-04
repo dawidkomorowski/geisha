@@ -8,18 +8,18 @@ namespace Geisha.Engine.Input;
 public enum ControllerButtons
 {
     None = 0,
-    DPadUp = 1,
-    DPadDown = 2,
-    DPadLeft = 4,
-    DPadRight = 8,
-    Start = 0x10,
-    Back = 0x20,
-    LeftStick = 0x40,
-    RightStick = 0x80,
-    LeftShoulder = 0x100,
-    RightShoulder = 0x200,
-    FaceBottom = 0x1000,
-    FaceRight = 0x2000,
-    FaceLeft = 0x4000,
-    FaceTop = 0x8000
+    DPadUp = 1 << 0,
+    DPadDown = 1 << 1,
+    DPadLeft = 1 << 2,
+    DPadRight = 1 << 3,
+    Start = 1 << 4,
+    Back = 1 << 5,
+    LeftStick = 1 << 6,
+    RightStick = 1 << 7,
+    LeftShoulder = 1 << 8,
+    RightShoulder = 1 << 9,
+    FaceBottom = 1 << 10,
+    FaceRight = 1 << 11,
+    FaceLeft = 1 << 12,
+    FaceTop = 1 << 13
 }

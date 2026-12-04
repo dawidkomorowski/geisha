@@ -16,20 +16,20 @@ public readonly record struct ControllerState
     public Vector2 LeftStick { get; init; }
     public Vector2 RightStick { get; init; }
 
-    public bool ButtonDPadUp => (Buttons & ControllerButtons.DPadUp) != ControllerButtons.None;
-    public bool ButtonDPadDown => (Buttons & ControllerButtons.DPadDown) != ControllerButtons.None;
-    public bool ButtonDPadLeft => (Buttons & ControllerButtons.DPadLeft) != ControllerButtons.None;
-    public bool ButtonDPadRight => (Buttons & ControllerButtons.DPadRight) != ControllerButtons.None;
-    public bool ButtonStart => (Buttons & ControllerButtons.Start) != ControllerButtons.None;
-    public bool ButtonBack => (Buttons & ControllerButtons.Back) != ControllerButtons.None;
-    public bool ButtonLeftStick => (Buttons & ControllerButtons.LeftStick) != ControllerButtons.None;
-    public bool ButtonRightStick => (Buttons & ControllerButtons.RightStick) != ControllerButtons.None;
-    public bool ButtonLeftShoulder => (Buttons & ControllerButtons.LeftShoulder) != ControllerButtons.None;
-    public bool ButtonRightShoulder => (Buttons & ControllerButtons.RightShoulder) != ControllerButtons.None;
-    public bool ButtonFaceBottom => (Buttons & ControllerButtons.FaceBottom) != ControllerButtons.None;
-    public bool ButtonFaceRight => (Buttons & ControllerButtons.FaceRight) != ControllerButtons.None;
-    public bool ButtonFaceLeft => (Buttons & ControllerButtons.FaceLeft) != ControllerButtons.None;
-    public bool ButtonFaceTop => (Buttons & ControllerButtons.FaceTop) != ControllerButtons.None;
+    public bool ButtonDPadUp => (Buttons & ControllerButtons.DPadUp) == ControllerButtons.DPadUp;
+    public bool ButtonDPadDown => (Buttons & ControllerButtons.DPadDown) == ControllerButtons.DPadDown;
+    public bool ButtonDPadLeft => (Buttons & ControllerButtons.DPadLeft) == ControllerButtons.DPadLeft;
+    public bool ButtonDPadRight => (Buttons & ControllerButtons.DPadRight) == ControllerButtons.DPadRight;
+    public bool ButtonStart => (Buttons & ControllerButtons.Start) == ControllerButtons.Start;
+    public bool ButtonBack => (Buttons & ControllerButtons.Back) == ControllerButtons.Back;
+    public bool ButtonLeftStick => (Buttons & ControllerButtons.LeftStick) == ControllerButtons.LeftStick;
+    public bool ButtonRightStick => (Buttons & ControllerButtons.RightStick) == ControllerButtons.RightStick;
+    public bool ButtonLeftShoulder => (Buttons & ControllerButtons.LeftShoulder) == ControllerButtons.LeftShoulder;
+    public bool ButtonRightShoulder => (Buttons & ControllerButtons.RightShoulder) == ControllerButtons.RightShoulder;
+    public bool ButtonFaceBottom => (Buttons & ControllerButtons.FaceBottom) == ControllerButtons.FaceBottom;
+    public bool ButtonFaceRight => (Buttons & ControllerButtons.FaceRight) == ControllerButtons.FaceRight;
+    public bool ButtonFaceLeft => (Buttons & ControllerButtons.FaceLeft) == ControllerButtons.FaceLeft;
+    public bool ButtonFaceTop => (Buttons & ControllerButtons.FaceTop) == ControllerButtons.FaceTop;
 
     public bool this[ControllerButton button] => button switch
     {

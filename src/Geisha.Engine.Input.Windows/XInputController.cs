@@ -87,7 +87,7 @@ internal static class XInputController
             Index = controllerIndex,
             IsConnected = isConnected,
             PacketNumber = xInputState.PacketNumber,
-            Buttons = (ControllerButtons)xInputState.Gamepad.Buttons,
+            Buttons = MapXInputButtons(xInputState.Gamepad.Buttons),
             LeftTrigger = leftTriggerNormalized,
             RightTrigger = rightTriggerNormalized,
             LeftStick = leftStickNormalized,
@@ -150,6 +150,42 @@ internal static class XInputController
     }
 
     private static double NormalizeShort(short value) => value >= 0 ? (double)value / short.MaxValue : (double)value / -short.MinValue;
+
+    private static ControllerButtons MapXInputButtons(GamepadButtonFlags xInputButtons)
+    {
+        var buttons = ControllerButtons.None;
+
+        if ((xInputButtons & GamepadButtonFlags.DPadUp) == GamepadButtonFlags.DPadUp)
+            buttons |= ControllerButtons.DPadUp;
+        if ((xInputButtons & GamepadButtonFlags.DPadDown) == GamepadButtonFlags.DPadDown)
+            buttons |= ControllerButtons.DPadDown;
+        if ((xInputButtons & GamepadButtonFlags.DPadLeft) == GamepadButtonFlags.DPadLeft)
+            buttons |= ControllerButtons.DPadLeft;
+        if ((xInputButtons & GamepadButtonFlags.DPadRight) == GamepadButtonFlags.DPadRight)
+            buttons |= ControllerButtons.DPadRight;
+        if ((xInputButtons & GamepadButtonFlags.Start) == GamepadButtonFlags.Start)
+            buttons |= ControllerButtons.Start;
+        if ((xInputButtons & GamepadButtonFlags.Back) == GamepadButtonFlags.Back)
+            buttons |= ControllerButtons.Back;
+        if ((xInputButtons & GamepadButtonFlags.LeftThumb) == GamepadButtonFlags.LeftThumb)
+            buttons |= ControllerButtons.LeftStick;
+        if ((xInputButtons & GamepadButtonFlags.RightThumb) == GamepadButtonFlags.RightThumb)
+            buttons |= ControllerButtons.RightStick;
+        if ((xInputButtons & GamepadButtonFlags.LeftShoulder) == GamepadButtonFlags.LeftShoulder)
+            buttons |= ControllerButtons.LeftShoulder;
+        if ((xInputButtons & GamepadButtonFlags.RightShoulder) == GamepadButtonFlags.RightShoulder)
+            buttons |= ControllerButtons.RightShoulder;
+        if ((xInputButtons & GamepadButtonFlags.A) == GamepadButtonFlags.A)
+            buttons |= ControllerButtons.FaceBottom;
+        if ((xInputButtons & GamepadButtonFlags.B) == GamepadButtonFlags.B)
+            buttons |= ControllerButtons.FaceRight;
+        if ((xInputButtons & GamepadButtonFlags.X) == GamepadButtonFlags.X)
+            buttons |= ControllerButtons.FaceLeft;
+        if ((xInputButtons & GamepadButtonFlags.Y) == GamepadButtonFlags.Y)
+            buttons |= ControllerButtons.FaceTop;
+
+        return buttons;
+    }
 
     private static ushort ToXInputMotorSpeed(double value) => (ushort)(Math.Clamp(value, 0d, 1d) * ushort.MaxValue);
 }
