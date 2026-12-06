@@ -37,7 +37,6 @@ public sealed class WindowsInputBackend : IInputBackend
     }
 
     // TODO: Add documentation.
-    // TODO: What should be a default value? True makes sense if by default the engine should have reasonable gamepad handling.
     public bool UseDefaultDeadZones { get; set; } = true;
 
     // TODO: Add documentation.

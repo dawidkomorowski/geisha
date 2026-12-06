@@ -178,7 +178,7 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                     MouseButton.Right => hardwareInput.MouseInput.RightButton,
                     MouseButton.XButton1 => hardwareInput.MouseInput.XButton1,
                     MouseButton.XButton2 => hardwareInput.MouseInput.XButton2,
-                    _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
+                    var invalidMouseButton => throw new InvalidOperationException($"Unexpected {nameof(MouseButton)}: {invalidMouseButton}.")
                 };
             case InputSource.InputKind.GamepadButton:
             {
@@ -197,12 +197,12 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                     GamepadAxis.RightStickY => AxisStateToActionState(gamepadState.RightStick.Y, hardwareAction.Threshold),
                     GamepadAxis.LeftTrigger => AxisStateToActionState(gamepadState.LeftTrigger, hardwareAction.Threshold),
                     GamepadAxis.RightTrigger => AxisStateToActionState(gamepadState.RightTrigger, hardwareAction.Threshold),
-                    _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
+                    _ => throw new InvalidOperationException($"Unexpected {nameof(GamepadAxis)}: {axis}.")
                 };
             }
             case InputSource.InputKind.MouseAxis:
             default:
-                throw new InvalidOperationException($"Unexpected {nameof(InputSource.InputKind)}: {inputSource.Kind}");
+                throw new InvalidOperationException($"Unexpected {nameof(InputSource.InputKind)}: {inputSource.Kind}.");
         }
     }
 
@@ -248,7 +248,7 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                 {
                     MouseAxis.X => hardwareInput.MouseInput.PositionDelta.X,
                     MouseAxis.Y => -hardwareInput.MouseInput.PositionDelta.Y,
-                    _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
+                    var invalidMouseAxis => throw new InvalidOperationException($"Unexpected {nameof(MouseAxis)}: {invalidMouseAxis}.")
                 };
             case InputSource.InputKind.GamepadAxis:
                 var (index, axis) = inputSource.AsGamepadAxis();
@@ -261,12 +261,12 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                     GamepadAxis.RightStickY => gamepadState.RightStick.Y,
                     GamepadAxis.LeftTrigger => gamepadState.LeftTrigger,
                     GamepadAxis.RightTrigger => gamepadState.RightTrigger,
-                    _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
+                    _ => throw new InvalidOperationException($"Unexpected {nameof(GamepadAxis)}: {axis}.")
                 };
             case InputSource.InputKind.MouseButton:
             case InputSource.InputKind.GamepadButton:
             default:
-                throw new InvalidOperationException($"Unexpected {nameof(InputSource.InputKind)}: {inputSource.Kind}");
+                throw new InvalidOperationException($"Unexpected {nameof(InputSource.InputKind)}: {inputSource.Kind}.");
         }
     }
 
