@@ -1,28 +1,40 @@
 ﻿namespace Geisha.Engine.Input.Backend;
 
-// TODO: Improve these docs?
 /// <summary>
-///     Defines interface of input backend used by the engine.
+///     Provides access to the state and vibration controls of input devices.
 /// </summary>
 /// <remarks>
-///     Input backend provides API for reading state of input devices.
+///     Implementations connect platform-specific input APIs to the engine's keyboard, mouse, and gamepad state, and
+///     handle gamepad vibration requests.
 /// </remarks>
 public interface IInputBackend
 {
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or sets whether the backend applies its default dead zones when reading gamepad axes and triggers.
+    /// </summary>
     bool UseDefaultDeadZones { get; set; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets the current keyboard state.
+    /// </summary>
     KeyboardState GetKeyboardState();
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets the current mouse state.
+    /// </summary>
     MouseState GetMouseState();
 
-    // TODO: Add documentation.
-    // TODO: Document reconnect interval.
+    /// <summary>
+    ///     Gets the current state of the specified gamepad.
+    /// </summary>
+    /// <param name="gamepadIndex">The gamepad to query.</param>
+    /// <returns>The state of the specified gamepad, including whether it is connected.</returns>
     GamepadState GetGamepadState(GamepadIndex gamepadIndex);
 
-    // TODO: Add documentation.
-    // TODO: Document vibration command is lost when gamepad is disconnected.
+    /// <summary>
+    ///     Sets the vibration levels of the specified gamepad.
+    /// </summary>
+    /// <param name="gamepadIndex">The gamepad to control.</param>
+    /// <param name="vibration">The vibration levels to apply.</param>
     void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration);
 }

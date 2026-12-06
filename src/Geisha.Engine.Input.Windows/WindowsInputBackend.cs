@@ -7,8 +7,9 @@ using Geisha.Engine.Input.Backend;
 namespace Geisha.Engine.Input.Windows;
 
 /// <summary>
-///     Input backend implementation for Windows. This implementation depends on WinForms, Win32 and XInput.
+///     Provides keyboard, mouse, and gamepad input for Windows.
 /// </summary>
+/// <remarks>This implementation depends on WinForms, Win32, and XInput.</remarks>
 public sealed class WindowsInputBackend : IInputBackend
 {
     private readonly Form _form;
@@ -19,10 +20,9 @@ public sealed class WindowsInputBackend : IInputBackend
     private bool _cursorLocked;
 
     /// <summary>
-    ///     Creates new instance of <see cref="WindowsInputBackend" /> that handles input for specified <see cref="Form" />
-    ///     instance.
+    ///     Initializes a new instance of the <see cref="WindowsInputBackend" /> class for the specified window.
     /// </summary>
-    /// <param name="form"><see cref="Form" /> instance for which input backend handles input.</param>
+    /// <param name="form">The <see cref="Form" /> whose keyboard, mouse, and focus events are used by the backend.</param>
     public WindowsInputBackend(Form form)
     {
         _form = form;
@@ -36,17 +36,25 @@ public sealed class WindowsInputBackend : IInputBackend
         _form.GotFocus += FormOnGotFocus;
     }
 
-    // TODO: Add documentation.
+    /// <inheritdoc />
+    /// <remarks>
+    ///     When enabled, XInput's default thumbstick dead zones and trigger threshold are applied to gamepad state.
+    /// </remarks>
     public bool UseDefaultDeadZones { get; set; } = true;
 
-    // TODO: Add documentation.
+    /// <inheritdoc />
     public KeyboardState GetKeyboardState()
     {
         NativeKeyboard.SetBuilderToCurrentState(_keyboardStateBuilder);
         return _keyboardStateBuilder.Build();
     }
 
-    // TODO: Add documentation.
+    /// <inheritdoc />
+    /// <remarks>
+    ///     When the cursor is locked and the window is focused, the backend moves the cursor to the window center and
+    ///     calculates the position delta from the cursor position observed before the move. This is a workaround based
+    ///     on cursor position and mouse-move events; it does not use raw mouse input.
+    /// </remarks>
     public MouseState GetMouseState()
     {
         if (_cursorLocked && _form.Focused)
@@ -76,16 +84,32 @@ public sealed class WindowsInputBackend : IInputBackend
         return mouseState;
     }
 
-    // TODO: Add documentation.
+    /// <inheritdoc />
+    /// <remarks>
+    ///     After a gamepad is detected as disconnected, the backend waits two seconds before polling it again. During
+    ///     that interval, this method returns a state with <see cref="GamepadState.IsConnected" /> set to
+    ///     <see langword="false" />.
+    /// </remarks>
     public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => XInputController.GetState(gamepadIndex, UseDefaultDeadZones);
 
-    // TODO: Add documentation.
+    /// <inheritdoc />
+    /// <remarks>
+    ///     Motor speeds are clamped to the range 0 to 1 before being sent to XInput. A vibration request made while a
+    ///     gamepad is disconnected is ignored and is not applied if the gamepad reconnects later.
+    /// </remarks>
     public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration) => XInputController.SetVibration(gamepadIndex, vibration);
 
     #region Event handlers
 
-    // TODO: Add documentation.
-    // TODO: Document it is current workaround for Locked mode and position delta.
+    /// <summary>
+    ///     Notifies the backend when the windowing system changes whether the cursor is locked.
+    /// </summary>
+    /// <param name="locked"><see langword="true" /> if the cursor is being locked; otherwise, <see langword="false" />.</param>
+    /// <returns><see langword="true" /> to indicate that this backend handles locked-cursor behavior.</returns>
+    /// <remarks>
+    ///     Wire this method to the windowing backend's cursor-lock callback so mouse position deltas can be calculated
+    ///     while the cursor is locked.
+    /// </remarks>
     public bool OnCursorLockedCallback(bool locked)
     {
         _cursorLocked = locked;
