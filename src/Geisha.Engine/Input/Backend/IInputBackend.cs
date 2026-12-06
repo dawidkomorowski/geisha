@@ -16,7 +16,6 @@ public interface IInputBackend
     //       If the HardwareInput is meant to nicely hold snapshot of direct input state of all devices for InputComponents then maybe it should
     //       be managed by Input System - Input System performs pooling of HardwareInput or explicitly mutates single instance (???) and it calls
     //       input backend only for per device state (lower level API)?
-    // TODO: Validate that Input System micro benchmarks still work correctly.
     // TODO: Add documentation.
     KeyboardInput GetKeyboardInput();
 
