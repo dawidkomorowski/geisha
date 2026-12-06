@@ -3,9 +3,8 @@
 namespace Geisha.Engine.Input;
 
 // TODO: Add documentation.
-// TODO: Should it be named Controller Buttons or Gamepad buttons?
 [Flags]
-public enum ControllerButtons
+public enum GamepadButtons
 {
     None = 0,
     DPadUp = 1 << 0,

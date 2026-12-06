@@ -29,10 +29,10 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
 
     public HardwareInput GetHardwareInput() => _hardwareInput;
 
-    public ControllerState GetControllerState(ControllerIndex controllerIndex) => _hardwareInput.GetControllerState(controllerIndex);
+    public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => _hardwareInput.GetGamepadState(gamepadIndex);
 
-    public void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration) =>
-        _inputBackend.SetControllerVibration(controllerIndex, vibration);
+    public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration) =>
+        _inputBackend.SetGamepadVibration(gamepadIndex, vibration);
 
     #endregion
 
@@ -42,19 +42,19 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
     {
         var keyboardInput = _inputBackend.GetKeyboardInput();
         var mouseInput = _inputBackend.GetMouseInput();
-        var controllerState1 = _inputBackend.GetControllerState(ControllerIndex.One);
-        var controllerState2 = _inputBackend.GetControllerState(ControllerIndex.Two);
-        var controllerState3 = _inputBackend.GetControllerState(ControllerIndex.Three);
-        var controllerState4 = _inputBackend.GetControllerState(ControllerIndex.Four);
+        var gamepadState1 = _inputBackend.GetGamepadState(GamepadIndex.One);
+        var gamepadState2 = _inputBackend.GetGamepadState(GamepadIndex.Two);
+        var gamepadState3 = _inputBackend.GetGamepadState(GamepadIndex.Three);
+        var gamepadState4 = _inputBackend.GetGamepadState(GamepadIndex.Four);
 
         _hardwareInput = new HardwareInput
         {
             KeyboardInput = keyboardInput,
             MouseInput = mouseInput,
-            Controller1 = controllerState1,
-            Controller2 = controllerState2,
-            Controller3 = controllerState3,
-            Controller4 = controllerState4
+            Gamepad1 = gamepadState1,
+            Gamepad2 = gamepadState2,
+            Gamepad3 = gamepadState3,
+            Gamepad4 = gamepadState4
         };
 
         foreach (var inputComponent in _inputComponents)
@@ -180,23 +180,23 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                     MouseButton.XButton2 => hardwareInput.MouseInput.XButton2,
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
                 };
-            case InputSource.InputKind.ControllerButton:
+            case InputSource.InputKind.GamepadButton:
             {
-                var (index, button) = inputSource.AsControllerButton();
-                return hardwareInput.GetControllerState(index)[button];
+                var (index, button) = inputSource.AsGamepadButton();
+                return hardwareInput.GetGamepadState(index)[button];
             }
-            case InputSource.InputKind.ControllerAxis:
+            case InputSource.InputKind.GamepadAxis:
             {
-                var (index, axis) = inputSource.AsControllerAxis();
-                var controllerState = hardwareInput.GetControllerState(index);
+                var (index, axis) = inputSource.AsGamepadAxis();
+                var gamepadState = hardwareInput.GetGamepadState(index);
                 return axis switch
                 {
-                    ControllerAxis.LeftStickX => AxisStateToActionState(controllerState.LeftStick.X, hardwareAction.Threshold),
-                    ControllerAxis.LeftStickY => AxisStateToActionState(controllerState.LeftStick.Y, hardwareAction.Threshold),
-                    ControllerAxis.RightStickX => AxisStateToActionState(controllerState.RightStick.X, hardwareAction.Threshold),
-                    ControllerAxis.RightStickY => AxisStateToActionState(controllerState.RightStick.Y, hardwareAction.Threshold),
-                    ControllerAxis.LeftTrigger => AxisStateToActionState(controllerState.LeftTrigger, hardwareAction.Threshold),
-                    ControllerAxis.RightTrigger => AxisStateToActionState(controllerState.RightTrigger, hardwareAction.Threshold),
+                    GamepadAxis.LeftStickX => AxisStateToActionState(gamepadState.LeftStick.X, hardwareAction.Threshold),
+                    GamepadAxis.LeftStickY => AxisStateToActionState(gamepadState.LeftStick.Y, hardwareAction.Threshold),
+                    GamepadAxis.RightStickX => AxisStateToActionState(gamepadState.RightStick.X, hardwareAction.Threshold),
+                    GamepadAxis.RightStickY => AxisStateToActionState(gamepadState.RightStick.Y, hardwareAction.Threshold),
+                    GamepadAxis.LeftTrigger => AxisStateToActionState(gamepadState.LeftTrigger, hardwareAction.Threshold),
+                    GamepadAxis.RightTrigger => AxisStateToActionState(gamepadState.RightTrigger, hardwareAction.Threshold),
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
                 };
             }
@@ -250,21 +250,21 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
                     MouseAxis.Y => -hardwareInput.MouseInput.PositionDelta.Y,
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
                 };
-            case InputSource.InputKind.ControllerAxis:
-                var (index, axis) = inputSource.AsControllerAxis();
-                var controllerState = hardwareInput.GetControllerState(index);
+            case InputSource.InputKind.GamepadAxis:
+                var (index, axis) = inputSource.AsGamepadAxis();
+                var gamepadState = hardwareInput.GetGamepadState(index);
                 return axis switch
                 {
-                    ControllerAxis.LeftStickX => controllerState.LeftStick.X,
-                    ControllerAxis.LeftStickY => controllerState.LeftStick.Y,
-                    ControllerAxis.RightStickX => controllerState.RightStick.X,
-                    ControllerAxis.RightStickY => controllerState.RightStick.Y,
-                    ControllerAxis.LeftTrigger => controllerState.LeftTrigger,
-                    ControllerAxis.RightTrigger => controllerState.RightTrigger,
+                    GamepadAxis.LeftStickX => gamepadState.LeftStick.X,
+                    GamepadAxis.LeftStickY => gamepadState.LeftStick.Y,
+                    GamepadAxis.RightStickX => gamepadState.RightStick.X,
+                    GamepadAxis.RightStickY => gamepadState.RightStick.Y,
+                    GamepadAxis.LeftTrigger => gamepadState.LeftTrigger,
+                    GamepadAxis.RightTrigger => gamepadState.RightTrigger,
                     _ => throw new InvalidOperationException() // TODO: Use unreachable exception?
                 };
             case InputSource.InputKind.MouseButton:
-            case InputSource.InputKind.ControllerButton:
+            case InputSource.InputKind.GamepadButton:
             default:
                 throw new InvalidOperationException($"Unexpected {nameof(InputSource.InputKind)}: {inputSource.Kind}");
         }

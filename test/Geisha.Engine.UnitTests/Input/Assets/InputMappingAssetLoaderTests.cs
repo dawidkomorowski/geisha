@@ -68,13 +68,13 @@ public class InputMappingAssetLoaderTests
                         new SerializableHardwareAction
                         {
                             Key = Key.Space,
-                            ControllerButton = ControllerButton.FaceBottom
+                            GamepadButton = GamepadButton.FaceBottom
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies multiple input devices [Key, ControllerButton]."),
+        ).SetName("Hardware action specifies multiple input devices [Key, GamepadButton]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -85,13 +85,13 @@ public class InputMappingAssetLoaderTests
                         new SerializableHardwareAction
                         {
                             Key = Key.Space,
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies multiple input devices [Key, ControllerAxis]."),
+        ).SetName("Hardware action specifies multiple input devices [Key, GamepadAxis]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -102,13 +102,13 @@ public class InputMappingAssetLoaderTests
                         new SerializableHardwareAction
                         {
                             MouseButton = MouseButton.Left,
-                            ControllerButton = ControllerButton.FaceBottom
+                            GamepadButton = GamepadButton.FaceBottom
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies multiple input devices [MouseButton, ControllerButton]."),
+        ).SetName("Hardware action specifies multiple input devices [MouseButton, GamepadButton]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -119,13 +119,13 @@ public class InputMappingAssetLoaderTests
                         new SerializableHardwareAction
                         {
                             MouseButton = MouseButton.Left,
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies multiple input devices [MouseButton, ControllerAxis]."),
+        ).SetName("Hardware action specifies multiple input devices [MouseButton, GamepadAxis]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -135,15 +135,15 @@ public class InputMappingAssetLoaderTests
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerButton = ControllerButton.FaceBottom,
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadButton = GamepadButton.FaceBottom,
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies multiple input devices [ControllerButton, ControllerAxis]."),
+        ).SetName("Hardware action specifies multiple input devices [GamepadButton, GamepadAxis]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -153,13 +153,13 @@ public class InputMappingAssetLoaderTests
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerButton = ControllerButton.FaceBottom
+                            GamepadButton = GamepadButton.FaceBottom
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies ControllerButton without ControllerIndex."),
+        ).SetName("Hardware action specifies GamepadButton without GamepadIndex."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -169,13 +169,13 @@ public class InputMappingAssetLoaderTests
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 },
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>()
             }
-        ).SetName("Hardware action specifies ControllerAxis without ControllerIndex."),
+        ).SetName("Hardware action specifies GamepadAxis without GamepadIndex."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -217,12 +217,12 @@ public class InputMappingAssetLoaderTests
                         new SerializableHardwareAxis
                         {
                             Key = Key.Up,
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 }
             }
-        ).SetName("Hardware axis specifies multiple input devices [Key, ControllerAxis]."),
+        ).SetName("Hardware axis specifies multiple input devices [Key, GamepadAxis]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -234,12 +234,12 @@ public class InputMappingAssetLoaderTests
                         new SerializableHardwareAxis
                         {
                             MouseAxis = MouseAxis.X,
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 }
             }
-        ).SetName("Hardware axis specifies multiple input devices [MouseAxis, ControllerAxis]."),
+        ).SetName("Hardware axis specifies multiple input devices [MouseAxis, GamepadAxis]."),
         new TestCaseData(
             new InputMappingAssetContent
             {
@@ -250,12 +250,12 @@ public class InputMappingAssetLoaderTests
                     {
                         new SerializableHardwareAxis
                         {
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 }
             }
-        ).SetName("Hardware axis specifies ControllerAxis without ControllerIndex.")
+        ).SetName("Hardware axis specifies GamepadAxis without GamepadIndex.")
     };
 
     [TestCaseSource(nameof(LoadThrowsExceptionTestCases))]
@@ -452,17 +452,17 @@ public class InputMappingAssetLoaderTests
                     Is.EqualTo(InputSource.Create(MouseButton.XButton2)));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
-        new LoadTestCase("Single controller button mapped as action",
+        new LoadTestCase("Single gamepad button mapped as action",
             new InputMappingAssetContent
             {
                 ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
                 {
-                    ["Action Controller1.FaceBottom"] = new[]
+                    ["Action Gamepad1.FaceBottom"] = new[]
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerButton = ControllerButton.FaceBottom
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadButton = GamepadButton.FaceBottom
                         }
                     }
                 },
@@ -473,23 +473,23 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.FaceBottom"));
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Gamepad1.FaceBottom"));
                 Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.FaceBottom)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadButton.FaceBottom)));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
-        new LoadTestCase("Single controller axis without threshold mapped as action",
+        new LoadTestCase("Single gamepad axis without threshold mapped as action",
             new InputMappingAssetContent
             {
                 ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
                 {
-                    ["Action Controller1.RightTrigger"] = new[]
+                    ["Action Gamepad1.RightTrigger"] = new[]
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerAxis = ControllerAxis.RightTrigger
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadAxis = GamepadAxis.RightTrigger
                         }
                     }
                 },
@@ -500,23 +500,23 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Gamepad1.RightTrigger"));
                 Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightTrigger)));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
             }),
-        new LoadTestCase("Single controller axis with threshold mapped as action",
+        new LoadTestCase("Single gamepad axis with threshold mapped as action",
             new InputMappingAssetContent
             {
                 ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
                 {
-                    ["Action Controller1.RightTrigger"] = new[]
+                    ["Action Gamepad1.RightTrigger"] = new[]
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerAxis = ControllerAxis.RightTrigger,
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadAxis = GamepadAxis.RightTrigger,
                             Threshold = 0.5
                         }
                     }
@@ -528,28 +528,28 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.RightTrigger"));
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Gamepad1.RightTrigger"));
                 Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(1));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightTrigger)));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.EqualTo(0.5));
             }),
-        new LoadTestCase("Multiple controllers mapped as single action",
+        new LoadTestCase("Multiple gamepads mapped as single action",
             new InputMappingAssetContent
             {
                 ActionMappings = new Dictionary<string, SerializableHardwareAction[]>
                 {
-                    ["Action Controller1.FaceBottom and Controller2.FaceBottom"] = new[]
+                    ["Action Gamepad1.FaceBottom and Gamepad2.FaceBottom"] = new[]
                     {
                         new SerializableHardwareAction
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerButton = ControllerButton.FaceBottom
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadButton = GamepadButton.FaceBottom
                         },
                         new SerializableHardwareAction
                         {
-                            ControllerIndex = ControllerIndex.Two,
-                            ControllerButton = ControllerButton.FaceBottom
+                            GamepadIndex = GamepadIndex.Two,
+                            GamepadButton = GamepadButton.FaceBottom
                         }
                     }
                 },
@@ -560,13 +560,13 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(0));
 
-                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Controller1.FaceBottom and Controller2.FaceBottom"));
+                Assert.That(mapping.ActionMappings[0].ActionName, Is.EqualTo("Action Gamepad1.FaceBottom and Gamepad2.FaceBottom"));
                 Assert.That(mapping.ActionMappings[0].HardwareActions, Has.Length.EqualTo(2));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.FaceBottom)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadButton.FaceBottom)));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[0].Threshold, Is.Zero);
                 Assert.That(mapping.ActionMappings[0].HardwareActions[1].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.Two, ControllerButton.FaceBottom)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.Two, GamepadButton.FaceBottom)));
                 Assert.That(mapping.ActionMappings[0].HardwareActions[1].Threshold, Is.Zero);
             }),
         new LoadTestCase("Multiple keyboard keys mapped as single axis",
@@ -642,18 +642,18 @@ public class InputMappingAssetLoaderTests
                     Is.EqualTo(InputSource.Create(MouseAxis.Y)));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
             }),
-        new LoadTestCase("Controller axis RightTrigger mapped as axis",
+        new LoadTestCase("Gamepad axis RightTrigger mapped as axis",
             new InputMappingAssetContent
             {
                 ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
                 {
-                    ["Axis Controller1.RightTrigger"] = new[]
+                    ["Axis Gamepad1.RightTrigger"] = new[]
                     {
                         new SerializableHardwareAxis
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerAxis = ControllerAxis.RightTrigger,
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadAxis = GamepadAxis.RightTrigger,
                             Scale = 1.02
                         }
                     }
@@ -664,30 +664,30 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
 
-                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Controller1.RightTrigger"));
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Gamepad1.RightTrigger"));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(1));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightTrigger)));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(1.02));
             }),
-        new LoadTestCase("Multiple controllers mapped as single axis",
+        new LoadTestCase("Multiple gamepads mapped as single axis",
             new InputMappingAssetContent
             {
                 ActionMappings = new Dictionary<string, SerializableHardwareAction[]>(),
                 AxisMappings = new Dictionary<string, SerializableHardwareAxis[]>
                 {
-                    ["Axis Controller1.RightTrigger and Controller2.RightTrigger"] = new[]
+                    ["Axis Gamepad1.RightTrigger and Gamepad2.RightTrigger"] = new[]
                     {
                         new SerializableHardwareAxis
                         {
-                            ControllerIndex = ControllerIndex.One,
-                            ControllerAxis = ControllerAxis.RightTrigger,
+                            GamepadIndex = GamepadIndex.One,
+                            GamepadAxis = GamepadAxis.RightTrigger,
                             Scale = 0.1
                         },
                         new SerializableHardwareAxis
                         {
-                            ControllerIndex = ControllerIndex.Two,
-                            ControllerAxis = ControllerAxis.RightTrigger,
+                            GamepadIndex = GamepadIndex.Two,
+                            GamepadAxis = GamepadAxis.RightTrigger,
                             Scale = 0.2
                         }
                     }
@@ -698,13 +698,13 @@ public class InputMappingAssetLoaderTests
                 Assert.That(mapping.ActionMappings, Has.Length.EqualTo(0));
                 Assert.That(mapping.AxisMappings, Has.Length.EqualTo(1));
 
-                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Controller1.RightTrigger and Controller2.RightTrigger"));
+                Assert.That(mapping.AxisMappings[0].AxisName, Is.EqualTo("Axis Gamepad1.RightTrigger and Gamepad2.RightTrigger"));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes, Has.Length.EqualTo(2));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightTrigger)));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[0].Scale, Is.EqualTo(0.1));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[1].InputSource,
-                    Is.EqualTo(InputSource.Create(ControllerIndex.Two, ControllerAxis.RightTrigger)));
+                    Is.EqualTo(InputSource.Create(GamepadIndex.Two, GamepadAxis.RightTrigger)));
                 Assert.That(mapping.AxisMappings[0].HardwareAxes[1].Scale, Is.EqualTo(0.2));
             })
     };

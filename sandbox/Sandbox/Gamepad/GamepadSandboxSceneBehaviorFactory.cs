@@ -7,16 +7,16 @@ using Geisha.Engine.Rendering;
 using Geisha.Engine.Rendering.Components;
 using Sandbox.Common;
 
-namespace Sandbox.GamepadController;
+namespace Sandbox.Gamepad;
 
-internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehaviorFactory
+internal sealed class GamepadSandboxSceneBehaviorFactory : ISceneBehaviorFactory
 {
-    private const string SceneBehaviorName = "GamepadControllerSandbox";
+    private const string SceneBehaviorName = "GamepadSandbox";
 
     private readonly CommonEntityFactory _commonEntityFactory;
     private readonly IAssetStore _assetStore;
 
-    public GamepadControllerSandboxSceneBehaviorFactory(CommonEntityFactory commonEntityFactory, IAssetStore assetStore)
+    public GamepadSandboxSceneBehaviorFactory(CommonEntityFactory commonEntityFactory, IAssetStore assetStore)
     {
         _commonEntityFactory = commonEntityFactory;
         _assetStore = assetStore;
@@ -24,14 +24,14 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
 
     public string BehaviorName => SceneBehaviorName;
 
-    public SceneBehavior Create(Scene scene) => new GamepadControllerSandboxSceneBehavior(scene, _commonEntityFactory, _assetStore);
+    public SceneBehavior Create(Scene scene) => new GamepadSandboxSceneBehavior(scene, _commonEntityFactory, _assetStore);
 
-    private sealed class GamepadControllerSandboxSceneBehavior : SceneBehavior
+    private sealed class GamepadSandboxSceneBehavior : SceneBehavior
     {
         private readonly CommonEntityFactory _commonEntityFactory;
         private readonly IAssetStore _assetStore;
 
-        public GamepadControllerSandboxSceneBehavior(Scene scene, CommonEntityFactory commonEntityFactory, IAssetStore assetStore) : base(scene)
+        public GamepadSandboxSceneBehavior(Scene scene, CommonEntityFactory commonEntityFactory, IAssetStore assetStore) : base(scene)
         {
             _commonEntityFactory = commonEntityFactory;
             _assetStore = assetStore;
@@ -57,7 +57,7 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
             var labelsTransform = labelGroup.CreateComponent<Transform2DComponent>();
             labelsTransform.Translation = new Vector2(-300, 400);
 
-            CreateText(labelGroup, new Vector2(0, 0), "Controller Status", 30);
+            CreateText(labelGroup, new Vector2(0, 0), "Gamepad Status", 30);
             var connectionStateLabel = CreateText(labelGroup, new Vector2(350, 0), string.Empty, 30);
 
             CreateText(labelGroup, new Vector2(0, -30), "Packet Number", 30);
@@ -144,44 +144,44 @@ internal sealed class GamepadControllerSandboxSceneBehaviorFactory : ISceneBehav
             var rightTriggerLowImage = CreateImage(rightTriggerGroup, "cfd9d3e9-2f04-4785-97d8-8835b448c8c3");
 
             // Behavior component setup
-            var controllerStateEntity = Scene.CreateEntity();
-            controllerStateEntity.CreateComponent<InputComponent>();
-            var controllerStateComponent = controllerStateEntity.CreateComponent<ControllerStateComponent>();
+            var gamepadStateEntity = Scene.CreateEntity();
+            gamepadStateEntity.CreateComponent<InputComponent>();
+            var gamepadStateComponent = gamepadStateEntity.CreateComponent<GamepadStateComponent>();
 
-            controllerStateComponent.ConnectionStateLabel = connectionStateLabel;
-            controllerStateComponent.PacketNumberLabel = packetNumberLabel;
-            controllerStateComponent.VibrationLabel = vibrationLabel;
-            controllerStateComponent.InputSourceLabel = inputSourceLabel;
+            gamepadStateComponent.ConnectionStateLabel = connectionStateLabel;
+            gamepadStateComponent.PacketNumberLabel = packetNumberLabel;
+            gamepadStateComponent.VibrationLabel = vibrationLabel;
+            gamepadStateComponent.InputSourceLabel = inputSourceLabel;
 
-            controllerStateComponent.XboxGuideImage = xboxGuideImage;
+            gamepadStateComponent.XboxGuideImage = xboxGuideImage;
 
-            controllerStateComponent.FaceBottomImage = faceBottomImage;
-            controllerStateComponent.FaceRightImage = faceRightImage;
-            controllerStateComponent.FaceLeftImage = faceLeftImage;
-            controllerStateComponent.FaceTopImage = faceTopImage;
+            gamepadStateComponent.FaceBottomImage = faceBottomImage;
+            gamepadStateComponent.FaceRightImage = faceRightImage;
+            gamepadStateComponent.FaceLeftImage = faceLeftImage;
+            gamepadStateComponent.FaceTopImage = faceTopImage;
 
-            controllerStateComponent.DPadUpImage = dPadUpImage;
-            controllerStateComponent.DPadDownImage = dPadDownImage;
-            controllerStateComponent.DPadLeftImage = dPadLeftImage;
-            controllerStateComponent.DPadRightImage = dPadRightImage;
+            gamepadStateComponent.DPadUpImage = dPadUpImage;
+            gamepadStateComponent.DPadDownImage = dPadDownImage;
+            gamepadStateComponent.DPadLeftImage = dPadLeftImage;
+            gamepadStateComponent.DPadRightImage = dPadRightImage;
 
-            controllerStateComponent.StartImage = startImage;
-            controllerStateComponent.BackImage = backImage;
+            gamepadStateComponent.StartImage = startImage;
+            gamepadStateComponent.BackImage = backImage;
 
-            controllerStateComponent.LeftStickImage = leftStickImage;
-            controllerStateComponent.LeftStickTransform = leftStickTransform;
+            gamepadStateComponent.LeftStickImage = leftStickImage;
+            gamepadStateComponent.LeftStickTransform = leftStickTransform;
 
-            controllerStateComponent.RightStickImage = rightStickImage;
-            controllerStateComponent.RightStickTransform = rightStickTransform;
+            gamepadStateComponent.RightStickImage = rightStickImage;
+            gamepadStateComponent.RightStickTransform = rightStickTransform;
 
-            controllerStateComponent.LeftShoulderImage = leftShoulderImage;
-            controllerStateComponent.RightShoulderImage = rightShoulderImage;
+            gamepadStateComponent.LeftShoulderImage = leftShoulderImage;
+            gamepadStateComponent.RightShoulderImage = rightShoulderImage;
 
-            controllerStateComponent.LeftTriggerHighImage = leftTriggerHighImage;
-            controllerStateComponent.LeftTriggerLowImage = leftTriggerLowImage;
+            gamepadStateComponent.LeftTriggerHighImage = leftTriggerHighImage;
+            gamepadStateComponent.LeftTriggerLowImage = leftTriggerLowImage;
 
-            controllerStateComponent.RightTriggerHighImage = rightTriggerHighImage;
-            controllerStateComponent.RightTriggerLowImage = rightTriggerLowImage;
+            gamepadStateComponent.RightTriggerHighImage = rightTriggerHighImage;
+            gamepadStateComponent.RightTriggerLowImage = rightTriggerLowImage;
         }
 
         private static TextRendererComponent CreateText(Entity parent, Vector2 position, string text, int fontSize)

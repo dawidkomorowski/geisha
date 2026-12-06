@@ -1,7 +1,7 @@
 ﻿namespace Geisha.Engine.Input;
 
 // TODO: Add documentation.
-public enum ControllerAxis
+public enum GamepadAxis
 {
     LeftStickX,
     LeftStickY,

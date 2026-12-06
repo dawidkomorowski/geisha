@@ -29,9 +29,9 @@ public class InputSystemTests
         _inputBackend.GetMouseInput().ThrowsForAnyArgs(
             new InvalidOperationException("GetMouseInput() not configured. Use: _inputBackend.Configure().GetMouseInput().Returns(mouseInput);")
         );
-        _inputBackend.GetControllerState(Arg.Any<ControllerIndex>()).ThrowsForAnyArgs(
+        _inputBackend.GetGamepadState(Arg.Any<GamepadIndex>()).ThrowsForAnyArgs(
             new InvalidOperationException(
-                "GetControllerState() not configured. Use: _inputBackend.Configure().GetControllerState(controllerIndex).Returns(controllerState);")
+                "GetGamepadState() not configured. Use: _inputBackend.Configure().GetGamepadState(gamepadIndex).Returns(gamepadState);")
         );
 
         _inputSystem = new InputSystem(_inputBackend);
@@ -48,23 +48,23 @@ public class InputSystemTests
         _inputBackend.Configure().GetMouseInput().Returns(new MouseInput());
     }
 
-    private void MockEmptyControllerStateOnly()
+    private void MockEmptyGamepadStateOnly()
     {
-        _inputBackend.Configure().GetControllerState(ControllerIndex.One)
-            .Returns(new ControllerState { Index = ControllerIndex.One });
-        _inputBackend.Configure().GetControllerState(ControllerIndex.Two)
-            .Returns(new ControllerState { Index = ControllerIndex.Two });
-        _inputBackend.Configure().GetControllerState(ControllerIndex.Three)
-            .Returns(new ControllerState { Index = ControllerIndex.Three });
-        _inputBackend.Configure().GetControllerState(ControllerIndex.Four)
-            .Returns(new ControllerState { Index = ControllerIndex.Four });
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.One)
+            .Returns(new GamepadState { Index = GamepadIndex.One });
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.Two)
+            .Returns(new GamepadState { Index = GamepadIndex.Two });
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.Three)
+            .Returns(new GamepadState { Index = GamepadIndex.Three });
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.Four)
+            .Returns(new GamepadState { Index = GamepadIndex.Four });
     }
 
     private void MockEmptyInput()
     {
         MockEmptyKeyboardInputOnly();
         MockEmptyMouseInputOnly();
-        MockEmptyControllerStateOnly();
+        MockEmptyGamepadStateOnly();
     }
 
     private void MockKeyboardInput(KeyboardInput keyboardInput)
@@ -79,20 +79,20 @@ public class InputSystemTests
         _inputBackend.Configure().GetMouseInput().Returns(mouseInput);
     }
 
-    private void MockControllerState(ControllerIndex controllerIndex, ControllerState controllerState)
+    private void MockGamepadState(GamepadIndex gamepadIndex, GamepadState gamepadState)
     {
         MockEmptyInput();
-        _inputBackend.Configure().GetControllerState(controllerIndex).Returns(controllerState);
+        _inputBackend.Configure().GetGamepadState(gamepadIndex).Returns(gamepadState);
     }
 
     private void MockInput(HardwareInput hardwareInput)
     {
         _inputBackend.Configure().GetKeyboardInput().Returns(hardwareInput.KeyboardInput);
         _inputBackend.Configure().GetMouseInput().Returns(hardwareInput.MouseInput);
-        _inputBackend.Configure().GetControllerState(ControllerIndex.One).Returns(hardwareInput.Controller1);
-        _inputBackend.Configure().GetControllerState(ControllerIndex.Two).Returns(hardwareInput.Controller2);
-        _inputBackend.Configure().GetControllerState(ControllerIndex.Three).Returns(hardwareInput.Controller3);
-        _inputBackend.Configure().GetControllerState(ControllerIndex.Four).Returns(hardwareInput.Controller4);
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.One).Returns(hardwareInput.Gamepad1);
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.Two).Returns(hardwareInput.Gamepad2);
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.Three).Returns(hardwareInput.Gamepad3);
+        _inputBackend.Configure().GetGamepadState(GamepadIndex.Four).Returns(hardwareInput.Gamepad4);
     }
 
     [Test]
@@ -238,10 +238,10 @@ public class InputSystemTests
         {
             KeyboardInput = new KeyboardInputBuilder { Up = true }.Build(),
             MouseInput = new MouseInputBuilder { Position = new Vector2(12, 34) }.Build(),
-            Controller1 = new ControllerState { Index = ControllerIndex.One, LeftStick = new Vector2(1, 2) },
-            Controller2 = new ControllerState { Index = ControllerIndex.Two, LeftStick = new Vector2(3, 4) },
-            Controller3 = new ControllerState { Index = ControllerIndex.Three, LeftStick = new Vector2(5, 6) },
-            Controller4 = new ControllerState { Index = ControllerIndex.Four, LeftStick = new Vector2(7, 8) }
+            Gamepad1 = new GamepadState { Index = GamepadIndex.One, LeftStick = new Vector2(1, 2) },
+            Gamepad2 = new GamepadState { Index = GamepadIndex.Two, LeftStick = new Vector2(3, 4) },
+            Gamepad3 = new GamepadState { Index = GamepadIndex.Three, LeftStick = new Vector2(5, 6) },
+            Gamepad4 = new GamepadState { Index = GamepadIndex.Four, LeftStick = new Vector2(7, 8) }
         });
 
         // Act
@@ -251,14 +251,14 @@ public class InputSystemTests
         var hardwareInput = inputComponent.HardwareInput;
         Assert.That(hardwareInput.KeyboardInput.Up, Is.True);
         Assert.That(hardwareInput.MouseInput.Position, Is.EqualTo(new Vector2(12, 34)));
-        Assert.That(hardwareInput.Controller1.Index, Is.EqualTo(ControllerIndex.One));
-        Assert.That(hardwareInput.Controller1.LeftStick, Is.EqualTo(new Vector2(1, 2)));
-        Assert.That(hardwareInput.Controller2.Index, Is.EqualTo(ControllerIndex.Two));
-        Assert.That(hardwareInput.Controller2.LeftStick, Is.EqualTo(new Vector2(3, 4)));
-        Assert.That(hardwareInput.Controller3.Index, Is.EqualTo(ControllerIndex.Three));
-        Assert.That(hardwareInput.Controller3.LeftStick, Is.EqualTo(new Vector2(5, 6)));
-        Assert.That(hardwareInput.Controller4.Index, Is.EqualTo(ControllerIndex.Four));
-        Assert.That(hardwareInput.Controller4.LeftStick, Is.EqualTo(new Vector2(7, 8)));
+        Assert.That(hardwareInput.Gamepad1.Index, Is.EqualTo(GamepadIndex.One));
+        Assert.That(hardwareInput.Gamepad1.LeftStick, Is.EqualTo(new Vector2(1, 2)));
+        Assert.That(hardwareInput.Gamepad2.Index, Is.EqualTo(GamepadIndex.Two));
+        Assert.That(hardwareInput.Gamepad2.LeftStick, Is.EqualTo(new Vector2(3, 4)));
+        Assert.That(hardwareInput.Gamepad3.Index, Is.EqualTo(GamepadIndex.Three));
+        Assert.That(hardwareInput.Gamepad3.LeftStick, Is.EqualTo(new Vector2(5, 6)));
+        Assert.That(hardwareInput.Gamepad4.Index, Is.EqualTo(GamepadIndex.Four));
+        Assert.That(hardwareInput.Gamepad4.LeftStick, Is.EqualTo(new Vector2(7, 8)));
     }
 
     [Test]
@@ -721,71 +721,71 @@ public class InputSystemTests
 
     #endregion
 
-    #region Controller test cases
+    #region Gamepad test cases
 
-    [TestCase(ControllerIndex.One)]
-    [TestCase(ControllerIndex.Two)]
-    [TestCase(ControllerIndex.Three)]
-    [TestCase(ControllerIndex.Four)]
-    public void GetControllerState_ShouldReturnSnapshotOfControllerState(ControllerIndex controllerIndex)
+    [TestCase(GamepadIndex.One)]
+    [TestCase(GamepadIndex.Two)]
+    [TestCase(GamepadIndex.Three)]
+    [TestCase(GamepadIndex.Four)]
+    public void GetGamepadState_ShouldReturnSnapshotOfGamepadState(GamepadIndex gamepadIndex)
     {
         // Arrange
-        var controllerState1 = new ControllerState { PacketNumber = 123 };
-        var controllerState2 = new ControllerState { PacketNumber = 456 };
+        var gamepadState1 = new GamepadState { PacketNumber = 123 };
+        var gamepadState2 = new GamepadState { PacketNumber = 456 };
 
-        MockControllerState(controllerIndex, controllerState1);
+        MockGamepadState(gamepadIndex, gamepadState1);
 
         // Act
         _inputSystem.ProcessInput();
-        var actual1 = _inputSystem.GetControllerState(controllerIndex);
-        MockControllerState(controllerIndex, controllerState2);
-        var actual2 = _inputSystem.GetControllerState(controllerIndex);
+        var actual1 = _inputSystem.GetGamepadState(gamepadIndex);
+        MockGamepadState(gamepadIndex, gamepadState2);
+        var actual2 = _inputSystem.GetGamepadState(gamepadIndex);
 
         // Assert
-        Assert.That(actual1, Is.EqualTo(controllerState1));
-        Assert.That(actual2, Is.EqualTo(controllerState1));
+        Assert.That(actual1, Is.EqualTo(gamepadState1));
+        Assert.That(actual2, Is.EqualTo(gamepadState1));
     }
 
     [Test]
-    public void SetControllerVibration_ShouldSetControllerVibrationOnInputBackend()
+    public void SetGamepadVibration_ShouldSetGamepadVibrationOnInputBackend()
     {
         // Arrange
-        var vibration = new Vibration
+        var vibration = new GamepadVibration
         {
             LeftMotorSpeed = 12.34,
             RightMotorSpeed = 56.78
         };
 
         // Act
-        _inputSystem.SetControllerVibration(ControllerIndex.One, vibration);
+        _inputSystem.SetGamepadVibration(GamepadIndex.One, vibration);
 
         // Assert
-        _inputBackend.Received(1).SetControllerVibration(ControllerIndex.One, vibration);
+        _inputBackend.Received(1).SetGamepadVibration(GamepadIndex.One, vibration);
     }
 
     [TestCase(false, false, false, false, false, false, false)]
     [TestCase(true, true, true, true, true, true, true)]
     [TestCase(true, false, true, false, true, false, true)]
     [TestCase(false, true, false, true, false, true, true)]
-    public void ProcessInput_Controller_ShouldSetActionStatesAccordingToControllerButtonStateAndInputMapping(bool dPadRight, bool dPadLeft, bool dPadUp,
+    public void ProcessInput_Gamepad_ShouldSetActionStatesAccordingToGamepadButtonStateAndInputMapping(bool dPadRight, bool dPadLeft, bool dPadUp,
         bool buttonFaceBottom, bool expectedRight, bool expectedLeft, bool expectedJump)
     {
         // Arrange
-        _inputScene.AddInputWithControllerButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
+        _inputScene.AddInputWithGamepadButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
 
-        var buttons = ControllerButtons.None;
-        buttons |= dPadRight ? ControllerButtons.DPadRight : ControllerButtons.None;
-        buttons |= dPadLeft ? ControllerButtons.DPadLeft : ControllerButtons.None;
-        buttons |= dPadUp ? ControllerButtons.DPadUp : ControllerButtons.None;
-        buttons |= buttonFaceBottom ? ControllerButtons.FaceBottom : ControllerButtons.None;
+        var buttons = GamepadButtons.None;
+        buttons |= dPadRight ? GamepadButtons.DPadRight : GamepadButtons.None;
+        buttons |= dPadLeft ? GamepadButtons.DPadLeft : GamepadButtons.None;
+        buttons |= dPadUp ? GamepadButtons.DPadUp : GamepadButtons.None;
+        buttons |= buttonFaceBottom ? GamepadButtons.FaceBottom : GamepadButtons.None;
 
-        var controllerState = new ControllerState
+        var gamepadState = new GamepadState
         {
-            Index = ControllerIndex.One,
+            Index = GamepadIndex.One,
             Buttons = buttons
         };
 
-        MockControllerState(ControllerIndex.One, controllerState);
+        MockGamepadState(GamepadIndex.One, gamepadState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -809,20 +809,20 @@ public class InputSystemTests
     [TestCase(0, 0, 1, false, false, true)]
     [TestCase(1, 0, 1, true, false, true)]
     [TestCase(0.5, 0.5, 0, true, false, true)]
-    public void ProcessInput_Controller_ShouldSetActionStatesAccordingToControllerAxisStateAndInputMapping(double xPos, double yPos, double trigger,
+    public void ProcessInput_Gamepad_ShouldSetActionStatesAccordingToGamepadAxisStateAndInputMapping(double xPos, double yPos, double trigger,
         bool expectedRight, bool expectedLeft, bool expectedJump)
     {
         // Arrange
-        _inputScene.AddInputWithControllerAxisActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
+        _inputScene.AddInputWithGamepadAxisActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
 
-        var controllerState = new ControllerState
+        var gamepadState = new GamepadState
         {
-            Index = ControllerIndex.One,
+            Index = GamepadIndex.One,
             LeftStick = new Vector2(xPos, yPos),
             RightTrigger = trigger
         };
 
-        MockControllerState(ControllerIndex.One, controllerState);
+        MockGamepadState(GamepadIndex.One, gamepadState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -837,19 +837,19 @@ public class InputSystemTests
     [TestCase(0, 0, 0, 0)]
     [TestCase(0.5, 0.7, 0.5, 0.7)]
     [TestCase(-0.5, -0.7, -0.5, -0.7)]
-    public void ProcessInput_Controller_ShouldSetAxisStatesAccordingToControllerAxisStateAndInputMapping(double xPos, double yPos, double expectedLookRight,
+    public void ProcessInput_Gamepad_ShouldSetAxisStatesAccordingToGamepadAxisStateAndInputMapping(double xPos, double yPos, double expectedLookRight,
         double expectedLookUp)
     {
         // Arrange
-        _inputScene.AddInputWithControllerAxisAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
+        _inputScene.AddInputWithGamepadAxisAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
 
-        var controllerState = new ControllerState
+        var gamepadState = new GamepadState
         {
-            Index = ControllerIndex.One,
+            Index = GamepadIndex.One,
             RightStick = new Vector2(xPos, yPos)
         };
 
-        MockControllerState(ControllerIndex.One, controllerState);
+        MockGamepadState(GamepadIndex.One, gamepadState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -863,11 +863,11 @@ public class InputSystemTests
     [TestCase(true, true, true, true, 1, 1, 1)]
     [TestCase(true, false, true, false, 1, 0, 1)]
     [TestCase(false, true, false, true, 0, 1, 1)]
-    public void ProcessInput_Controller_ShouldCallActionBindingsAccordingToControllerStateAndInputMapping(bool dPadRight, bool dPadLeft,
+    public void ProcessInput_Gamepad_ShouldCallActionBindingsAccordingToGamepadStateAndInputMapping(bool dPadRight, bool dPadLeft,
         bool dPadUp, bool buttonFaceBottom, int expectedRightCount, int expectedLeftCount, int expectedJumpCount)
     {
         // Arrange
-        _inputScene.AddInputWithControllerButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
+        _inputScene.AddInputWithGamepadButtonActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
 
         var moveRightCallCounter = 0;
         var moveLeftCallCounter = 0;
@@ -877,23 +877,23 @@ public class InputSystemTests
         inputComponent.BindAction(moveLeft.ActionName, () => { moveLeftCallCounter++; });
         inputComponent.BindAction(jump.ActionName, () => { jumpCallCounter++; });
 
-        // Initialize action states based on controller state
-        MockControllerState(ControllerIndex.One, new ControllerState());
+        // Initialize action states based on gamepad state
+        MockGamepadState(GamepadIndex.One, new GamepadState());
         _inputSystem.ProcessInput();
 
-        var buttons = ControllerButtons.None;
-        buttons |= dPadRight ? ControllerButtons.DPadRight : ControllerButtons.None;
-        buttons |= dPadLeft ? ControllerButtons.DPadLeft : ControllerButtons.None;
-        buttons |= dPadUp ? ControllerButtons.DPadUp : ControllerButtons.None;
-        buttons |= buttonFaceBottom ? ControllerButtons.FaceBottom : ControllerButtons.None;
+        var buttons = GamepadButtons.None;
+        buttons |= dPadRight ? GamepadButtons.DPadRight : GamepadButtons.None;
+        buttons |= dPadLeft ? GamepadButtons.DPadLeft : GamepadButtons.None;
+        buttons |= dPadUp ? GamepadButtons.DPadUp : GamepadButtons.None;
+        buttons |= buttonFaceBottom ? GamepadButtons.FaceBottom : GamepadButtons.None;
 
-        var controllerState = new ControllerState
+        var gamepadState = new GamepadState
         {
-            Index = ControllerIndex.One,
+            Index = GamepadIndex.One,
             Buttons = buttons
         };
 
-        MockControllerState(ControllerIndex.One, controllerState);
+        MockGamepadState(GamepadIndex.One, gamepadState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -907,11 +907,11 @@ public class InputSystemTests
     [TestCase(0, 0, 0, 0)]
     [TestCase(0.5, 0.7, 0.5, 0.7)]
     [TestCase(-0.5, -0.7, -0.5, -0.7)]
-    public void ProcessInput_Controller_ShouldCallAxisBindingsAccordingToControllerStateAndInputMapping(double xPos, double yPos, double expectedLookRight,
+    public void ProcessInput_Gamepad_ShouldCallAxisBindingsAccordingToGamepadStateAndInputMapping(double xPos, double yPos, double expectedLookRight,
         double expectedLookUp)
     {
         // Arrange
-        _inputScene.AddInputWithControllerAxisAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
+        _inputScene.AddInputWithGamepadAxisAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
 
         var lookRightCallCounter = 0;
         var lookUpCallCounter = 0;
@@ -930,13 +930,13 @@ public class InputSystemTests
             lookUpState = value;
         });
 
-        var controllerState = new ControllerState
+        var gamepadState = new GamepadState
         {
-            Index = ControllerIndex.One,
+            Index = GamepadIndex.One,
             RightStick = new Vector2(xPos, yPos)
         };
 
-        MockControllerState(ControllerIndex.One, controllerState);
+        MockGamepadState(GamepadIndex.One, gamepadState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -950,13 +950,13 @@ public class InputSystemTests
     }
 
     [Test]
-    public void ProcessInput_Controller_ShouldRespectMappingForMultipleControllers()
+    public void ProcessInput_Gamepad_ShouldRespectMappingForMultipleGamepads()
     {
         // Arrange
         var inputMapping = InputMapping
             .CreateBuilder()
-            .MapAction("Controller1", ControllerIndex.One, ControllerButton.FaceBottom)
-            .MapAction("Controller2", ControllerIndex.Two, ControllerButton.FaceBottom)
+            .MapAction("Gamepad1", GamepadIndex.One, GamepadButton.FaceBottom)
+            .MapAction("Gamepad2", GamepadIndex.Two, GamepadButton.FaceBottom)
             .Build();
 
         var inputComponent = _inputScene.AddInput();
@@ -964,29 +964,29 @@ public class InputSystemTests
 
         MockInput(new HardwareInput
         {
-            Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.FaceBottom },
-            Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.None }
+            Gamepad1 = new GamepadState { Index = GamepadIndex.One, Buttons = GamepadButtons.FaceBottom },
+            Gamepad2 = new GamepadState { Index = GamepadIndex.Two, Buttons = GamepadButtons.None }
         });
 
         // Act 1
         _inputSystem.ProcessInput();
 
         // Assert 1
-        Assert.That(inputComponent.GetActionState("Controller1"), Is.True);
-        Assert.That(inputComponent.GetActionState("Controller2"), Is.False);
+        Assert.That(inputComponent.GetActionState("Gamepad1"), Is.True);
+        Assert.That(inputComponent.GetActionState("Gamepad2"), Is.False);
 
         // Act 2
         MockInput(new HardwareInput
         {
-            Controller1 = new ControllerState { Index = ControllerIndex.One, Buttons = ControllerButtons.None },
-            Controller2 = new ControllerState { Index = ControllerIndex.Two, Buttons = ControllerButtons.FaceBottom }
+            Gamepad1 = new GamepadState { Index = GamepadIndex.One, Buttons = GamepadButtons.None },
+            Gamepad2 = new GamepadState { Index = GamepadIndex.Two, Buttons = GamepadButtons.FaceBottom }
         });
 
         _inputSystem.ProcessInput();
 
         // Assert 2
-        Assert.That(inputComponent.GetActionState("Controller1"), Is.False);
-        Assert.That(inputComponent.GetActionState("Controller2"), Is.True);
+        Assert.That(inputComponent.GetActionState("Gamepad1"), Is.False);
+        Assert.That(inputComponent.GetActionState("Gamepad2"), Is.True);
     }
 
     #endregion
@@ -1105,15 +1105,15 @@ public class InputSystemTests
             inputComponent.InputMapping = inputMapping;
         }
 
-        public void AddInputWithControllerButtonActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
+        public void AddInputWithGamepadButtonActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
             out ActionMapping jump)
         {
             var inputMapping = InputMapping
                 .CreateBuilder()
-                .MapAction(nameof(moveRight), ControllerIndex.One, ControllerButton.DPadRight)
-                .MapAction(nameof(moveLeft), ControllerIndex.One, ControllerButton.DPadLeft)
-                .MapAction(nameof(jump), ControllerIndex.One, ControllerButton.DPadUp)
-                .MapAction(nameof(jump), ControllerIndex.One, ControllerButton.FaceBottom)
+                .MapAction(nameof(moveRight), GamepadIndex.One, GamepadButton.DPadRight)
+                .MapAction(nameof(moveLeft), GamepadIndex.One, GamepadButton.DPadLeft)
+                .MapAction(nameof(jump), GamepadIndex.One, GamepadButton.DPadUp)
+                .MapAction(nameof(jump), GamepadIndex.One, GamepadButton.FaceBottom)
                 .Build();
 
             moveRight = GetActionMapping(inputMapping, nameof(moveRight));
@@ -1125,15 +1125,15 @@ public class InputSystemTests
             inputComponent.InputMapping = inputMapping;
         }
 
-        public void AddInputWithControllerAxisActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
+        public void AddInputWithGamepadAxisActionMapping(out InputComponent inputComponent, out ActionMapping moveRight, out ActionMapping moveLeft,
             out ActionMapping jump)
         {
             var inputMapping = InputMapping
                 .CreateBuilder()
-                .MapAction(nameof(moveRight), ControllerIndex.One, ControllerAxis.LeftStickX, 0.5)
-                .MapAction(nameof(moveLeft), ControllerIndex.One, ControllerAxis.LeftStickX, -0.5)
-                .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.LeftStickY, 0.5)
-                .MapAction(nameof(jump), ControllerIndex.One, ControllerAxis.RightTrigger, 0.5)
+                .MapAction(nameof(moveRight), GamepadIndex.One, GamepadAxis.LeftStickX, 0.5)
+                .MapAction(nameof(moveLeft), GamepadIndex.One, GamepadAxis.LeftStickX, -0.5)
+                .MapAction(nameof(jump), GamepadIndex.One, GamepadAxis.LeftStickY, 0.5)
+                .MapAction(nameof(jump), GamepadIndex.One, GamepadAxis.RightTrigger, 0.5)
                 .Build();
 
             moveRight = GetActionMapping(inputMapping, nameof(moveRight));
@@ -1145,12 +1145,12 @@ public class InputSystemTests
             inputComponent.InputMapping = inputMapping;
         }
 
-        public void AddInputWithControllerAxisAxisMapping(out InputComponent inputComponent, out AxisMapping lookRight, out AxisMapping lookUp)
+        public void AddInputWithGamepadAxisAxisMapping(out InputComponent inputComponent, out AxisMapping lookRight, out AxisMapping lookUp)
         {
             var inputMapping = InputMapping
                 .CreateBuilder()
-                .MapAxis(nameof(lookRight), ControllerIndex.One, ControllerAxis.RightStickX, 1.0)
-                .MapAxis(nameof(lookUp), ControllerIndex.One, ControllerAxis.RightStickY, 1.0)
+                .MapAxis(nameof(lookRight), GamepadIndex.One, GamepadAxis.RightStickX, 1.0)
+                .MapAxis(nameof(lookUp), GamepadIndex.One, GamepadAxis.RightStickY, 1.0)
                 .Build();
 
             lookRight = GetAxisMapping(inputMapping, nameof(lookRight));

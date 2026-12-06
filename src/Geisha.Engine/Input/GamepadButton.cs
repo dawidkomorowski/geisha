@@ -1,7 +1,7 @@
 ﻿namespace Geisha.Engine.Input;
 
 // TODO: Add documentation.
-public enum ControllerButton
+public enum GamepadButton
 {
     DPadUp,
     DPadDown,

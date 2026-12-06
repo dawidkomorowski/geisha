@@ -13,10 +13,10 @@ public sealed class HardwareInput
     {
         KeyboardInput = default;
         MouseInput = default;
-        Controller1 = new ControllerState { Index = ControllerIndex.One };
-        Controller2 = new ControllerState { Index = ControllerIndex.Two };
-        Controller3 = new ControllerState { Index = ControllerIndex.Three };
-        Controller4 = new ControllerState { Index = ControllerIndex.Four };
+        Gamepad1 = new GamepadState { Index = GamepadIndex.One };
+        Gamepad2 = new GamepadState { Index = GamepadIndex.Two };
+        Gamepad3 = new GamepadState { Index = GamepadIndex.Three };
+        Gamepad4 = new GamepadState { Index = GamepadIndex.Four };
     }
 
     /// <summary>
@@ -35,24 +35,24 @@ public sealed class HardwareInput
     public MouseInput MouseInput { get; init; }
 
     // TODO: Add documentation.
-    public ControllerState Controller1 { get; init; }
+    public GamepadState Gamepad1 { get; init; }
 
     // TODO: Add documentation.
-    public ControllerState Controller2 { get; init; }
+    public GamepadState Gamepad2 { get; init; }
 
     // TODO: Add documentation.
-    public ControllerState Controller3 { get; init; }
+    public GamepadState Gamepad3 { get; init; }
 
     // TODO: Add documentation.
-    public ControllerState Controller4 { get; init; }
+    public GamepadState Gamepad4 { get; init; }
 
     // TODO: Add documentation.
-    public ControllerState GetControllerState(ControllerIndex index) => index switch
+    public GamepadState GetGamepadState(GamepadIndex index) => index switch
     {
-        ControllerIndex.One => Controller1,
-        ControllerIndex.Two => Controller2,
-        ControllerIndex.Three => Controller3,
-        ControllerIndex.Four => Controller4,
+        GamepadIndex.One => Gamepad1,
+        GamepadIndex.Two => Gamepad2,
+        GamepadIndex.Three => Gamepad3,
+        GamepadIndex.Four => Gamepad4,
         _ => throw new ArgumentOutOfRangeException(nameof(index), index, null)
     };
 }

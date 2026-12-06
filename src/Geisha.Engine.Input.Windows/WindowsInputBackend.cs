@@ -37,7 +37,7 @@ public sealed class WindowsInputBackend : IInputBackend
     }
 
     // TODO: Add documentation.
-    // TODO: What should be a default value? True makes sense if by default the engine should have reasonable controller handling.
+    // TODO: What should be a default value? True makes sense if by default the engine should have reasonable gamepad handling.
     public bool UseDefaultDeadZones { get; set; } = true;
 
     // TODO: Add documentation.
@@ -78,10 +78,10 @@ public sealed class WindowsInputBackend : IInputBackend
     }
 
     // TODO: Add documentation.
-    public ControllerState GetControllerState(ControllerIndex controllerIndex) => XInputController.GetState(controllerIndex, UseDefaultDeadZones);
+    public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => XInputController.GetState(gamepadIndex, UseDefaultDeadZones);
 
     // TODO: Add documentation.
-    public void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration) => XInputController.SetVibration(controllerIndex, vibration);
+    public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration) => XInputController.SetVibration(gamepadIndex, vibration);
 
     #region Event handlers
 

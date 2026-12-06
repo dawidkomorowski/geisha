@@ -41,24 +41,24 @@ internal static class XInputController
     private static readonly ControllerContext Controller3 = new(UserIndex.Three);
     private static readonly ControllerContext Controller4 = new(UserIndex.Four);
 
-    private static ControllerContext GetControllerContext(ControllerIndex controllerIndex) => controllerIndex switch
+    private static ControllerContext GetControllerContext(GamepadIndex gamepadIndex) => gamepadIndex switch
     {
-        ControllerIndex.One => Controller1,
-        ControllerIndex.Two => Controller2,
-        ControllerIndex.Three => Controller3,
-        ControllerIndex.Four => Controller4,
-        _ => throw new ArgumentOutOfRangeException(nameof(controllerIndex), controllerIndex, null)
+        GamepadIndex.One => Controller1,
+        GamepadIndex.Two => Controller2,
+        GamepadIndex.Three => Controller3,
+        GamepadIndex.Four => Controller4,
+        _ => throw new ArgumentOutOfRangeException(nameof(gamepadIndex), gamepadIndex, null)
     };
 
-    public static ControllerState GetState(ControllerIndex controllerIndex, bool useDefaultDeadZones)
+    public static GamepadState GetState(GamepadIndex gamepadIndex, bool useDefaultDeadZones)
     {
-        var controllerContext = GetControllerContext(controllerIndex);
+        var controllerContext = GetControllerContext(gamepadIndex);
 
         if (controllerContext.WaitingForReconnect)
         {
-            return new ControllerState
+            return new GamepadState
             {
-                Index = controllerIndex,
+                Index = gamepadIndex,
                 IsConnected = false
             };
         }
@@ -82,9 +82,9 @@ internal static class XInputController
         var leftStickNormalized = NormalizeXInputStick(xInputState.Gamepad.LeftThumbX, xInputState.Gamepad.LeftThumbY, leftStickDeadZone);
         var rightStickNormalized = NormalizeXInputStick(xInputState.Gamepad.RightThumbX, xInputState.Gamepad.RightThumbY, rightStickDeadZone);
 
-        return new ControllerState
+        return new GamepadState
         {
-            Index = controllerIndex,
+            Index = gamepadIndex,
             IsConnected = isConnected,
             PacketNumber = xInputState.PacketNumber,
             Buttons = MapXInputButtons(xInputState.Gamepad.Buttons),
@@ -95,9 +95,9 @@ internal static class XInputController
         };
     }
 
-    public static void SetVibration(ControllerIndex controllerIndex, Vibration vibration)
+    public static void SetVibration(GamepadIndex gamepadIndex, GamepadVibration vibration)
     {
-        var controllerContext = GetControllerContext(controllerIndex);
+        var controllerContext = GetControllerContext(gamepadIndex);
 
         if (controllerContext.WaitingForReconnect)
         {
@@ -151,38 +151,38 @@ internal static class XInputController
 
     private static double NormalizeShort(short value) => value >= 0 ? (double)value / short.MaxValue : (double)value / -short.MinValue;
 
-    private static ControllerButtons MapXInputButtons(GamepadButtonFlags xInputButtons)
+    private static GamepadButtons MapXInputButtons(GamepadButtonFlags xInputButtons)
     {
-        var buttons = ControllerButtons.None;
+        var buttons = GamepadButtons.None;
 
         if ((xInputButtons & GamepadButtonFlags.DPadUp) == GamepadButtonFlags.DPadUp)
-            buttons |= ControllerButtons.DPadUp;
+            buttons |= GamepadButtons.DPadUp;
         if ((xInputButtons & GamepadButtonFlags.DPadDown) == GamepadButtonFlags.DPadDown)
-            buttons |= ControllerButtons.DPadDown;
+            buttons |= GamepadButtons.DPadDown;
         if ((xInputButtons & GamepadButtonFlags.DPadLeft) == GamepadButtonFlags.DPadLeft)
-            buttons |= ControllerButtons.DPadLeft;
+            buttons |= GamepadButtons.DPadLeft;
         if ((xInputButtons & GamepadButtonFlags.DPadRight) == GamepadButtonFlags.DPadRight)
-            buttons |= ControllerButtons.DPadRight;
+            buttons |= GamepadButtons.DPadRight;
         if ((xInputButtons & GamepadButtonFlags.Start) == GamepadButtonFlags.Start)
-            buttons |= ControllerButtons.Start;
+            buttons |= GamepadButtons.Start;
         if ((xInputButtons & GamepadButtonFlags.Back) == GamepadButtonFlags.Back)
-            buttons |= ControllerButtons.Back;
+            buttons |= GamepadButtons.Back;
         if ((xInputButtons & GamepadButtonFlags.LeftThumb) == GamepadButtonFlags.LeftThumb)
-            buttons |= ControllerButtons.LeftStick;
+            buttons |= GamepadButtons.LeftStick;
         if ((xInputButtons & GamepadButtonFlags.RightThumb) == GamepadButtonFlags.RightThumb)
-            buttons |= ControllerButtons.RightStick;
+            buttons |= GamepadButtons.RightStick;
         if ((xInputButtons & GamepadButtonFlags.LeftShoulder) == GamepadButtonFlags.LeftShoulder)
-            buttons |= ControllerButtons.LeftShoulder;
+            buttons |= GamepadButtons.LeftShoulder;
         if ((xInputButtons & GamepadButtonFlags.RightShoulder) == GamepadButtonFlags.RightShoulder)
-            buttons |= ControllerButtons.RightShoulder;
+            buttons |= GamepadButtons.RightShoulder;
         if ((xInputButtons & GamepadButtonFlags.A) == GamepadButtonFlags.A)
-            buttons |= ControllerButtons.FaceBottom;
+            buttons |= GamepadButtons.FaceBottom;
         if ((xInputButtons & GamepadButtonFlags.B) == GamepadButtonFlags.B)
-            buttons |= ControllerButtons.FaceRight;
+            buttons |= GamepadButtons.FaceRight;
         if ((xInputButtons & GamepadButtonFlags.X) == GamepadButtonFlags.X)
-            buttons |= ControllerButtons.FaceLeft;
+            buttons |= GamepadButtons.FaceLeft;
         if ((xInputButtons & GamepadButtonFlags.Y) == GamepadButtonFlags.Y)
-            buttons |= ControllerButtons.FaceTop;
+            buttons |= GamepadButtons.FaceTop;
 
         return buttons;
     }

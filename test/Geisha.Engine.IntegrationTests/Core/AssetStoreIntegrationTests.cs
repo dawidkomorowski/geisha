@@ -84,14 +84,14 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
         Assert.That(inputMapping.ActionMappings[0].HardwareActions[0].InputSource,
             Is.EqualTo(InputSource.Create(Key.Space)));
         Assert.That(inputMapping.ActionMappings[0].HardwareActions[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerButton.FaceBottom)));
+            Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadButton.FaceBottom)));
 
         Assert.That(inputMapping.ActionMappings[1].ActionName, Is.EqualTo("Fire"));
         Assert.That(inputMapping.ActionMappings[1].HardwareActions, Has.Length.EqualTo(2));
         Assert.That(inputMapping.ActionMappings[1].HardwareActions[0].InputSource,
             Is.EqualTo(InputSource.Create(MouseButton.Left)));
         Assert.That(inputMapping.ActionMappings[1].HardwareActions[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightTrigger)));
+            Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightTrigger)));
         Assert.That(inputMapping.ActionMappings[1].HardwareActions[1].Threshold, Is.EqualTo(0.5));
 
         Assert.That(inputMapping.AxisMappings.Count, Is.EqualTo(4));
@@ -105,7 +105,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(Key.S)));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[1].Scale, Is.EqualTo(-1));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[2].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftStickY)));
+            Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.LeftStickY)));
         Assert.That(inputMapping.AxisMappings[0].HardwareAxes[2].Scale, Is.EqualTo(1));
         // Axis mapping 2
         Assert.That(inputMapping.AxisMappings[1].AxisName, Is.EqualTo("MoveRight"));
@@ -117,7 +117,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(Key.A)));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[1].Scale, Is.EqualTo(-1));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[2].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.LeftStickX)));
+            Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.LeftStickX)));
         Assert.That(inputMapping.AxisMappings[1].HardwareAxes[2].Scale, Is.EqualTo(1));
         // Axis mapping 3
         Assert.That(inputMapping.AxisMappings[2].AxisName, Is.EqualTo("LookUp"));
@@ -126,7 +126,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(MouseAxis.Y)));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[0].Scale, Is.EqualTo(1));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightStickY)));
+            Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightStickY)));
         Assert.That(inputMapping.AxisMappings[2].HardwareAxes[1].Scale, Is.EqualTo(1));
         // Axis mapping 4
         Assert.That(inputMapping.AxisMappings[3].AxisName, Is.EqualTo("LookRight"));
@@ -135,7 +135,7 @@ public class AssetStoreIntegrationTests : IntegrationTests<AssetStoreIntegration
             Is.EqualTo(InputSource.Create(MouseAxis.X)));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[0].Scale, Is.EqualTo(1));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[1].InputSource,
-            Is.EqualTo(InputSource.Create(ControllerIndex.One, ControllerAxis.RightStickX)));
+            Is.EqualTo(InputSource.Create(GamepadIndex.One, GamepadAxis.RightStickX)));
         Assert.That(inputMapping.AxisMappings[3].HardwareAxes[1].Scale, Is.EqualTo(1));
     }
 

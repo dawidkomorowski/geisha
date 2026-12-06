@@ -10,8 +10,8 @@ public interface IInputSystem
     HardwareInput GetHardwareInput();
 
     // TODO: Add documentation.
-    ControllerState GetControllerState(ControllerIndex controllerIndex);
+    GamepadState GetGamepadState(GamepadIndex gamepadIndex);
 
     // TODO: Add documentation.
-    void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration);
+    void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration);
 }

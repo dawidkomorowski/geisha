@@ -9,8 +9,8 @@
           "Key": "Space"
         },
         {
-          "ControllerIndex": "One",
-          "ControllerButton": "FaceBottom"
+          "GamepadIndex": "One",
+          "GamepadButton": "FaceBottom"
         }
       ],
       "Fire": [
@@ -18,8 +18,8 @@
           "MouseButton": "Left"
         },
         {
-          "ControllerIndex": "One",
-          "ControllerAxis": "RightTrigger",
+          "GamepadIndex": "One",
+          "GamepadAxis": "RightTrigger",
           "Threshold": 0.5
         }
       ]
@@ -35,8 +35,8 @@
           "Scale": -1
         },
         {
-          "ControllerIndex": "One",
-          "ControllerAxis": "LeftStickY",
+          "GamepadIndex": "One",
+          "GamepadAxis": "LeftStickY",
           "Scale": 1
         }
       ],
@@ -50,8 +50,8 @@
           "Scale": -1
         },
         {
-          "ControllerIndex": "One",
-          "ControllerAxis": "LeftStickX",
+          "GamepadIndex": "One",
+          "GamepadAxis": "LeftStickX",
           "Scale": 1
         }
       ],
@@ -61,8 +61,8 @@
           "Scale": 1
         },
         {
-          "ControllerIndex": "One",
-          "ControllerAxis": "RightStickY",
+          "GamepadIndex": "One",
+          "GamepadAxis": "RightStickY",
           "Scale": 1
         }
       ],
@@ -72,8 +72,8 @@
           "Scale": 1
         },
         {
-          "ControllerIndex": "One",
-          "ControllerAxis": "RightStickX",
+          "GamepadIndex": "One",
+          "GamepadAxis": "RightStickX",
           "Scale": 1
         }
       ]

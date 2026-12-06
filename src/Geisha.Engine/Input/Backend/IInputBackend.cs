@@ -25,9 +25,9 @@ public interface IInputBackend
 
     // TODO: Add documentation.
     // TODO: Document reconnect interval.
-    ControllerState GetControllerState(ControllerIndex controllerIndex);
+    GamepadState GetGamepadState(GamepadIndex gamepadIndex);
 
     // TODO: Add documentation.
-    // TODO: Document vibration command is lost when controller is disconnected.
-    void SetControllerVibration(ControllerIndex controllerIndex, Vibration vibration);
+    // TODO: Document vibration command is lost when gamepad is disconnected.
+    void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration);
 }

@@ -1,7 +1,7 @@
 ﻿namespace Geisha.Engine.Input;
 
 // TODO: Add documentation.
-public enum ControllerIndex
+public enum GamepadIndex
 {
     One,
     Two,

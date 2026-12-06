@@ -4,7 +4,7 @@ using System.Text;
 namespace Geisha.Engine.Input;
 
 /// <summary>
-///     Represents a hardware input source such as a keyboard key, mouse button, or mouse axis.
+///     Represents a hardware input source such as a keyboard key, mouse button or axis, or gamepad button or axis.
 ///     Use <see cref="Kind" /> to determine the actual kind of input and the corresponding <c>As</c> method to retrieve
 ///     the underlying value.
 /// </summary>
@@ -13,9 +13,9 @@ public readonly record struct InputSource
     private readonly Key _keyboardKey;
     private readonly MouseButton _mouseButton;
     private readonly MouseAxis _mouseAxis;
-    private readonly ControllerIndex _controllerIndex;
-    private readonly ControllerButton _controllerButton;
-    private readonly ControllerAxis _controllerAxis;
+    private readonly GamepadIndex _gamepadIndex;
+    private readonly GamepadButton _gamepadButton;
+    private readonly GamepadAxis _gamepadAxis;
 
     /// <summary>
     ///     Creates a new instance of <see cref="InputSource" /> representing the specified keyboard key.
@@ -39,19 +39,19 @@ public readonly record struct InputSource
     public static InputSource Create(MouseAxis mouseAxis) => new(mouseAxis);
 
     // TODO: Add documentation.
-    public static InputSource Create(ControllerIndex controllerIndex, ControllerButton controllerButton) => new(controllerIndex, controllerButton);
+    public static InputSource Create(GamepadIndex gamepadIndex, GamepadButton gamepadButton) => new(gamepadIndex, gamepadButton);
 
     // TODO: Add documentation.
-    public static InputSource Create(ControllerIndex controllerIndex, ControllerAxis controllerAxis) => new(controllerIndex, controllerAxis);
+    public static InputSource Create(GamepadIndex gamepadIndex, GamepadAxis gamepadAxis) => new(gamepadIndex, gamepadAxis);
 
     private InputSource(Key keyboardKey)
     {
         _keyboardKey = keyboardKey;
         _mouseButton = default;
         _mouseAxis = default;
-        _controllerIndex = default;
-        _controllerButton = default;
-        _controllerAxis = default;
+        _gamepadIndex = default;
+        _gamepadButton = default;
+        _gamepadAxis = default;
         Kind = InputKind.KeyboardKey;
     }
 
@@ -60,9 +60,9 @@ public readonly record struct InputSource
         _keyboardKey = default;
         _mouseButton = mouseButton;
         _mouseAxis = default;
-        _controllerIndex = default;
-        _controllerButton = default;
-        _controllerAxis = default;
+        _gamepadIndex = default;
+        _gamepadButton = default;
+        _gamepadAxis = default;
         Kind = InputKind.MouseButton;
     }
 
@@ -71,32 +71,32 @@ public readonly record struct InputSource
         _keyboardKey = default;
         _mouseButton = default;
         _mouseAxis = mouseAxis;
-        _controllerIndex = default;
-        _controllerButton = default;
-        _controllerAxis = default;
+        _gamepadIndex = default;
+        _gamepadButton = default;
+        _gamepadAxis = default;
         Kind = InputKind.MouseAxis;
     }
 
-    private InputSource(ControllerIndex controllerIndex, ControllerButton controllerButton)
+    private InputSource(GamepadIndex gamepadIndex, GamepadButton gamepadButton)
     {
         _keyboardKey = default;
         _mouseButton = default;
         _mouseAxis = default;
-        _controllerIndex = controllerIndex;
-        _controllerButton = controllerButton;
-        _controllerAxis = default;
-        Kind = InputKind.ControllerButton;
+        _gamepadIndex = gamepadIndex;
+        _gamepadButton = gamepadButton;
+        _gamepadAxis = default;
+        Kind = InputKind.GamepadButton;
     }
 
-    private InputSource(ControllerIndex controllerIndex, ControllerAxis controllerAxis)
+    private InputSource(GamepadIndex gamepadIndex, GamepadAxis gamepadAxis)
     {
         _keyboardKey = default;
         _mouseButton = default;
         _mouseAxis = default;
-        _controllerIndex = controllerIndex;
-        _controllerButton = default;
-        _controllerAxis = controllerAxis;
-        Kind = InputKind.ControllerAxis;
+        _gamepadIndex = gamepadIndex;
+        _gamepadButton = default;
+        _gamepadAxis = gamepadAxis;
+        Kind = InputKind.GamepadAxis;
     }
 
     /// <summary>
@@ -120,10 +120,10 @@ public readonly record struct InputSource
         MouseAxis,
 
         // TODO: Add documentation.
-        ControllerButton,
+        GamepadButton,
 
         // TODO: Add documentation.
-        ControllerAxis
+        GamepadAxis
     }
 
     /// <summary>
@@ -159,12 +159,12 @@ public readonly record struct InputSource
     public MouseAxis AsMouseAxis() => Kind is InputKind.MouseAxis ? _mouseAxis : throw CreateInvalidInputKindException(Kind);
 
     // TODO: Add documentation.
-    public (ControllerIndex Index, ControllerButton Button) AsControllerButton()
-        => Kind is InputKind.ControllerButton ? (_controllerIndex, _controllerButton) : throw CreateInvalidInputKindException(Kind);
+    public (GamepadIndex Index, GamepadButton Button) AsGamepadButton()
+        => Kind is InputKind.GamepadButton ? (_gamepadIndex, _gamepadButton) : throw CreateInvalidInputKindException(Kind);
 
     // TODO: Add documentation.
-    public (ControllerIndex Index, ControllerAxis Axis) AsControllerAxis()
-        => Kind is InputKind.ControllerAxis ? (_controllerIndex, _controllerAxis) : throw CreateInvalidInputKindException(Kind);
+    public (GamepadIndex Index, GamepadAxis Axis) AsGamepadAxis()
+        => Kind is InputKind.GamepadAxis ? (_gamepadIndex, _gamepadAxis) : throw CreateInvalidInputKindException(Kind);
 
     /// <summary>
     ///     Custom <see cref="PrintMembers"/> for synthesized <see cref="ToString" />.
@@ -182,11 +182,11 @@ public readonly record struct InputSource
             case InputKind.MouseAxis:
                 builder.Append($"{nameof(Kind)} = {Kind}, Axis = {_mouseAxis}");
                 break;
-            case InputKind.ControllerButton:
-                builder.Append($"{nameof(Kind)} = {Kind}, Index = {_controllerIndex}, Button = {_controllerButton}");
+            case InputKind.GamepadButton:
+                builder.Append($"{nameof(Kind)} = {Kind}, Index = {_gamepadIndex}, Button = {_gamepadButton}");
                 break;
-            case InputKind.ControllerAxis:
-                builder.Append($"{nameof(Kind)} = {Kind}, Index = {_controllerIndex}, Axis = {_controllerAxis}");
+            case InputKind.GamepadAxis:
+                builder.Append($"{nameof(Kind)} = {Kind}, Index = {_gamepadIndex}, Axis = {_gamepadAxis}");
                 break;
             default:
                 throw new InvalidOperationException(); // TODO Convert to unreachable exception?

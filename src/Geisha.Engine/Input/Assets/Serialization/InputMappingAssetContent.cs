@@ -38,15 +38,15 @@ public readonly record struct SerializableHardwareAction
 
     // TODO: Add documentation.
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ControllerIndex? ControllerIndex { get; init; }
+    public GamepadIndex? GamepadIndex { get; init; }
 
     // TODO: Add documentation.
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ControllerButton? ControllerButton { get; init; }
+    public GamepadButton? GamepadButton { get; init; }
 
     // TODO: Add documentation.
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ControllerAxis? ControllerAxis { get; init; }
+    public GamepadAxis? GamepadAxis { get; init; }
 
     // TODO: Add documentation.
     public double? Threshold { get; init; }
@@ -71,11 +71,11 @@ public readonly record struct SerializableHardwareAxis
 
     // TODO: Add documentation.
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ControllerIndex? ControllerIndex { get; init; }
+    public GamepadIndex? GamepadIndex { get; init; }
 
     // TODO: Add documentation.
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public ControllerAxis? ControllerAxis { get; init; }
+    public GamepadAxis? GamepadAxis { get; init; }
 
     /// <summary>
     ///     Scaling factor of hardware axis state to logical axis state.

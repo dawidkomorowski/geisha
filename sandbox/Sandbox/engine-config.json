@@ -19,7 +19,7 @@
     "ShowTotalFrames": false,
     "ShowTotalTime": false,
     //"StartUpScene": ""
-    "StartUpSceneBehavior": "GamepadControllerSandbox"
+    "StartUpSceneBehavior": "GamepadSandbox"
   },
   "Input": {
     "UseDefaultDeadZones": true

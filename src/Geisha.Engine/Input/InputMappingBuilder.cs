@@ -31,12 +31,12 @@ public sealed class InputMappingBuilder
     public InputMappingBuilder MapAction(string actionName, MouseButton mouseButton) => MapAction(actionName, InputSource.Create(mouseButton), 0);
 
     // TODO: Add documentation.
-    public InputMappingBuilder MapAction(string actionName, ControllerIndex controllerIndex, ControllerButton controllerButton)
-        => MapAction(actionName, InputSource.Create(controllerIndex, controllerButton), 0);
+    public InputMappingBuilder MapAction(string actionName, GamepadIndex gamepadIndex, GamepadButton gamepadButton)
+        => MapAction(actionName, InputSource.Create(gamepadIndex, gamepadButton), 0);
 
     // TODO: Add documentation.
-    public InputMappingBuilder MapAction(string actionName, ControllerIndex controllerIndex, ControllerAxis controllerAxis, double threshold)
-        => MapAction(actionName, InputSource.Create(controllerIndex, controllerAxis), threshold);
+    public InputMappingBuilder MapAction(string actionName, GamepadIndex gamepadIndex, GamepadAxis gamepadAxis, double threshold)
+        => MapAction(actionName, InputSource.Create(gamepadIndex, gamepadAxis), threshold);
 
     /// <summary>
     ///     Maps specified keyboard key to logical axis with given scale.
@@ -57,8 +57,8 @@ public sealed class InputMappingBuilder
     public InputMappingBuilder MapAxis(string axisName, MouseAxis mouseAxis, double scale) => MapAxis(axisName, InputSource.Create(mouseAxis), scale);
 
     // TODO: Add documentation.
-    public InputMappingBuilder MapAxis(string axisName, ControllerIndex controllerIndex, ControllerAxis controllerAxis, double scale)
-        => MapAxis(axisName, InputSource.Create(controllerIndex, controllerAxis), scale);
+    public InputMappingBuilder MapAxis(string axisName, GamepadIndex gamepadIndex, GamepadAxis gamepadAxis, double scale)
+        => MapAxis(axisName, InputSource.Create(gamepadIndex, gamepadAxis), scale);
 
     /// <summary>
     ///     Builds <see cref="InputMapping" /> from mappings defined in this builder.
