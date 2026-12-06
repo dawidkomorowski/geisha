@@ -211,7 +211,10 @@ public class InputSystemBenchmarks
         public bool UseDefaultDeadZones { get; set; }
         public KeyboardInput GetKeyboardInput() => CurrentInput.KeyboardInput;
         public MouseInput GetMouseInput() => CurrentInput.MouseInput;
-        public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => throw new System.NotImplementedException();
-        public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration) => throw new System.NotImplementedException();
+        public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => CurrentInput.GetGamepadState(gamepadIndex);
+
+        public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration)
+        {
+        }
     }
 }
