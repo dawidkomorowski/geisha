@@ -13,10 +13,10 @@ public interface IInputBackend
     bool UseDefaultDeadZones { get; set; }
 
     // TODO: Add documentation.
-    KeyboardInput GetKeyboardInput();
+    KeyboardState GetKeyboardState();
 
     // TODO: Add documentation.
-    MouseInput GetMouseInput();
+    MouseState GetMouseState();
 
     // TODO: Add documentation.
     // TODO: Document reconnect interval.

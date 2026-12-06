@@ -4,7 +4,6 @@ using Geisha.Engine.Core.Math;
 namespace Geisha.Engine.Input;
 
 // TODO: Add missing documentation.
-// TODO: Other types use name "input" for similar state concept like KeyboardInput, MouseInput. Is it valid naming?
 /// <summary>
 ///     Represents the state of a logical gamepad layout. Physical devices may map their controls to this layout
 ///     differently, and not every control may be available.

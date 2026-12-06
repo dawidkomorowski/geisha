@@ -13,8 +13,8 @@ public sealed class WindowsInputBackend : IInputBackend
 {
     private readonly Form _form;
 
-    private readonly KeyboardInputBuilder _keyboardInputBuilder = new();
-    private readonly MouseInputBuilder _mouseInputBuilder = new();
+    private readonly KeyboardStateBuilder _keyboardStateBuilder = new();
+    private readonly MouseStateBuilder _mouseStateBuilder = new();
     private Vector2 _lastCapturedMousePosition;
     private bool _cursorLocked;
 
@@ -40,14 +40,14 @@ public sealed class WindowsInputBackend : IInputBackend
     public bool UseDefaultDeadZones { get; set; } = true;
 
     // TODO: Add documentation.
-    public KeyboardInput GetKeyboardInput()
+    public KeyboardState GetKeyboardState()
     {
-        NativeKeyboard.SetBuilderToCurrentState(_keyboardInputBuilder);
-        return _keyboardInputBuilder.Build();
+        NativeKeyboard.SetBuilderToCurrentState(_keyboardStateBuilder);
+        return _keyboardStateBuilder.Build();
     }
 
     // TODO: Add documentation.
-    public MouseInput GetMouseInput()
+    public MouseState GetMouseState()
     {
         if (_cursorLocked && _form.Focused)
         {
@@ -64,16 +64,16 @@ public sealed class WindowsInputBackend : IInputBackend
             var cursorPosition = _form.PointToClient(Cursor.Position);
             Cursor.Position = screeMouseTarget;
 
-            _mouseInputBuilder.Position = new Vector2(cursorPosition.X, cursorPosition.Y);
+            _mouseStateBuilder.Position = new Vector2(cursorPosition.X, cursorPosition.Y);
             _lastCapturedMousePosition = new Vector2(windowCenter.X, windowCenter.Y);
         }
 
-        _mouseInputBuilder.PositionDelta = _mouseInputBuilder.Position - _lastCapturedMousePosition;
-        var mouseInput = _mouseInputBuilder.Build();
-        _mouseInputBuilder.ScrollDelta = 0;
-        _lastCapturedMousePosition = mouseInput.Position;
+        _mouseStateBuilder.PositionDelta = _mouseStateBuilder.Position - _lastCapturedMousePosition;
+        var mouseState = _mouseStateBuilder.Build();
+        _mouseStateBuilder.ScrollDelta = 0;
+        _lastCapturedMousePosition = mouseState.Position;
 
-        return mouseInput;
+        return mouseState;
     }
 
     // TODO: Add documentation.
@@ -110,19 +110,19 @@ public sealed class WindowsInputBackend : IInputBackend
         switch (e.Button)
         {
             case MouseButtons.Left:
-                _mouseInputBuilder.LeftButton = true;
+                _mouseStateBuilder.LeftButton = true;
                 break;
             case MouseButtons.Middle:
-                _mouseInputBuilder.MiddleButton = true;
+                _mouseStateBuilder.MiddleButton = true;
                 break;
             case MouseButtons.Right:
-                _mouseInputBuilder.RightButton = true;
+                _mouseStateBuilder.RightButton = true;
                 break;
             case MouseButtons.XButton1:
-                _mouseInputBuilder.XButton1 = true;
+                _mouseStateBuilder.XButton1 = true;
                 break;
             case MouseButtons.XButton2:
-                _mouseInputBuilder.XButton2 = true;
+                _mouseStateBuilder.XButton2 = true;
                 break;
         }
     }
@@ -132,31 +132,31 @@ public sealed class WindowsInputBackend : IInputBackend
         switch (e.Button)
         {
             case MouseButtons.Left:
-                _mouseInputBuilder.LeftButton = false;
+                _mouseStateBuilder.LeftButton = false;
                 break;
             case MouseButtons.Middle:
-                _mouseInputBuilder.MiddleButton = false;
+                _mouseStateBuilder.MiddleButton = false;
                 break;
             case MouseButtons.Right:
-                _mouseInputBuilder.RightButton = false;
+                _mouseStateBuilder.RightButton = false;
                 break;
             case MouseButtons.XButton1:
-                _mouseInputBuilder.XButton1 = false;
+                _mouseStateBuilder.XButton1 = false;
                 break;
             case MouseButtons.XButton2:
-                _mouseInputBuilder.XButton2 = false;
+                _mouseStateBuilder.XButton2 = false;
                 break;
         }
     }
 
     private void FormOnMouseMove(object? sender, MouseEventArgs e)
     {
-        _mouseInputBuilder.Position = new Vector2(e.X, e.Y);
+        _mouseStateBuilder.Position = new Vector2(e.X, e.Y);
     }
 
     private void FormOnMouseWheel(object? sender, MouseEventArgs e)
     {
-        _mouseInputBuilder.ScrollDelta = e.Delta;
+        _mouseStateBuilder.ScrollDelta = e.Delta;
     }
 
     private static void FormOnLostFocus(object? sender, EventArgs e)

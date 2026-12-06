@@ -151,7 +151,7 @@ internal sealed class SetTextToKeyboardInputComponent : BehaviorComponent
         // Check state of all keys and add information about the pressed ones.
         foreach (var key in Enum.GetValues<Key>())
         {
-            if (_inputComponent.HardwareInput.KeyboardInput[key])
+            if (_inputComponent.HardwareInput.KeyboardState[key])
             {
                 stringBuilder.Append($"[{key}]");
             }

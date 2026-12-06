@@ -1,14 +1,14 @@
 ﻿namespace Geisha.Engine.Input;
 
 /// <summary>
-///     Provides simple way of setting initial state of <see cref="KeyboardInput" />. Represents temporary state of
-///     keyboard and allows to create actual <see cref="KeyboardInput" /> in that state.
+///     Provides simple way of setting initial state of <see cref="KeyboardState" />. Represents temporary state of
+///     keyboard and allows to create actual <see cref="KeyboardState" /> in that state.
 /// </summary>
 /// <remarks>
 ///     Value <c>true</c> of key state means the key is in pressed state. Value <c>false</c> of key state means the
 ///     key is in released state.
 /// </remarks>
-public sealed class KeyboardInputBuilder
+public sealed class KeyboardStateBuilder
 {
     /// <summary>
     ///     State of the Backspace key. <c>true</c> indicates pressed state, while <c>false</c> indicates released state.
@@ -516,11 +516,11 @@ public sealed class KeyboardInputBuilder
     public bool Quotes { get; set; }
 
     /// <summary>
-    ///     Creates new <see cref="KeyboardInput" /> with the state of keys defined by the current state of the builder.
+    ///     Creates new <see cref="KeyboardState" /> with the state of keys defined by the current state of the builder.
     /// </summary>
-    /// <returns><see cref="KeyboardInput" /> with the state of keys defined by the current state of the builder.</returns>
-    public KeyboardInput Build()
+    /// <returns><see cref="KeyboardState" /> with the state of keys defined by the current state of the builder.</returns>
+    public KeyboardState Build()
     {
-        return new KeyboardInput(this);
+        return new KeyboardState(this);
     }
 }

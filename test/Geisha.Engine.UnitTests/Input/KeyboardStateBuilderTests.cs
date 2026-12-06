@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace Geisha.Engine.UnitTests.Input
 {
     [TestFixture]
-    public class KeyboardInputBuilderTests
+    public class KeyboardStateBuilderTests
     {
         private static IEnumerable<TestCase> TestCases => new[]
         {
@@ -112,36 +112,36 @@ namespace Geisha.Engine.UnitTests.Input
         };
 
         [TestCaseSource(nameof(TestCases))]
-        public void Build_CreatesKeyboardInputWithAllKeysSetAsSpecified(TestCase testCase)
+        public void Build_CreatesKeyboardStateWithAllKeysSetAsSpecified(TestCase testCase)
         {
             // Arrange
-            var builder = new KeyboardInputBuilder();
+            var builder = new KeyboardStateBuilder();
             testCase.SetBuilderProperty(builder, false);
 
             // Act
-            var keyboardInput = builder.Build();
+            var keyboardState = builder.Build();
 
             // Assert
-            Assert.That(testCase.KeyProperty(keyboardInput), Is.False);
-            Assert.That(keyboardInput[testCase.KeyUnderTest], Is.False);
+            Assert.That(testCase.KeyProperty(keyboardState), Is.False);
+            Assert.That(keyboardState[testCase.KeyUnderTest], Is.False);
 
             //-------------------------------------------------------------------------------------------------
 
             // Arrange
-            builder = new KeyboardInputBuilder();
+            builder = new KeyboardStateBuilder();
             testCase.SetBuilderProperty(builder, true);
 
             // Act
-            keyboardInput = new KeyboardInput(builder);
+            keyboardState = new KeyboardState(builder);
 
             // Assert
-            Assert.That(testCase.KeyProperty(keyboardInput), Is.True);
-            Assert.That(keyboardInput[testCase.KeyUnderTest], Is.True);
+            Assert.That(testCase.KeyProperty(keyboardState), Is.True);
+            Assert.That(keyboardState[testCase.KeyUnderTest], Is.True);
         }
 
         public sealed class TestCase
         {
-            public TestCase(Key keyUnderTest, Func<KeyboardInput, bool> keyProperty, Action<KeyboardInputBuilder, bool> setBuilderProperty)
+            public TestCase(Key keyUnderTest, Func<KeyboardState, bool> keyProperty, Action<KeyboardStateBuilder, bool> setBuilderProperty)
             {
                 KeyUnderTest = keyUnderTest;
                 KeyProperty = keyProperty;
@@ -149,8 +149,8 @@ namespace Geisha.Engine.UnitTests.Input
             }
 
             public Key KeyUnderTest { get; }
-            public Func<KeyboardInput, bool> KeyProperty { get; }
-            public Action<KeyboardInputBuilder, bool> SetBuilderProperty { get; }
+            public Func<KeyboardState, bool> KeyProperty { get; }
+            public Action<KeyboardStateBuilder, bool> SetBuilderProperty { get; }
 
             public override string ToString()
             {

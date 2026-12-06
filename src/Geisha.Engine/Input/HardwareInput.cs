@@ -11,8 +11,8 @@ public sealed class HardwareInput
     // TODO: Add documentation.
     public HardwareInput()
     {
-        KeyboardInput = default;
-        MouseInput = default;
+        KeyboardState = default;
+        MouseState = default;
         Gamepad1 = new GamepadState { Index = GamepadIndex.One };
         Gamepad2 = new GamepadState { Index = GamepadIndex.Two };
         Gamepad3 = new GamepadState { Index = GamepadIndex.Three };
@@ -27,12 +27,12 @@ public sealed class HardwareInput
     /// <summary>
     ///     State of keyboard.
     /// </summary>
-    public KeyboardInput KeyboardInput { get; init; }
+    public KeyboardState KeyboardState { get; init; }
 
     /// <summary>
     ///     State of mouse.
     /// </summary>
-    public MouseInput MouseInput { get; init; }
+    public MouseState MouseState { get; init; }
 
     // TODO: Add documentation.
     public GamepadState Gamepad1 { get; init; }

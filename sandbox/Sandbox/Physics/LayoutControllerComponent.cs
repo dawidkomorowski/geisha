@@ -151,7 +151,7 @@ public sealed class LayoutControllerComponent : BehaviorComponent
         var inputComponent = Entity.GetComponent<InputComponent>();
         var cameraComponent = Scene.RootEntities.Single(e => e.HasComponent<CameraComponent>()).GetComponent<CameraComponent>();
 
-        var mousePosition = inputComponent.HardwareInput.MouseInput.Position;
+        var mousePosition = inputComponent.HardwareInput.MouseState.Position;
         return cameraComponent.ViewportPointToWorld2DPoint(mousePosition);
     }
 
@@ -161,9 +161,9 @@ public sealed class LayoutControllerComponent : BehaviorComponent
         {
             var inputComponent = Entity.GetComponent<InputComponent>();
 
-            if (inputComponent.HardwareInput.MouseInput.ScrollDelta != 0)
+            if (inputComponent.HardwareInput.MouseState.ScrollDelta != 0)
             {
-                var delta = Math.Sign(inputComponent.HardwareInput.MouseInput.ScrollDelta) * 0.1;
+                var delta = Math.Sign(inputComponent.HardwareInput.MouseState.ScrollDelta) * 0.1;
                 _spawnSizeFactor += delta;
                 _spawnSizeFactor = Math.Min(2.0, Math.Max(0.1, _spawnSizeFactor));
 

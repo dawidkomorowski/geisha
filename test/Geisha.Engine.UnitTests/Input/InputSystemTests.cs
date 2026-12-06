@@ -23,11 +23,11 @@ public class InputSystemTests
     public void SetUp()
     {
         _inputBackend = Substitute.For<IInputBackend>();
-        _inputBackend.GetKeyboardInput().ThrowsForAnyArgs(
-            new InvalidOperationException("GetKeyboardInput() not configured. Use: _inputBackend.Configure().GetKeyboardInput().Returns(keyboardInput);")
+        _inputBackend.GetKeyboardState().ThrowsForAnyArgs(
+            new InvalidOperationException("GetKeyboardState() not configured. Use: _inputBackend.Configure().GetKeyboardState().Returns(keyboardState);")
         );
-        _inputBackend.GetMouseInput().ThrowsForAnyArgs(
-            new InvalidOperationException("GetMouseInput() not configured. Use: _inputBackend.Configure().GetMouseInput().Returns(mouseInput);")
+        _inputBackend.GetMouseState().ThrowsForAnyArgs(
+            new InvalidOperationException("GetMouseState() not configured. Use: _inputBackend.Configure().GetMouseState().Returns(mouseState);")
         );
         _inputBackend.GetGamepadState(Arg.Any<GamepadIndex>()).ThrowsForAnyArgs(
             new InvalidOperationException(
@@ -38,14 +38,14 @@ public class InputSystemTests
         _inputScene = new InputScene(_inputSystem);
     }
 
-    private void MockEmptyKeyboardInputOnly()
+    private void MockEmptyKeyboardStateOnly()
     {
-        _inputBackend.Configure().GetKeyboardInput().Returns(new KeyboardInput());
+        _inputBackend.Configure().GetKeyboardState().Returns(new KeyboardState());
     }
 
-    private void MockEmptyMouseInputOnly()
+    private void MockEmptyMouseStateOnly()
     {
-        _inputBackend.Configure().GetMouseInput().Returns(new MouseInput());
+        _inputBackend.Configure().GetMouseState().Returns(new MouseState());
     }
 
     private void MockEmptyGamepadStateOnly()
@@ -60,35 +60,35 @@ public class InputSystemTests
             .Returns(new GamepadState { Index = GamepadIndex.Four });
     }
 
-    private void MockEmptyInput()
+    private void MockEmptyInputState()
     {
-        MockEmptyKeyboardInputOnly();
-        MockEmptyMouseInputOnly();
+        MockEmptyKeyboardStateOnly();
+        MockEmptyMouseStateOnly();
         MockEmptyGamepadStateOnly();
     }
 
-    private void MockKeyboardInput(KeyboardInput keyboardInput)
+    private void MockKeyboardState(KeyboardState keyboardState)
     {
-        MockEmptyInput();
-        _inputBackend.Configure().GetKeyboardInput().Returns(keyboardInput);
+        MockEmptyInputState();
+        _inputBackend.Configure().GetKeyboardState().Returns(keyboardState);
     }
 
-    private void MockMouseInput(MouseInput mouseInput)
+    private void MockMouseState(MouseState mouseState)
     {
-        MockEmptyInput();
-        _inputBackend.Configure().GetMouseInput().Returns(mouseInput);
+        MockEmptyInputState();
+        _inputBackend.Configure().GetMouseState().Returns(mouseState);
     }
 
     private void MockGamepadState(GamepadIndex gamepadIndex, GamepadState gamepadState)
     {
-        MockEmptyInput();
+        MockEmptyInputState();
         _inputBackend.Configure().GetGamepadState(gamepadIndex).Returns(gamepadState);
     }
 
     private void MockInput(HardwareInput hardwareInput)
     {
-        _inputBackend.Configure().GetKeyboardInput().Returns(hardwareInput.KeyboardInput);
-        _inputBackend.Configure().GetMouseInput().Returns(hardwareInput.MouseInput);
+        _inputBackend.Configure().GetKeyboardState().Returns(hardwareInput.KeyboardState);
+        _inputBackend.Configure().GetMouseState().Returns(hardwareInput.MouseState);
         _inputBackend.Configure().GetGamepadState(GamepadIndex.One).Returns(hardwareInput.Gamepad1);
         _inputBackend.Configure().GetGamepadState(GamepadIndex.Two).Returns(hardwareInput.Gamepad2);
         _inputBackend.Configure().GetGamepadState(GamepadIndex.Three).Returns(hardwareInput.Gamepad3);
@@ -115,8 +115,8 @@ public class InputSystemTests
     public void GetHardwareInput_ShouldReturnInputSnapshot()
     {
         // Arrange
-        var hardwareInput1 = new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Enter = true }.Build() };
-        var hardwareInput2 = new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Space = true }.Build() };
+        var hardwareInput1 = new HardwareInput { KeyboardState = new KeyboardStateBuilder { Enter = true }.Build() };
+        var hardwareInput2 = new HardwareInput { KeyboardState = new KeyboardStateBuilder { Space = true }.Build() };
 
         MockInput(hardwareInput1);
 
@@ -129,10 +129,10 @@ public class InputSystemTests
 
         // Assert
         Assert.That(actual1, Is.EqualTo(HardwareInput.Empty));
-        Assert.That(actual2.KeyboardInput.Enter, Is.True);
-        Assert.That(actual2.KeyboardInput.Space, Is.False);
-        Assert.That(actual3.KeyboardInput.Enter, Is.True);
-        Assert.That(actual3.KeyboardInput.Space, Is.False);
+        Assert.That(actual2.KeyboardState.Enter, Is.True);
+        Assert.That(actual2.KeyboardState.Space, Is.False);
+        Assert.That(actual3.KeyboardState.Enter, Is.True);
+        Assert.That(actual3.KeyboardState.Space, Is.False);
     }
 
     #region Common test cases
@@ -147,7 +147,7 @@ public class InputSystemTests
         // Arrange
         _inputScene.AddInputWithKeyboardActionMapping(out var inputComponent, out var moveRight, out _, out _);
 
-        var keyboardInput1 = new KeyboardInputBuilder
+        var keyboardState1 = new KeyboardStateBuilder
         {
             Up = false,
             Down = false,
@@ -156,7 +156,7 @@ public class InputSystemTests
             Space = false
         }.Build();
 
-        var keyboardInput2 = new KeyboardInputBuilder
+        var keyboardState2 = new KeyboardStateBuilder
         {
             Up = false,
             Down = false,
@@ -170,10 +170,10 @@ public class InputSystemTests
 
         // Act
         // Initialize action states based on hardware input
-        MockKeyboardInput(keyboardInput1);
+        MockKeyboardState(keyboardState1);
         _inputSystem.ProcessInput();
 
-        MockKeyboardInput(keyboardInput2);
+        MockKeyboardState(keyboardState2);
         _inputSystem.ProcessInput();
 
         // Assert
@@ -190,7 +190,7 @@ public class InputSystemTests
         var callCounter = 0;
         inputComponent.BindAxis(moveUp.AxisName, _ => { callCounter++; });
 
-        var allFalseKeyboardInput = new KeyboardInputBuilder
+        var allFalseKeyboardState = new KeyboardStateBuilder
         {
             Up = false,
             Down = false,
@@ -199,7 +199,7 @@ public class InputSystemTests
             Space = false
         }.Build();
 
-        var allTrueKeyboardInput = new KeyboardInputBuilder
+        var allTrueKeyboardState = new KeyboardStateBuilder
         {
             Up = true,
             Down = true,
@@ -211,16 +211,16 @@ public class InputSystemTests
         // Act
         for (var i = 0; i < 10; i++)
         {
-            MockKeyboardInput(allFalseKeyboardInput);
+            MockKeyboardState(allFalseKeyboardState);
             _inputSystem.ProcessInput();
 
-            MockKeyboardInput(allTrueKeyboardInput);
+            MockKeyboardState(allTrueKeyboardState);
             _inputSystem.ProcessInput();
 
-            MockKeyboardInput(allTrueKeyboardInput);
+            MockKeyboardState(allTrueKeyboardState);
             _inputSystem.ProcessInput();
 
-            MockKeyboardInput(allFalseKeyboardInput);
+            MockKeyboardState(allFalseKeyboardState);
             _inputSystem.ProcessInput();
         }
 
@@ -229,15 +229,15 @@ public class InputSystemTests
     }
 
     [Test]
-    public void ProcessInput_ShouldReadInputDevicesIntoHardwareInputSnapshot()
+    public void ProcessInput_ShouldReadInputDeviceStatesIntoHardwareInputSnapshot()
     {
         // Arrange
         var inputComponent = _inputScene.AddInput();
 
         MockInput(new HardwareInput
         {
-            KeyboardInput = new KeyboardInputBuilder { Up = true }.Build(),
-            MouseInput = new MouseInputBuilder { Position = new Vector2(12, 34) }.Build(),
+            KeyboardState = new KeyboardStateBuilder { Up = true }.Build(),
+            MouseState = new MouseStateBuilder { Position = new Vector2(12, 34) }.Build(),
             Gamepad1 = new GamepadState { Index = GamepadIndex.One, LeftStick = new Vector2(1, 2) },
             Gamepad2 = new GamepadState { Index = GamepadIndex.Two, LeftStick = new Vector2(3, 4) },
             Gamepad3 = new GamepadState { Index = GamepadIndex.Three, LeftStick = new Vector2(5, 6) },
@@ -249,8 +249,8 @@ public class InputSystemTests
 
         // Assert
         var hardwareInput = inputComponent.HardwareInput;
-        Assert.That(hardwareInput.KeyboardInput.Up, Is.True);
-        Assert.That(hardwareInput.MouseInput.Position, Is.EqualTo(new Vector2(12, 34)));
+        Assert.That(hardwareInput.KeyboardState.Up, Is.True);
+        Assert.That(hardwareInput.MouseState.Position, Is.EqualTo(new Vector2(12, 34)));
         Assert.That(hardwareInput.Gamepad1.Index, Is.EqualTo(GamepadIndex.One));
         Assert.That(hardwareInput.Gamepad1.LeftStick, Is.EqualTo(new Vector2(1, 2)));
         Assert.That(hardwareInput.Gamepad2.Index, Is.EqualTo(GamepadIndex.Two));
@@ -269,16 +269,16 @@ public class InputSystemTests
         var inputComponentOfEntity2 = _inputScene.AddInput();
         var inputComponentOfEntity3 = _inputScene.AddInput();
 
-        var keyboardInput = new KeyboardInputBuilder { Up = true }.Build();
-        MockKeyboardInput(keyboardInput);
+        var keyboardState = new KeyboardStateBuilder { Up = true }.Build();
+        MockKeyboardState(keyboardState);
 
         // Act
         _inputSystem.ProcessInput();
 
         // Assert
-        Assert.That(inputComponentOfEntity1.HardwareInput.KeyboardInput.Up, Is.True);
-        Assert.That(inputComponentOfEntity2.HardwareInput.KeyboardInput.Up, Is.True);
-        Assert.That(inputComponentOfEntity3.HardwareInput.KeyboardInput.Up, Is.True);
+        Assert.That(inputComponentOfEntity1.HardwareInput.KeyboardState.Up, Is.True);
+        Assert.That(inputComponentOfEntity2.HardwareInput.KeyboardState.Up, Is.True);
+        Assert.That(inputComponentOfEntity3.HardwareInput.KeyboardState.Up, Is.True);
     }
 
     [Test]
@@ -289,8 +289,8 @@ public class InputSystemTests
         var inputComponentOfEntity2 = _inputScene.AddInput();
         var inputComponentOfEntity3 = _inputScene.AddInput();
 
-        var keyboardInput = new KeyboardInputBuilder { Up = true }.Build();
-        MockKeyboardInput(keyboardInput);
+        var keyboardState = new KeyboardStateBuilder { Up = true }.Build();
+        MockKeyboardState(keyboardState);
 
         inputComponentOfEntity1.Entity.RemoveComponent(inputComponentOfEntity1);
         inputComponentOfEntity3.Entity.RemoveComponent(inputComponentOfEntity3);
@@ -300,7 +300,7 @@ public class InputSystemTests
 
         // Assert
         Assert.That(inputComponentOfEntity1.HardwareInput, Is.EqualTo(HardwareInput.Empty));
-        Assert.That(inputComponentOfEntity2.HardwareInput.KeyboardInput.Up, Is.True);
+        Assert.That(inputComponentOfEntity2.HardwareInput.KeyboardState.Up, Is.True);
         Assert.That(inputComponentOfEntity3.HardwareInput, Is.EqualTo(HardwareInput.Empty));
     }
 
@@ -312,8 +312,8 @@ public class InputSystemTests
         var inputComponentOfEntity2 = _inputScene.AddInput();
         var inputComponentOfEntity3 = _inputScene.AddInput();
 
-        var keyboardInput = new KeyboardInputBuilder { Up = true }.Build();
-        MockKeyboardInput(keyboardInput);
+        var keyboardState = new KeyboardStateBuilder { Up = true }.Build();
+        MockKeyboardState(keyboardState);
 
         inputComponentOfEntity1.Enabled = false;
         inputComponentOfEntity3.Enabled = false;
@@ -323,7 +323,7 @@ public class InputSystemTests
 
         // Assert
         Assert.That(inputComponentOfEntity1.HardwareInput, Is.EqualTo(HardwareInput.Empty));
-        Assert.That(inputComponentOfEntity2.HardwareInput.KeyboardInput.Up, Is.True);
+        Assert.That(inputComponentOfEntity2.HardwareInput.KeyboardState.Up, Is.True);
         Assert.That(inputComponentOfEntity3.HardwareInput, Is.EqualTo(HardwareInput.Empty));
     }
 
@@ -333,7 +333,7 @@ public class InputSystemTests
         // Arrange
         _inputScene.AddInputWithKeyboardActionMapping(out var inputComponent, out var moveRight, out _, out _);
 
-        var keyboardInput1 = new KeyboardInputBuilder
+        var keyboardState1 = new KeyboardStateBuilder
         {
             Up = false,
             Down = false,
@@ -342,7 +342,7 @@ public class InputSystemTests
             Space = false
         }.Build();
 
-        var keyboardInput2 = new KeyboardInputBuilder
+        var keyboardState2 = new KeyboardStateBuilder
         {
             Up = false,
             Down = false,
@@ -357,10 +357,10 @@ public class InputSystemTests
 
         // Act
         // Initialize action states based on hardware input
-        MockKeyboardInput(keyboardInput1);
+        MockKeyboardState(keyboardState1);
         _inputSystem.ProcessInput();
 
-        MockKeyboardInput(keyboardInput2);
+        MockKeyboardState(keyboardState2);
         _inputSystem.ProcessInput();
 
         // Assert
@@ -377,7 +377,7 @@ public class InputSystemTests
         inputComponent.BindAxis(moveUp.AxisName, _ => { callCounter++; });
         inputComponent.Enabled = false;
 
-        var allFalseKeyboardInput = new KeyboardInputBuilder
+        var allFalseKeyboardState = new KeyboardStateBuilder
         {
             Up = false,
             Down = false,
@@ -386,7 +386,7 @@ public class InputSystemTests
             Space = false
         }.Build();
 
-        var allTrueKeyboardInput = new KeyboardInputBuilder
+        var allTrueKeyboardState = new KeyboardStateBuilder
         {
             Up = true,
             Down = true,
@@ -396,10 +396,10 @@ public class InputSystemTests
         }.Build();
 
         // Act
-        MockKeyboardInput(allFalseKeyboardInput);
+        MockKeyboardState(allFalseKeyboardState);
         _inputSystem.ProcessInput();
 
-        MockKeyboardInput(allTrueKeyboardInput);
+        MockKeyboardState(allTrueKeyboardState);
         _inputSystem.ProcessInput();
 
         // Assert
@@ -414,20 +414,20 @@ public class InputSystemTests
     [TestCase(true, true, true, true, true, true, true)]
     [TestCase(true, false, true, false, true, false, true)]
     [TestCase(false, true, false, true, false, true, true)]
-    public void ProcessInput_Keyboard_ShouldSetActionStatesAccordingToKeyboardInputAndInputMapping(bool right, bool left, bool up,
+    public void ProcessInput_Keyboard_ShouldSetActionStatesAccordingToKeyboardStateAndInputMapping(bool right, bool left, bool up,
         bool space, bool expectedRight, bool expectedLeft, bool expectedJump)
     {
         // Arrange
         _inputScene.AddInputWithKeyboardActionMapping(out var inputComponent, out var moveRight, out var moveLeft, out var jump);
 
-        var keyboardInput = new KeyboardInputBuilder
+        var keyboardState = new KeyboardStateBuilder
         {
             Right = right,
             Left = left,
             Up = up,
             Space = space
         }.Build();
-        MockKeyboardInput(keyboardInput);
+        MockKeyboardState(keyboardState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -444,13 +444,13 @@ public class InputSystemTests
     [TestCase(false, true, false, true, false, -1, -1)]
     [TestCase(false, false, false, false, true, 5, 0)]
     [TestCase(true, false, false, false, true, 6, 0)]
-    public void ProcessInput_Keyboard_ShouldSetAxisStatesAccordingToKeyboardInputAndInputMapping(bool up, bool down, bool right,
+    public void ProcessInput_Keyboard_ShouldSetAxisStatesAccordingToKeyboardStateAndInputMapping(bool up, bool down, bool right,
         bool left, bool space, double expectedUp, double expectedRight)
     {
         // Arrange
         _inputScene.AddInputWithKeyboardAxisMapping(out var inputComponent, out var moveUp, out var moveRight);
 
-        var keyboardInput = new KeyboardInputBuilder
+        var keyboardState = new KeyboardStateBuilder
         {
             Up = up,
             Down = down,
@@ -458,7 +458,7 @@ public class InputSystemTests
             Left = left,
             Space = space
         }.Build();
-        MockKeyboardInput(keyboardInput);
+        MockKeyboardState(keyboardState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -472,7 +472,7 @@ public class InputSystemTests
     [TestCase(true, true, true, true, 1, 1, 1)]
     [TestCase(true, false, true, false, 1, 0, 1)]
     [TestCase(false, true, false, true, 0, 1, 1)]
-    public void ProcessInput_Keyboard_ShouldCallActionBindingsAccordingToKeyboardInputAndInputMapping(bool right, bool left,
+    public void ProcessInput_Keyboard_ShouldCallActionBindingsAccordingToKeyboardStateAndInputMapping(bool right, bool left,
         bool up, bool space, int expectedRightCount, int expectedLeftCount, int expectedJumpCount)
     {
         // Arrange
@@ -487,24 +487,24 @@ public class InputSystemTests
         inputComponent.BindAction(jump.ActionName, () => { jumpCallCounter++; });
 
         // Initialize action states based on keyboard input
-        var initialKeyboardInput = new KeyboardInputBuilder
+        var initialKeyboardState = new KeyboardStateBuilder
         {
             Right = false,
             Left = false,
             Up = false,
             Space = false
         }.Build();
-        MockKeyboardInput(initialKeyboardInput);
+        MockKeyboardState(initialKeyboardState);
         _inputSystem.ProcessInput();
 
-        var keyboardInput = new KeyboardInputBuilder
+        var keyboardState = new KeyboardStateBuilder
         {
             Right = right,
             Left = left,
             Up = up,
             Space = space
         }.Build();
-        MockKeyboardInput(keyboardInput);
+        MockKeyboardState(keyboardState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -521,7 +521,7 @@ public class InputSystemTests
     [TestCase(false, true, false, true, false, -1, -1)]
     [TestCase(false, false, false, false, true, 5, 0)]
     [TestCase(true, false, false, false, true, 6, 0)]
-    public void ProcessInput_Keyboard_ShouldCallAxisBindingsAccordingToKeyboardInputAndInputMapping(bool up, bool down, bool right,
+    public void ProcessInput_Keyboard_ShouldCallAxisBindingsAccordingToKeyboardStateAndInputMapping(bool up, bool down, bool right,
         bool left, bool space, double expectedUp, double expectedRight)
     {
         // Arrange
@@ -544,7 +544,7 @@ public class InputSystemTests
             moveRightState = value;
         });
 
-        var keyboardInput = new KeyboardInputBuilder
+        var keyboardState = new KeyboardStateBuilder
         {
             Up = up,
             Down = down,
@@ -552,7 +552,7 @@ public class InputSystemTests
             Left = left,
             Space = space
         }.Build();
-        MockKeyboardInput(keyboardInput);
+        MockKeyboardState(keyboardState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -577,13 +577,13 @@ public class InputSystemTests
         true, false, true, true)]
     [TestCase(false, true, false, true, false,
         false, true, false, true)]
-    public void ProcessInput_Mouse_ShouldSetActionStatesAccordingToMouseInputAndInputMapping(bool left, bool middle, bool right,
+    public void ProcessInput_Mouse_ShouldSetActionStatesAccordingToMouseStateAndInputMapping(bool left, bool middle, bool right,
         bool x1, bool x2, bool expectedFire, bool expectedZoom, bool expectedAltFire, bool expectedMelee)
     {
         // Arrange
         _inputScene.AddInputWithMouseActionMapping(out var inputComponent, out var fire, out var zoom, out var altFire, out var melee);
 
-        var mouseInput = new MouseInputBuilder
+        var mouseState = new MouseStateBuilder
         {
             LeftButton = left,
             MiddleButton = middle,
@@ -591,7 +591,7 @@ public class InputSystemTests
             XButton1 = x1,
             XButton2 = x2
         }.Build();
-        MockMouseInput(mouseInput);
+        MockMouseState(mouseState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -606,14 +606,14 @@ public class InputSystemTests
     [TestCase(0, 0, 0, 0)]
     [TestCase(5, 7, 5, -7)]
     [TestCase(-5, -7, -5, 7)]
-    public void ProcessInput_Mouse_ShouldSetAxisStatesAccordingToMouseInputAndInputMapping(int xPos, int yPos, double expectedLookRight,
+    public void ProcessInput_Mouse_ShouldSetAxisStatesAccordingToMouseStateAndInputMapping(int xPos, int yPos, double expectedLookRight,
         double expectedLookUp)
     {
         // Arrange
         _inputScene.AddInputWithMouseAxisMapping(out var inputComponent, out var lookRight, out var lookUp);
 
-        var mouseInput = new MouseInputBuilder { PositionDelta = new Vector2(xPos, yPos) }.Build();
-        MockMouseInput(mouseInput);
+        var mouseState = new MouseStateBuilder { PositionDelta = new Vector2(xPos, yPos) }.Build();
+        MockMouseState(mouseState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -631,7 +631,7 @@ public class InputSystemTests
         1, 0, 1, 1)]
     [TestCase(false, true, false, true, false,
         0, 1, 0, 1)]
-    public void ProcessInput_Mouse_ShouldCallActionBindingsAccordingToMouseInputAndInputMapping(bool left, bool middle, bool right,
+    public void ProcessInput_Mouse_ShouldCallActionBindingsAccordingToMouseStateAndInputMapping(bool left, bool middle, bool right,
         bool x1, bool x2, int expectedFireCount, int expectedZoomCount, int expectedAltFireCount, int expectedMeleeCount)
     {
         // Arrange
@@ -648,7 +648,7 @@ public class InputSystemTests
         inputComponent.BindAction(melee.ActionName, () => { meleeCallCounter++; });
 
         // Initialize action states based on mouse input
-        var initialMouseInput = new MouseInputBuilder
+        var initialMouseState = new MouseStateBuilder
         {
             LeftButton = false,
             MiddleButton = false,
@@ -656,10 +656,10 @@ public class InputSystemTests
             XButton1 = false,
             XButton2 = false
         }.Build();
-        MockMouseInput(initialMouseInput);
+        MockMouseState(initialMouseState);
         _inputSystem.ProcessInput();
 
-        var mouseInput = new MouseInputBuilder
+        var mouseState = new MouseStateBuilder
         {
             LeftButton = left,
             MiddleButton = middle,
@@ -667,7 +667,7 @@ public class InputSystemTests
             XButton1 = x1,
             XButton2 = x2
         }.Build();
-        MockMouseInput(mouseInput);
+        MockMouseState(mouseState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -682,7 +682,7 @@ public class InputSystemTests
     [TestCase(0, 0, 0, 0)]
     [TestCase(5, 7, 5, -7)]
     [TestCase(-5, -7, -5, 7)]
-    public void ProcessInput_Mouse_ShouldCallAxisBindingsAccordingToMouseInputAndInputMapping(int xPos, int yPos, double expectedLookRight,
+    public void ProcessInput_Mouse_ShouldCallAxisBindingsAccordingToMouseStateAndInputMapping(int xPos, int yPos, double expectedLookRight,
         double expectedLookUp)
     {
         // Arrange
@@ -705,8 +705,8 @@ public class InputSystemTests
             lookUpState = value;
         });
 
-        var mouseInput = new MouseInputBuilder { PositionDelta = new Vector2(xPos, yPos) }.Build();
-        MockMouseInput(mouseInput);
+        var mouseState = new MouseStateBuilder { PositionDelta = new Vector2(xPos, yPos) }.Build();
+        MockMouseState(mouseState);
 
         // Act
         _inputSystem.ProcessInput();
@@ -1001,8 +1001,8 @@ public class InputSystemTests
 
         inputComponent.BindAction(jump.ActionName, () => { _inputScene.Scene.CreateEntity(); });
 
-        var keyboardInput = new KeyboardInputBuilder { Space = true }.Build();
-        MockKeyboardInput(keyboardInput);
+        var keyboardState = new KeyboardStateBuilder { Space = true }.Build();
+        MockKeyboardState(keyboardState);
 
         // Act
         // Assert

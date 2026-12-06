@@ -40,8 +40,8 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
 
     public void ProcessInput()
     {
-        var keyboardInput = _inputBackend.GetKeyboardInput();
-        var mouseInput = _inputBackend.GetMouseInput();
+        var keyboardState = _inputBackend.GetKeyboardState();
+        var mouseState = _inputBackend.GetMouseState();
         var gamepadState1 = _inputBackend.GetGamepadState(GamepadIndex.One);
         var gamepadState2 = _inputBackend.GetGamepadState(GamepadIndex.Two);
         var gamepadState3 = _inputBackend.GetGamepadState(GamepadIndex.Three);
@@ -49,8 +49,8 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
 
         _hardwareInput = new HardwareInput
         {
-            KeyboardInput = keyboardInput,
-            MouseInput = mouseInput,
+            KeyboardState = keyboardState,
+            MouseState = mouseState,
             Gamepad1 = gamepadState1,
             Gamepad2 = gamepadState2,
             Gamepad3 = gamepadState3,
@@ -169,15 +169,15 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
         switch (inputSource.Kind)
         {
             case InputSource.InputKind.KeyboardKey:
-                return hardwareInput.KeyboardInput[inputSource.AsKeyboardKey()];
+                return hardwareInput.KeyboardState[inputSource.AsKeyboardKey()];
             case InputSource.InputKind.MouseButton:
                 return inputSource.AsMouseButton() switch
                 {
-                    MouseButton.Left => hardwareInput.MouseInput.LeftButton,
-                    MouseButton.Middle => hardwareInput.MouseInput.MiddleButton,
-                    MouseButton.Right => hardwareInput.MouseInput.RightButton,
-                    MouseButton.XButton1 => hardwareInput.MouseInput.XButton1,
-                    MouseButton.XButton2 => hardwareInput.MouseInput.XButton2,
+                    MouseButton.Left => hardwareInput.MouseState.LeftButton,
+                    MouseButton.Middle => hardwareInput.MouseState.MiddleButton,
+                    MouseButton.Right => hardwareInput.MouseState.RightButton,
+                    MouseButton.XButton1 => hardwareInput.MouseState.XButton1,
+                    MouseButton.XButton2 => hardwareInput.MouseState.XButton2,
                     var invalidMouseButton => throw new InvalidOperationException($"Unexpected {nameof(MouseButton)}: {invalidMouseButton}.")
                 };
             case InputSource.InputKind.GamepadButton:
@@ -242,12 +242,12 @@ internal sealed class InputSystem : IInputSystem, IInputGameLoopStep, ISceneObse
         switch (inputSource.Kind)
         {
             case InputSource.InputKind.KeyboardKey:
-                return ActionStateToAxisState(hardwareInput.KeyboardInput[inputSource.AsKeyboardKey()]);
+                return ActionStateToAxisState(hardwareInput.KeyboardState[inputSource.AsKeyboardKey()]);
             case InputSource.InputKind.MouseAxis:
                 return inputSource.AsMouseAxis() switch
                 {
-                    MouseAxis.X => hardwareInput.MouseInput.PositionDelta.X,
-                    MouseAxis.Y => -hardwareInput.MouseInput.PositionDelta.Y,
+                    MouseAxis.X => hardwareInput.MouseState.PositionDelta.X,
+                    MouseAxis.Y => -hardwareInput.MouseState.PositionDelta.Y,
                     var invalidMouseAxis => throw new InvalidOperationException($"Unexpected {nameof(MouseAxis)}: {invalidMouseAxis}.")
                 };
             case InputSource.InputKind.GamepadAxis:

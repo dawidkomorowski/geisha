@@ -149,16 +149,16 @@ internal sealed class SetTextToMouseInputComponent : BehaviorComponent
         var stringBuilder = new StringBuilder();
 
         // Add information about the state of the mouse.
-        stringBuilder.AppendLine($"Left Mouse Button: {_inputComponent.HardwareInput.MouseInput.LeftButton}");
-        stringBuilder.AppendLine($"Right Mouse Button: {_inputComponent.HardwareInput.MouseInput.RightButton}");
-        stringBuilder.AppendLine($"Middle Mouse Button: {_inputComponent.HardwareInput.MouseInput.MiddleButton}");
-        stringBuilder.AppendLine($"Extended 1 Mouse Button: {_inputComponent.HardwareInput.MouseInput.XButton1}");
-        stringBuilder.AppendLine($"Extended 2 Mouse Button: {_inputComponent.HardwareInput.MouseInput.XButton2}");
-        stringBuilder.AppendLine($"Mouse Position: {_inputComponent.HardwareInput.MouseInput.Position}");
-        stringBuilder.AppendLine($"Mouse Position Delta: {_inputComponent.HardwareInput.MouseInput.PositionDelta}");
+        stringBuilder.AppendLine($"Left Mouse Button: {_inputComponent.HardwareInput.MouseState.LeftButton}");
+        stringBuilder.AppendLine($"Right Mouse Button: {_inputComponent.HardwareInput.MouseState.RightButton}");
+        stringBuilder.AppendLine($"Middle Mouse Button: {_inputComponent.HardwareInput.MouseState.MiddleButton}");
+        stringBuilder.AppendLine($"Extended 1 Mouse Button: {_inputComponent.HardwareInput.MouseState.XButton1}");
+        stringBuilder.AppendLine($"Extended 2 Mouse Button: {_inputComponent.HardwareInput.MouseState.XButton2}");
+        stringBuilder.AppendLine($"Mouse Position: {_inputComponent.HardwareInput.MouseState.Position}");
+        stringBuilder.AppendLine($"Mouse Position Delta: {_inputComponent.HardwareInput.MouseState.PositionDelta}");
         stringBuilder.AppendLine(
-            $"Mouse Position in World Space: {_cameraComponent.ViewportPointToWorld2DPoint(_inputComponent.HardwareInput.MouseInput.Position)}");
-        stringBuilder.AppendLine($"Scroll Delta: {_inputComponent.HardwareInput.MouseInput.ScrollDelta}");
+            $"Mouse Position in World Space: {_cameraComponent.ViewportPointToWorld2DPoint(_inputComponent.HardwareInput.MouseState.Position)}");
+        stringBuilder.AppendLine($"Scroll Delta: {_inputComponent.HardwareInput.MouseState.ScrollDelta}");
 
         _textRendererComponent.Text = stringBuilder.ToString();
     }
@@ -201,7 +201,7 @@ internal sealed class FollowMousePositionComponent : BehaviorComponent
         // We read position of mouse from InputComponent,
         // then we convert it to world space using CameraComponent
         // and finally we set it as translation of Transform2DComponent.
-        _transform2DComponent.Translation = _cameraComponent.ViewportPointToWorld2DPoint(_inputComponent.HardwareInput.MouseInput.Position);
+        _transform2DComponent.Translation = _cameraComponent.ViewportPointToWorld2DPoint(_inputComponent.HardwareInput.MouseState.Position);
     }
 }
 

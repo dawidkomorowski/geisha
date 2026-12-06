@@ -25,24 +25,24 @@ public class InputSystemBenchmarks
             // No input (all released)
             HardwareInput.Empty,
             // Right key pressed - triggers MoveRight action binding (false -> true transition)
-            new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Right = true }.Build() },
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Right = true }.Build() },
             // Right key still held - no new action trigger (true -> true, no transition)
-            new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Right = true }.Build() },
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Right = true }.Build() },
             // Left + Up keys pressed - triggers MoveLeft and Jump (via Up key, first hardware action)
-            new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Left = true, Up = true }.Build() },
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Left = true, Up = true }.Build() },
             // Space key pressed - triggers Jump via Space (second hardware action in mapping)
-            new HardwareInput { KeyboardInput = new KeyboardInputBuilder { Space = true }.Build() },
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Space = true }.Build() },
             // Mouse fire + camera movement - triggers Fire action, produces LookX/LookY axis values
-            new HardwareInput { MouseInput = new MouseInputBuilder { LeftButton = true, PositionDelta = new Vector2(5, 3) }.Build() },
+            new HardwareInput { MouseState = new MouseStateBuilder { LeftButton = true, PositionDelta = new Vector2(5, 3) }.Build() },
             // Mouse alt-fire + camera movement
-            new HardwareInput { MouseInput = new MouseInputBuilder { RightButton = true, PositionDelta = new Vector2(-3, 7) }.Build() },
+            new HardwareInput { MouseState = new MouseStateBuilder { RightButton = true, PositionDelta = new Vector2(-3, 7) }.Build() },
             // Mouse zoom + melee (XButton1 triggers Melee via its first hardware action)
-            new HardwareInput { MouseInput = new MouseInputBuilder { MiddleButton = true, XButton1 = true }.Build() },
+            new HardwareInput { MouseState = new MouseStateBuilder { MiddleButton = true, XButton1 = true }.Build() },
             // Combined keyboard + mouse: MoveRight, Jump, Fire, camera look
             new HardwareInput
             {
-                KeyboardInput = new KeyboardInputBuilder { Right = true, Up = true }.Build(),
-                MouseInput = new MouseInputBuilder { LeftButton = true, PositionDelta = new Vector2(2, -5) }.Build()
+                KeyboardState = new KeyboardStateBuilder { Right = true, Up = true }.Build(),
+                MouseState = new MouseStateBuilder { LeftButton = true, PositionDelta = new Vector2(2, -5) }.Build()
             },
             // All released
             HardwareInput.Empty,
@@ -209,8 +209,8 @@ public class InputSystemBenchmarks
         public HardwareInput CurrentInput { get; set; } = HardwareInput.Empty;
 
         public bool UseDefaultDeadZones { get; set; }
-        public KeyboardInput GetKeyboardInput() => CurrentInput.KeyboardInput;
-        public MouseInput GetMouseInput() => CurrentInput.MouseInput;
+        public KeyboardState GetKeyboardState() => CurrentInput.KeyboardState;
+        public MouseState GetMouseState() => CurrentInput.MouseState;
         public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => CurrentInput.GetGamepadState(gamepadIndex);
 
         public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration)
