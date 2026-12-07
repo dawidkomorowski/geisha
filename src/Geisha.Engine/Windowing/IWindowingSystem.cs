@@ -4,7 +4,7 @@
 ///     Provides access to the game window state.
 /// </summary>
 /// <remarks>
-///     Changes to the window state are applied during the game loop.
+///     Changes made through this interface are applied during the game loop.
 /// </remarks>
 public interface IWindowingSystem
 {
@@ -13,7 +13,9 @@ public interface IWindowingSystem
     /// </summary>
     bool CursorVisible { get; set; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or sets how the cursor is constrained relative to the window.
+    /// </summary>
     CursorLockMode CursorLockMode { get; set; }
 
     /// <summary>

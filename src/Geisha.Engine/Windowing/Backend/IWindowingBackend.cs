@@ -33,7 +33,9 @@ public interface IWindowingBackend
     /// </summary>
     bool CursorVisible { get; set; }
     
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or sets how the cursor is constrained relative to the window.
+    /// </summary>
     CursorLockMode CursorLockMode { get; set; }
 
     /// <summary>

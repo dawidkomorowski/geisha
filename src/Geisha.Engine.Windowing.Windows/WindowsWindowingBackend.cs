@@ -42,8 +42,16 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
     /// </summary>
     public Form Window => _renderForm;
 
-    // TODO: Add documentation.
-    // TODO: Document it is current workaround for Locked mode and position delta.
+    /// <summary>
+    ///     Gets or sets a callback that can handle locked-cursor positioning.
+    /// </summary>
+    /// <remarks>
+    ///     The callback is invoked when <see cref="CursorLockMode" /> changes. Its argument is <see langword="true" />
+    ///     when the new mode is <see cref="CursorLockMode.Locked" />, and <see langword="false" /> otherwise. Return
+    ///     <see langword="true" /> when the callback handles cursor positioning in locked mode; the backend then skips
+    ///     its own cursor-centering behavior. This allows input handling to calculate mouse movement deltas while the
+    ///     cursor is locked.
+    /// </remarks>
     public Func<bool, bool>? CursorLockedCallback;
 
     /// <inheritdoc />
@@ -136,7 +144,14 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
         }
     }
 
-    // TODO: Add documentation.
+    /// <inheritdoc />
+    /// <remarks>
+    ///     In <see cref="CursorLockMode.Locked" /> mode, while the window is focused, the backend moves the cursor to
+    ///     the center of the window on each update-loop iteration unless <see cref="CursorLockedCallback" /> handles
+    ///     locked-cursor positioning. In <see cref="CursorLockMode.Confined" /> mode, the cursor is confined to the
+    ///     window's client area while the window is focused. The confinement is released when the window loses focus
+    ///     or the mode changes.
+    /// </remarks>
     public CursorLockMode CursorLockMode
     {
         get => _cursorLockMode;
