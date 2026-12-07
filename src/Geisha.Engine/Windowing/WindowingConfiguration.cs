@@ -3,7 +3,7 @@
 namespace Geisha.Engine.Windowing;
 
 /// <summary>
-///     Configuration of engine windowing subsystem.
+///     Configuration of the engine's windowing subsystem.
 /// </summary>
 public sealed record WindowingConfiguration
 {

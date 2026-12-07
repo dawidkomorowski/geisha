@@ -4,7 +4,7 @@ using Geisha.Engine.Core.Logging;
 namespace Geisha.Engine.Core
 {
     /// <summary>
-    ///     Configuration of engine core systems and components.
+    ///     Configuration of the engine's core subsystem.
     /// </summary>
     public sealed record CoreConfiguration
     {

@@ -3,7 +3,7 @@
 namespace Geisha.Engine.Rendering;
 
 /// <summary>
-///     Configuration of engine rendering subsystem.
+///     Configuration of the engine's rendering subsystem.
 /// </summary>
 public sealed record RenderingConfiguration
 {

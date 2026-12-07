@@ -1,7 +1,7 @@
 ﻿namespace Geisha.Engine.Audio
 {
     /// <summary>
-    ///     Configuration of engine audio subsystem.
+    ///     Configuration of the engine's audio subsystem.
     /// </summary>
     public sealed record AudioConfiguration
     {
