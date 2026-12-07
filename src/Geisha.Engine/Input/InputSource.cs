@@ -18,30 +18,40 @@ public readonly record struct InputSource
     private readonly GamepadAxis _gamepadAxis;
 
     /// <summary>
-    ///     Creates a new instance of <see cref="InputSource" /> representing the specified keyboard key.
+    ///     Creates an input source representing the specified keyboard key.
     /// </summary>
-    /// <param name="key">Keyboard key to be represented by the <see cref="InputSource" /> instance.</param>
-    /// <returns><see cref="InputSource" /> representing the specified keyboard key.</returns>
+    /// <param name="key">Keyboard key represented by the input source.</param>
+    /// <returns>An input source representing the specified keyboard key.</returns>
     public static InputSource Create(Key key) => new(key);
 
     /// <summary>
-    ///     Creates a new instance of <see cref="InputSource" /> representing the specified mouse button.
+    ///     Creates an input source representing the specified mouse button.
     /// </summary>
-    /// <param name="mouseButton">Mouse button to be represented by the <see cref="InputSource" /> instance.</param>
-    /// <returns><see cref="InputSource" /> representing the specified mouse button.</returns>
+    /// <param name="mouseButton">Mouse button represented by the input source.</param>
+    /// <returns>An input source representing the specified mouse button.</returns>
     public static InputSource Create(MouseButton mouseButton) => new(mouseButton);
 
     /// <summary>
-    ///     Creates a new instance of <see cref="InputSource" /> representing the specified mouse axis.
+    ///     Creates an input source representing the specified mouse axis.
     /// </summary>
-    /// <param name="mouseAxis">Mouse axis to be represented by the <see cref="InputSource" /> instance.</param>
-    /// <returns><see cref="InputSource" /> representing the specified mouse axis.</returns>
+    /// <param name="mouseAxis">Mouse axis represented by the input source.</param>
+    /// <returns>An input source representing the specified mouse axis.</returns>
     public static InputSource Create(MouseAxis mouseAxis) => new(mouseAxis);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Creates an input source representing the specified gamepad button.
+    /// </summary>
+    /// <param name="gamepadIndex">Index of the gamepad whose button is represented.</param>
+    /// <param name="gamepadButton">Gamepad button represented by the input source.</param>
+    /// <returns>An input source representing the specified gamepad button.</returns>
     public static InputSource Create(GamepadIndex gamepadIndex, GamepadButton gamepadButton) => new(gamepadIndex, gamepadButton);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Creates an input source representing the specified gamepad axis.
+    /// </summary>
+    /// <param name="gamepadIndex">Index of the gamepad whose axis is represented.</param>
+    /// <param name="gamepadAxis">Gamepad axis represented by the input source.</param>
+    /// <returns>An input source representing the specified gamepad axis.</returns>
     public static InputSource Create(GamepadIndex gamepadIndex, GamepadAxis gamepadAxis) => new(gamepadIndex, gamepadAxis);
 
     private InputSource(Key keyboardKey)
@@ -119,10 +129,14 @@ public readonly record struct InputSource
         /// </summary>
         MouseAxis,
 
-        // TODO: Add documentation.
+        /// <summary>
+        ///     A gamepad button.
+        /// </summary>
         GamepadButton,
 
-        // TODO: Add documentation.
+        /// <summary>
+        ///     A gamepad axis.
+        /// </summary>
         GamepadAxis
     }
 
@@ -132,37 +146,49 @@ public readonly record struct InputSource
     public InputKind Kind { get; }
 
     /// <summary>
-    ///     Returns the <see cref="Key" /> represented by this <see cref="InputSource" />.
+    ///     Returns the keyboard key represented by this input source.
     /// </summary>
-    /// <returns><see cref="Key" /> represented by this instance.</returns>
+    /// <returns>The keyboard key represented by this input source.</returns>
     /// <exception cref="InvalidOperationException">
-    ///     Thrown when <see cref="Kind" /> is not <see cref="InputKind.KeyboardKey" />.
+    ///     Thrown when this input source does not represent a keyboard key.
     /// </exception>
     public Key AsKeyboardKey() => Kind is InputKind.KeyboardKey ? _keyboardKey : throw CreateInvalidInputKindException(Kind);
 
     /// <summary>
-    ///     Returns the <see cref="MouseButton" /> represented by this <see cref="InputSource" />.
+    ///     Returns the mouse button represented by this input source.
     /// </summary>
-    /// <returns><see cref="MouseButton" /> represented by this instance.</returns>
+    /// <returns>The mouse button represented by this input source.</returns>
     /// <exception cref="InvalidOperationException">
-    ///     Thrown when <see cref="Kind" /> is not <see cref="InputKind.MouseButton" />.
+    ///     Thrown when this input source does not represent a mouse button.
     /// </exception>
     public MouseButton AsMouseButton() => Kind is InputKind.MouseButton ? _mouseButton : throw CreateInvalidInputKindException(Kind);
 
     /// <summary>
-    ///     Returns the <see cref="MouseAxis" /> represented by this <see cref="InputSource" />.
+    ///     Returns the mouse axis represented by this input source.
     /// </summary>
-    /// <returns><see cref="MouseAxis" /> represented by this instance.</returns>
+    /// <returns>The mouse axis represented by this input source.</returns>
     /// <exception cref="InvalidOperationException">
-    ///     Thrown when <see cref="Kind" /> is not <see cref="InputKind.MouseAxis" />.
+    ///     Thrown when this input source does not represent a mouse axis.
     /// </exception>
     public MouseAxis AsMouseAxis() => Kind is InputKind.MouseAxis ? _mouseAxis : throw CreateInvalidInputKindException(Kind);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Returns the gamepad index and button represented by this input source.
+    /// </summary>
+    /// <returns>The gamepad index and button represented by this input source.</returns>
+    /// <exception cref="InvalidOperationException">
+    ///     Thrown when this input source does not represent a gamepad button.
+    /// </exception>
     public (GamepadIndex Index, GamepadButton Button) AsGamepadButton()
         => Kind is InputKind.GamepadButton ? (_gamepadIndex, _gamepadButton) : throw CreateInvalidInputKindException(Kind);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Returns the gamepad index and axis represented by this input source.
+    /// </summary>
+    /// <returns>The gamepad index and axis represented by this input source.</returns>
+    /// <exception cref="InvalidOperationException">
+    ///     Thrown when this input source does not represent a gamepad axis.
+    /// </exception>
     public (GamepadIndex Index, GamepadAxis Axis) AsGamepadAxis()
         => Kind is InputKind.GamepadAxis ? (_gamepadIndex, _gamepadAxis) : throw CreateInvalidInputKindException(Kind);
 

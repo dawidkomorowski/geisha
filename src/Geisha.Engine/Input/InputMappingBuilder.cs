@@ -7,7 +7,8 @@ namespace Geisha.Engine.Input;
 ///     Builds <see cref="InputMapping" /> by mapping hardware input sources to logical actions and axes.
 /// </summary>
 /// <remarks>
-///     Mapping multiple hardware input sources to the same action or axis name adds all sources to that logical mapping.
+///     Sources mapped to the same action name are grouped, and the action is active when any source is active. Sources
+///     mapped to the same axis name are grouped, and their scaled values are summed to produce the logical axis value.
 /// </remarks>
 public sealed class InputMappingBuilder
 {
@@ -15,55 +16,78 @@ public sealed class InputMappingBuilder
     private readonly Dictionary<string, ImmutableArray<HardwareAxis>.Builder> _axisMappings = new();
 
     /// <summary>
-    ///     Maps specified keyboard key to logical action.
+    ///     Maps a keyboard key to a logical action.
     /// </summary>
-    /// <param name="actionName">Name of logical action.</param>
-    /// <param name="key">Keyboard key that triggers the action.</param>
+    /// <param name="actionName">Name of the logical action.</param>
+    /// <param name="key">Keyboard key that activates the action.</param>
     /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAction(string actionName, Key key) => MapAction(actionName, InputSource.Create(key), 0);
 
     /// <summary>
-    ///     Maps specified mouse button to logical action.
+    ///     Maps a mouse button to a logical action.
     /// </summary>
-    /// <param name="actionName">Name of logical action.</param>
-    /// <param name="mouseButton">Mouse button that triggers the action.</param>
+    /// <param name="actionName">Name of the logical action.</param>
+    /// <param name="mouseButton">Mouse button that activates the action.</param>
     /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAction(string actionName, MouseButton mouseButton) => MapAction(actionName, InputSource.Create(mouseButton), 0);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Maps a gamepad button to a logical action.
+    /// </summary>
+    /// <param name="actionName">Name of the logical action.</param>
+    /// <param name="gamepadIndex">Index of the gamepad.</param>
+    /// <param name="gamepadButton">Gamepad button that activates the action.</param>
+    /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAction(string actionName, GamepadIndex gamepadIndex, GamepadButton gamepadButton)
         => MapAction(actionName, InputSource.Create(gamepadIndex, gamepadButton), 0);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Maps a gamepad axis to a logical action.
+    /// </summary>
+    /// <param name="actionName">Name of the logical action.</param>
+    /// <param name="gamepadIndex">Index of the gamepad.</param>
+    /// <param name="gamepadAxis">Gamepad axis whose value determines whether the action activates.</param>
+    /// <param name="threshold">
+    ///     Activation threshold. If non-negative, the action activates when the axis value is greater than or equal to
+    ///     this value; if negative, it activates when the axis value is less than or equal to this value.
+    /// </param>
+    /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAction(string actionName, GamepadIndex gamepadIndex, GamepadAxis gamepadAxis, double threshold)
         => MapAction(actionName, InputSource.Create(gamepadIndex, gamepadAxis), threshold);
 
     /// <summary>
-    ///     Maps specified keyboard key to logical axis with given scale.
+    ///     Maps a keyboard key to a logical axis.
     /// </summary>
-    /// <param name="axisName">Name of logical axis.</param>
-    /// <param name="key">Keyboard key that contributes to the axis state.</param>
-    /// <param name="scale">Scale applied to the key state when computing axis value.</param>
+    /// <param name="axisName">Name of the logical axis.</param>
+    /// <param name="key">Keyboard key that contributes to the logical axis value.</param>
+    /// <param name="scale">Multiplier applied to the source value before it is added to the logical axis value.</param>
     /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAxis(string axisName, Key key, double scale) => MapAxis(axisName, InputSource.Create(key), scale);
 
     /// <summary>
-    ///     Maps specified mouse axis to logical axis with given scale.
+    ///     Maps a mouse axis to a logical axis.
     /// </summary>
-    /// <param name="axisName">Name of logical axis.</param>
-    /// <param name="mouseAxis">Mouse axis that contributes to the axis state.</param>
-    /// <param name="scale">Scale applied to the mouse axis value when computing axis value.</param>
+    /// <param name="axisName">Name of the logical axis.</param>
+    /// <param name="mouseAxis">Mouse axis that contributes to the logical axis value.</param>
+    /// <param name="scale">Multiplier applied to the source value before it is added to the logical axis value.</param>
     /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAxis(string axisName, MouseAxis mouseAxis, double scale) => MapAxis(axisName, InputSource.Create(mouseAxis), scale);
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Maps a gamepad axis to a logical axis.
+    /// </summary>
+    /// <param name="axisName">Name of the logical axis.</param>
+    /// <param name="gamepadIndex">Index of the gamepad.</param>
+    /// <param name="gamepadAxis">Gamepad axis that contributes to the logical axis value.</param>
+    /// <param name="scale">Multiplier applied to the source value before it is added to the logical axis value.</param>
+    /// <returns>This <see cref="InputMappingBuilder" /> instance.</returns>
     public InputMappingBuilder MapAxis(string axisName, GamepadIndex gamepadIndex, GamepadAxis gamepadAxis, double scale)
         => MapAxis(axisName, InputSource.Create(gamepadIndex, gamepadAxis), scale);
 
     /// <summary>
-    ///     Builds <see cref="InputMapping" /> from mappings defined in this builder.
+    ///     Builds an <see cref="InputMapping" /> from mappings added to this builder.
     /// </summary>
-    /// <returns><see cref="InputMapping" /> containing action mappings and axis mappings defined in this builder.</returns>
+    /// <returns>The input mapping built from the mappings added to this builder.</returns>
     public InputMapping Build()
     {
         var actionMappingsBuilder = ImmutableArray.CreateBuilder<ActionMapping>();
