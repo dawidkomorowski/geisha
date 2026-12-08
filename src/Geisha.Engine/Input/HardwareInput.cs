@@ -2,13 +2,17 @@
 
 namespace Geisha.Engine.Input;
 
-// TODO: Revisit documentation.
 /// <summary>
-///     Represents state of input devices.
+///     Represents the state of the keyboard, mouse, and four gamepad slots.
 /// </summary>
+/// <remarks>
+///     The input system collects device states into a <see cref="HardwareInput" /> value during input processing.
+/// </remarks>
 public sealed class HardwareInput
 {
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Initializes a new instance with default keyboard and mouse states and disconnected gamepad states.
+    /// </summary>
     public HardwareInput()
     {
         KeyboardState = default;
@@ -20,33 +24,48 @@ public sealed class HardwareInput
     }
 
     /// <summary>
-    ///     Empty hardware input.
+    ///     Gets a <see cref="HardwareInput" /> instance with default keyboard and mouse states and disconnected gamepad states.
     /// </summary>
     public static HardwareInput Empty { get; } = new();
 
     /// <summary>
-    ///     State of keyboard.
+    ///     Gets or initializes the keyboard state.
     /// </summary>
     public KeyboardState KeyboardState { get; init; }
 
     /// <summary>
-    ///     State of mouse.
+    ///     Gets or initializes the mouse state.
     /// </summary>
     public MouseState MouseState { get; init; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or initializes the state of gamepad one.
+    /// </summary>
     public GamepadState Gamepad1 { get; init; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or initializes the state of gamepad two.
+    /// </summary>
     public GamepadState Gamepad2 { get; init; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or initializes the state of gamepad three.
+    /// </summary>
     public GamepadState Gamepad3 { get; init; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets or initializes the state of gamepad four.
+    /// </summary>
     public GamepadState Gamepad4 { get; init; }
 
-    // TODO: Add documentation.
+    /// <summary>
+    ///     Gets the state of the specified gamepad.
+    /// </summary>
+    /// <param name="index">Index of the gamepad.</param>
+    /// <returns>The state of the gamepad identified by <paramref name="index" />.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">
+    ///     Thrown when <paramref name="index" /> does not identify one of the four gamepad slots.
+    /// </exception>
     public GamepadState GetGamepadState(GamepadIndex index) => index switch
     {
         GamepadIndex.One => Gamepad1,
