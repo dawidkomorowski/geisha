@@ -3,9 +3,6 @@ using Geisha.Engine.Core.Math;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Input;
 using Geisha.Engine.Input.Backend;
-using Geisha.Engine.Input.Components;
-using Geisha.Engine.Input.Mapping;
-using Geisha.Engine.Input.Systems;
 using Geisha.TestUtils;
 
 namespace Geisha.MicroBenchmark;
@@ -15,7 +12,7 @@ public class InputSystemBenchmarks
 {
     private Scene _scene = null!;
     private InputSystem _inputSystem = null!;
-    private StubInputProvider _inputProvider = null!;
+    private StubInputBackend _inputBackend = null!;
 
     // Pre-computed input sequence covering all code paths: keyboard actions, mouse actions,
     // keyboard axes, mouse axes, multiple hardware actions per mapping, state transitions.
@@ -26,33 +23,36 @@ public class InputSystemBenchmarks
         return new[]
         {
             // No input (all released)
-            new HardwareInput(default, default),
+            HardwareInput.Empty,
             // Right key pressed - triggers MoveRight action binding (false -> true transition)
-            new HardwareInput(new KeyboardInputBuilder { Right = true }.Build(), default),
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Right = true }.Build() },
             // Right key still held - no new action trigger (true -> true, no transition)
-            new HardwareInput(new KeyboardInputBuilder { Right = true }.Build(), default),
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Right = true }.Build() },
             // Left + Up keys pressed - triggers MoveLeft and Jump (via Up key, first hardware action)
-            new HardwareInput(new KeyboardInputBuilder { Left = true, Up = true }.Build(), default),
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Left = true, Up = true }.Build() },
             // Space key pressed - triggers Jump via Space (second hardware action in mapping)
-            new HardwareInput(new KeyboardInputBuilder { Space = true }.Build(), default),
+            new HardwareInput { KeyboardState = new KeyboardStateBuilder { Space = true }.Build() },
             // Mouse fire + camera movement - triggers Fire action, produces LookX/LookY axis values
-            new HardwareInput(default, new MouseInputBuilder { LeftButton = true, PositionDelta = new Vector2(5, 3) }.Build()),
+            new HardwareInput { MouseState = new MouseStateBuilder { LeftButton = true, PositionDelta = new Vector2(5, 3) }.Build() },
             // Mouse alt-fire + camera movement
-            new HardwareInput(default, new MouseInputBuilder { RightButton = true, PositionDelta = new Vector2(-3, 7) }.Build()),
+            new HardwareInput { MouseState = new MouseStateBuilder { RightButton = true, PositionDelta = new Vector2(-3, 7) }.Build() },
             // Mouse zoom + melee (XButton1 triggers Melee via its first hardware action)
-            new HardwareInput(default, new MouseInputBuilder { MiddleButton = true, XButton1 = true }.Build()),
+            new HardwareInput { MouseState = new MouseStateBuilder { MiddleButton = true, XButton1 = true }.Build() },
             // Combined keyboard + mouse: MoveRight, Jump, Fire, camera look
-            new HardwareInput(new KeyboardInputBuilder { Right = true, Up = true }.Build(),
-                new MouseInputBuilder { LeftButton = true, PositionDelta = new Vector2(2, -5) }.Build()),
+            new HardwareInput
+            {
+                KeyboardState = new KeyboardStateBuilder { Right = true, Up = true }.Build(),
+                MouseState = new MouseStateBuilder { LeftButton = true, PositionDelta = new Vector2(2, -5) }.Build()
+            },
             // All released
-            new HardwareInput(default, default),
+            HardwareInput.Empty,
         };
     }
 
     private void InitializeInputSystem()
     {
-        _inputProvider = new StubInputProvider();
-        _inputSystem = new InputSystem(new StubInputBackend(_inputProvider));
+        _inputBackend = new StubInputBackend();
+        _inputSystem = new InputSystem(_inputBackend);
         _scene = TestSceneFactory.Create();
         _scene.AddObserver(_inputSystem);
     }
@@ -183,7 +183,7 @@ public class InputSystemBenchmarks
 
         // Process one frame with empty input to initialize action states (HasActionStatesInitialized = false path).
         // This is setup work and not part of the benchmark.
-        _inputProvider.CurrentInput = new HardwareInput(default, default);
+        _inputBackend.CurrentInput = HardwareInput.Empty;
         _inputSystem.ProcessInput();
     }
 
@@ -199,27 +199,22 @@ public class InputSystemBenchmarks
         // Assuming 60 FPS this simulates 1h (3600 seconds) of input processing.
         for (var i = 0; i < 216_000; i++)
         {
-            _inputProvider.CurrentInput = InputSequence[i % InputSequence.Length];
+            _inputBackend.CurrentInput = InputSequence[i % InputSequence.Length];
             _inputSystem.ProcessInput();
         }
     }
 
-    private sealed class StubInputProvider : IInputProvider
-    {
-        public bool LockCursorPosition { get; set; }
-        public HardwareInput CurrentInput { get; set; } = HardwareInput.Empty;
-        public HardwareInput Capture() => CurrentInput;
-    }
-
     private sealed class StubInputBackend : IInputBackend
     {
-        private readonly StubInputProvider _inputProvider;
+        public HardwareInput CurrentInput { get; set; } = HardwareInput.Empty;
 
-        public StubInputBackend(StubInputProvider inputProvider)
+        public bool UseDefaultDeadZones { get; set; }
+        public KeyboardState GetKeyboardState() => CurrentInput.KeyboardState;
+        public MouseState GetMouseState() => CurrentInput.MouseState;
+        public GamepadState GetGamepadState(GamepadIndex gamepadIndex) => CurrentInput.GetGamepadState(gamepadIndex);
+
+        public void SetGamepadVibration(GamepadIndex gamepadIndex, GamepadVibration vibration)
         {
-            _inputProvider = inputProvider;
         }
-
-        public IInputProvider CreateInputProvider() => _inputProvider;
     }
 }

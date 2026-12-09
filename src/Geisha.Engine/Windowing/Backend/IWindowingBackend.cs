@@ -32,6 +32,11 @@ public interface IWindowingBackend
     ///     Gets or sets a value indicating whether the cursor is visible.
     /// </summary>
     bool CursorVisible { get; set; }
+    
+    /// <summary>
+    ///     Gets or sets how the cursor is constrained relative to the window.
+    /// </summary>
+    CursorLockMode CursorLockMode { get; set; }
 
     /// <summary>
     ///     Runs the window update loop.

@@ -5,8 +5,6 @@ using Geisha.Engine.Core.Components;
 using Geisha.Engine.Core.Math;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Input;
-using Geisha.Engine.Input.Components;
-using Geisha.Engine.Input.Mapping;
 using Geisha.Engine.Physics;
 using Geisha.Engine.Physics.Components;
 
@@ -73,13 +71,13 @@ public sealed class EntityControllerComponent : BehaviorComponent
 
     public override void OnFixedUpdate()
     {
-        if (_inputComponent.HardwareInput.KeyboardInput is { LeftCtrl: true, Up: true })
+        if (_inputComponent.HardwareInput.KeyboardState is { LeftCtrl: true, Up: true })
         {
             _linearVelocity += 5;
             UpdateInfoComponent();
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput is { LeftCtrl: true, Down: true })
+        if (_inputComponent.HardwareInput.KeyboardState is { LeftCtrl: true, Down: true })
         {
             _linearVelocity -= 5;
             _linearVelocity = Math.Max(0, _linearVelocity);
@@ -104,32 +102,32 @@ public sealed class EntityControllerComponent : BehaviorComponent
         var linearVelocity = Vector2.Zero;
         var angularVelocity = 0d;
 
-        if (_inputComponent.HardwareInput.KeyboardInput is { LeftCtrl: false, Up: true })
+        if (_inputComponent.HardwareInput.KeyboardState is { LeftCtrl: false, Up: true })
         {
             linearVelocity += Vector2.UnitY;
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput is { LeftCtrl: false, Down: true })
+        if (_inputComponent.HardwareInput.KeyboardState is { LeftCtrl: false, Down: true })
         {
             linearVelocity += -Vector2.UnitY;
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput.Right)
+        if (_inputComponent.HardwareInput.KeyboardState.Right)
         {
             linearVelocity += Vector2.UnitX;
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput.Left)
+        if (_inputComponent.HardwareInput.KeyboardState.Left)
         {
             linearVelocity += -Vector2.UnitX;
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput.X)
+        if (_inputComponent.HardwareInput.KeyboardState.X)
         {
             angularVelocity -= AngularVelocity;
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput.Z)
+        if (_inputComponent.HardwareInput.KeyboardState.Z)
         {
             angularVelocity += AngularVelocity;
         }
@@ -142,12 +140,12 @@ public sealed class EntityControllerComponent : BehaviorComponent
     {
         var linearVelocity = _kinematicBody.LinearVelocity.WithX(0);
 
-        if (_inputComponent.HardwareInput.KeyboardInput.Right)
+        if (_inputComponent.HardwareInput.KeyboardState.Right)
         {
             linearVelocity += Vector2.UnitX.OfLength(_linearVelocity);
         }
 
-        if (_inputComponent.HardwareInput.KeyboardInput.Left)
+        if (_inputComponent.HardwareInput.KeyboardState.Left)
         {
             linearVelocity += -Vector2.UnitX.OfLength(_linearVelocity);
         }
@@ -176,7 +174,7 @@ public sealed class EntityControllerComponent : BehaviorComponent
             }
         }
 
-        if (canJump && _inputComponent.HardwareInput.KeyboardInput is { LeftCtrl: false, Up: true })
+        if (canJump && _inputComponent.HardwareInput.KeyboardState is { LeftCtrl: false, Up: true })
         {
             const double jumpForce = 2000;
             linearVelocity = linearVelocity.WithY(jumpForce);

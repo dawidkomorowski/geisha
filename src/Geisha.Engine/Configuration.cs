@@ -7,6 +7,7 @@ using Geisha.Engine.Audio;
 using Geisha.Engine.Core;
 using Geisha.Engine.Core.Logging;
 using Geisha.Engine.Core.Math;
+using Geisha.Engine.Input;
 using Geisha.Engine.Physics;
 using Geisha.Engine.Rendering;
 using Geisha.Engine.Windowing;
@@ -22,47 +23,59 @@ public sealed record Configuration
     {
         Audio = new AudioConfiguration();
         Core = new CoreConfiguration();
+        Input = new InputConfiguration();
         Physics = new PhysicsConfiguration();
         Rendering = new RenderingConfiguration();
         Windowing = new WindowingConfiguration();
     }
 
     /// <summary>
-    ///     <see cref="AudioConfiguration" /> loaded from Audio configuration section.
+    ///     Specifies the configuration of the engine's audio subsystem.
     /// </summary>
     public AudioConfiguration Audio { get; init; }
 
     /// <summary>
-    ///     <see cref="CoreConfiguration" /> loaded from Core configuration section.
+    ///     Specifies the configuration of the engine's core subsystem.
     /// </summary>
     public CoreConfiguration Core { get; init; }
 
     /// <summary>
-    ///     <see cref="PhysicsConfiguration" /> loaded from Physics configuration section.
+    ///     Specifies the configuration of the engine's input subsystem.
+    /// </summary>
+    public InputConfiguration Input { get; init; }
+
+    /// <summary>
+    ///     Specifies the configuration of the engine's physics subsystem.
     /// </summary>
     public PhysicsConfiguration Physics { get; init; }
 
     /// <summary>
-    ///     <see cref="RenderingConfiguration" /> loaded from Rendering configuration section.
+    ///     Specifies the configuration of the engine's rendering subsystem.
     /// </summary>
     public RenderingConfiguration Rendering { get; init; }
 
     /// <summary>
-    ///     <see cref="WindowingConfiguration" /> loaded from Windowing configuration section.
+    ///     Specifies the configuration of the engine's windowing subsystem.
     /// </summary>
     public WindowingConfiguration Windowing { get; init; }
 
     /// <summary>
-    ///     Creates default configuration.
+    ///     Creates a configuration with default values.
     /// </summary>
-    /// <returns>New instance of <see cref="Configuration" /> class with default data.</returns>
+    /// <returns>A new <see cref="Configuration" /> instance populated with default values.</returns>
     public static Configuration CreateDefault() => new();
 
     /// <summary>
-    ///     Loads configuration from specified file.
+    ///     Loads configuration settings from a JSON file.
     /// </summary>
-    /// <param name="path">Path to configuration file.</param>
-    /// <returns>New instance of <see cref="Configuration" /> class with data loaded from file or defaults if data was missing.</returns>
+    /// <param name="path">Path to the JSON configuration file.</param>
+    /// <returns>
+    ///     A configuration populated with the values specified in the file; omitted sections and settings retain their
+    ///     default values.
+    /// </returns>
+    /// <remarks>Comments in the JSON file are ignored.</remarks>
+    /// <exception cref="JsonException">The file content cannot be deserialized as configuration data.</exception>
+    /// <exception cref="InvalidOperationException">The file content is JSON <see langword="null" />.</exception>
     public static Configuration LoadFromFile(string path)
     {
         var jsonSerializerOptions = new JsonSerializerOptions
@@ -112,6 +125,10 @@ public sealed record Configuration
         if (fileContent.Core?.StartUpSceneBehavior is not null)
             coreConfiguration = coreConfiguration with { StartUpSceneBehavior = fileContent.Core.StartUpSceneBehavior };
 
+        var inputConfiguration = new InputConfiguration();
+        if (fileContent.Input?.UseDefaultDeadZones is not null)
+            inputConfiguration = inputConfiguration with { UseDefaultDeadZones = fileContent.Input.UseDefaultDeadZones.Value };
+
         var physicsConfiguration = new PhysicsConfiguration();
         if (fileContent.Physics?.Substeps is not null)
             physicsConfiguration = physicsConfiguration with { Substeps = fileContent.Physics.Substeps.Value };
@@ -152,6 +169,7 @@ public sealed record Configuration
         {
             Audio = audioConfiguration,
             Core = coreConfiguration,
+            Input = inputConfiguration,
             Physics = physicsConfiguration,
             Rendering = renderingConfiguration,
             Windowing = windowingConfiguration
@@ -159,13 +177,14 @@ public sealed record Configuration
     }
 
     /// <summary>
-    ///     Creates new instance of <see cref="Configuration" /> with data of this <see cref="Configuration" /> overwritten by
-    ///     <paramref name="game" />.
+    ///     Returns the configuration produced by the specified game using this instance as its initial configuration.
     /// </summary>
-    /// <param name="game"><see cref="Game" /> instance used to overwrite the configuration.</param>
+    /// <param name="game">
+    ///     The <see cref="Game" /> whose <see cref="Game.Configure(Configuration)" /> method produces the resulting
+    ///     configuration.
+    /// </param>
     /// <returns>
-    ///     New instance of <see cref="Configuration" /> with data of this <see cref="Configuration" /> overwritten by
-    ///     <paramref name="game" />.
+    ///     The configuration returned by <see cref="Game.Configure(Configuration)" />.
     /// </returns>
     public Configuration Overwrite(Game game) => game.Configure(this);
 
@@ -173,6 +192,7 @@ public sealed record Configuration
     {
         public AudioSection? Audio { get; init; }
         public CoreSection? Core { get; init; }
+        public InputSection? Input { get; init; }
         public PhysicsSection? Physics { get; init; }
         public RenderingSection? Rendering { get; init; }
         public WindowingSection? Windowing { get; init; }
@@ -208,6 +228,13 @@ public sealed record Configuration
         public bool? ShowTotalTime { get; init; }
         public string? StartUpScene { get; init; }
         public string? StartUpSceneBehavior { get; init; }
+    }
+
+    // ReSharper disable once ClassNeverInstantiated.Local
+    [SuppressMessage("ReSharper", "UnusedAutoPropertyAccessor.Local")]
+    private sealed record InputSection
+    {
+        public bool? UseDefaultDeadZones { get; init; }
     }
 
     // ReSharper disable once ClassNeverInstantiated.Local

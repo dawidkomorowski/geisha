@@ -8,6 +8,7 @@ using Geisha.Engine.Core.Assets;
 using Geisha.Engine.Core.Diagnostics;
 using Geisha.Engine.Core.GameLoop;
 using Geisha.Engine.Core.SceneModel;
+using Geisha.Engine.Input;
 using Geisha.Engine.Input.Backend;
 using Geisha.Engine.Physics;
 using Geisha.Engine.Rendering;
@@ -81,6 +82,7 @@ namespace Geisha.Engine
 
             containerBuilder.RegisterInstance(_configuration.Audio).As<AudioConfiguration>().SingleInstance();
             containerBuilder.RegisterInstance(_configuration.Core).As<CoreConfiguration>().SingleInstance();
+            containerBuilder.RegisterInstance(_configuration.Input).As<InputConfiguration>().SingleInstance();
             containerBuilder.RegisterInstance(_configuration.Physics).As<PhysicsConfiguration>().SingleInstance();
             containerBuilder.RegisterInstance(_configuration.Rendering).As<RenderingConfiguration>().SingleInstance();
             containerBuilder.RegisterInstance(_configuration.Windowing).As<WindowingConfiguration>().SingleInstance();
@@ -97,6 +99,7 @@ namespace Geisha.Engine
 
             ConfigureWindowingBackend(game);
             ConfigureAudioBackend();
+            ConfigureInputBackend();
             RegisterAssets();
             LoadStartUpScene();
 
@@ -153,6 +156,11 @@ namespace Geisha.Engine
         {
             _audioBackend.AudioPlayer.EnableSound = _configuration.Audio.EnableSound;
             _audioBackend.AudioPlayer.Volume = _configuration.Audio.Volume;
+        }
+
+        private void ConfigureInputBackend()
+        {
+            _inputBackend.UseDefaultDeadZones = _configuration.Input.UseDefaultDeadZones;
         }
 
         private void RegisterAssets()

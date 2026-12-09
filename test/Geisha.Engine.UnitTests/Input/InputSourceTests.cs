@@ -121,6 +121,90 @@ public class InputSourceTests
 
     #endregion
 
+    #region GamepadButton
+
+    [Test]
+    public void Create_GamepadButton_ShouldSetInputKindToGamepadButton()
+    {
+        // Arrange
+        // Act
+        var inputSource = InputSource.Create(GamepadIndex.Four, GamepadButton.Start);
+
+        // Assert
+        Assert.That(inputSource.Kind, Is.EqualTo(InputSource.InputKind.GamepadButton));
+    }
+
+    [Test]
+    public void AsGamepadButton_ShouldReturnGamepadButton_WhenInputKindIsGamepadButton()
+    {
+        // Arrange
+        const GamepadIndex index = GamepadIndex.Four;
+        const GamepadButton button = GamepadButton.Back;
+        var inputSource = InputSource.Create(index, button);
+
+        // Act
+        var gamepadButton = inputSource.AsGamepadButton();
+
+        // Assert
+        Assert.That(gamepadButton.Index, Is.EqualTo(index));
+        Assert.That(gamepadButton.Button, Is.EqualTo(button));
+    }
+
+    [Test]
+    public void AsGamepadButton_ShouldThrowException_WhenInputKindIsNotGamepadButton()
+    {
+        // Arrange
+        var inputSource = InputSource.Create(Key.Space);
+
+        // Act
+        // Assert
+        Assert.That(inputSource.AsGamepadButton, Throws.InvalidOperationException);
+    }
+
+    #endregion
+
+    #region GamepadAxis
+
+    [Test]
+    public void Create_GamepadAxis_ShouldSetInputKindToGamepadAxis()
+    {
+        // Arrange
+        // Act
+        var inputSource = InputSource.Create(GamepadIndex.Four, GamepadAxis.RightTrigger);
+
+        // Assert
+        Assert.That(inputSource.Kind, Is.EqualTo(InputSource.InputKind.GamepadAxis));
+    }
+
+    [Test]
+    public void AsGamepadAxis_ShouldReturnGamepadAxis_WhenInputKindIsGamepadAxis()
+    {
+        // Arrange
+        const GamepadIndex index = GamepadIndex.Four;
+        const GamepadAxis axis = GamepadAxis.RightTrigger;
+        var inputSource = InputSource.Create(index, axis);
+
+        // Act
+        var gamepadAxis = inputSource.AsGamepadAxis();
+
+        // Assert
+        Assert.That(gamepadAxis.Index, Is.EqualTo(index));
+        Assert.That(gamepadAxis.Axis, Is.EqualTo(axis));
+    }
+
+    [Test]
+    public void AsGamepadAxis_ShouldThrowException_WhenInputKindIsNotGamepadAxis()
+    {
+        // Arrange
+        var inputSource = InputSource.Create(Key.Space);
+
+        // Act
+        // Assert
+        Assert.That(inputSource.AsGamepadAxis, Throws.InvalidOperationException);
+    }
+
+    #endregion
+
     #region Formatting members
 
     private static IEnumerable<TestCaseData> ToStringTestCases => new[]
@@ -130,7 +214,13 @@ public class InputSourceTests
         new TestCaseData(InputSource.Create(MouseButton.Left), "InputSource { Kind = MouseButton, Button = Left }")
             .SetName("MouseButton"),
         new TestCaseData(InputSource.Create(MouseAxis.X), "InputSource { Kind = MouseAxis, Axis = X }")
-            .SetName("MouseAxis")
+            .SetName("MouseAxis"),
+        new TestCaseData(InputSource.Create(GamepadIndex.Four, GamepadButton.Back),
+                "InputSource { Kind = GamepadButton, Index = Four, Button = Back }")
+            .SetName("GamepadButton"),
+        new TestCaseData(InputSource.Create(GamepadIndex.Four, GamepadAxis.RightTrigger),
+                "InputSource { Kind = GamepadAxis, Index = Four, Axis = RightTrigger }")
+            .SetName("GamepadAxis")
     };
 
     [TestCaseSource(nameof(ToStringTestCases))]

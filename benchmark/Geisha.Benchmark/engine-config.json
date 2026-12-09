@@ -21,6 +21,9 @@
     "ShowTotalTime": false,
     "StartUpSceneBehavior": "BenchmarkSceneBehavior"
   },
+  "Input": {
+    "UseDefaultDeadZones": true
+  },
   "Physics": {
     "Substeps": 1,
     "VelocityIterations": 4,

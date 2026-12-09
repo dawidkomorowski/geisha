@@ -3,8 +3,7 @@
 namespace Geisha.Engine.Physics;
 
 /// <summary>
-///     Represents the configuration settings for the physics subsystem of the engine, allowing fine-tuning of simulation
-///     precision, stability, and debugging options.
+///     Configuration of the engine's physics subsystem.
 /// </summary>
 public sealed record PhysicsConfiguration
 {

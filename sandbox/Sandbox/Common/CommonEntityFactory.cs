@@ -4,8 +4,6 @@ using Geisha.Engine.Core.Components;
 using Geisha.Engine.Core.Math;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Input;
-using Geisha.Engine.Input.Components;
-using Geisha.Engine.Input.Mapping;
 using Geisha.Engine.Rendering;
 using Geisha.Engine.Rendering.Components;
 using Geisha.Engine.Rendering.Systems;
@@ -47,6 +45,7 @@ public sealed class CommonEntityFactory
             .MapAction("Exit", Key.Escape)
             .MapAction("ToggleFullscreen", Key.F)
             .MapAction("ToggleCursorVisible", Key.C)
+            .MapAction("ToggleCursorMode", Key.L)
             .MapAction("ToggleVSync", Key.V)
             .MapAction("ToggleTripleBuffering", Key.B)
             .Build();
@@ -62,6 +61,16 @@ public sealed class CommonEntityFactory
             };
         });
         inputComponent.BindAction("ToggleCursorVisible", () => { _windowingSystem.CursorVisible = !_windowingSystem.CursorVisible; });
+        inputComponent.BindAction("ToggleCursorMode", () =>
+        {
+            _windowingSystem.CursorLockMode = _windowingSystem.CursorLockMode switch
+            {
+                CursorLockMode.None => CursorLockMode.Locked,
+                CursorLockMode.Locked => CursorLockMode.Confined,
+                CursorLockMode.Confined => CursorLockMode.None,
+                _ => throw new InvalidOperationException("Unsupported cursor mode.")
+            };
+        });
         inputComponent.BindAction("ToggleVSync", () => { _renderingSystem.VSyncEnabled = !_renderingSystem.VSyncEnabled; });
         inputComponent.BindAction("ToggleTripleBuffering", () =>
         {

@@ -2,6 +2,7 @@
 using Sandbox.Animation;
 using Sandbox.Common;
 using Sandbox.CustomFont;
+using Sandbox.Gamepad;
 using Sandbox.Physics;
 
 namespace Sandbox;
@@ -20,6 +21,10 @@ public sealed class SandboxApp : Game
 
         // CustomFont
         componentsRegistry.RegisterSceneBehaviorFactory<CustomFontSandboxSceneBehaviorFactory>();
+
+        // Gamepad
+        componentsRegistry.RegisterSceneBehaviorFactory<GamepadSandboxSceneBehaviorFactory>();
+        componentsRegistry.RegisterComponentFactory<GamepadStateComponentFactory>();
 
         // Physics
         componentsRegistry.RegisterSceneBehaviorFactory<PhysicsSandboxSceneBehaviorFactory>();

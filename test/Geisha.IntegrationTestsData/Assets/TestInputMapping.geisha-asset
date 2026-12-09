@@ -7,11 +7,20 @@
       "Jump": [
         {
           "Key": "Space"
+        },
+        {
+          "GamepadIndex": "One",
+          "GamepadButton": "FaceBottom"
         }
       ],
       "Fire": [
         {
           "MouseButton": "Left"
+        },
+        {
+          "GamepadIndex": "One",
+          "GamepadAxis": "RightTrigger",
+          "Threshold": 0.5
         }
       ]
     },
@@ -24,6 +33,11 @@
         {
           "Key": "S",
           "Scale": -1
+        },
+        {
+          "GamepadIndex": "One",
+          "GamepadAxis": "LeftStickY",
+          "Scale": 1
         }
       ],
       "MoveRight": [
@@ -34,17 +48,32 @@
         {
           "Key": "A",
           "Scale": -1
+        },
+        {
+          "GamepadIndex": "One",
+          "GamepadAxis": "LeftStickX",
+          "Scale": 1
         }
       ],
       "LookUp": [
         {
           "MouseAxis": "Y",
           "Scale": 1
+        },
+        {
+          "GamepadIndex": "One",
+          "GamepadAxis": "RightStickY",
+          "Scale": 1
         }
       ],
       "LookRight": [
         {
           "MouseAxis": "X",
+          "Scale": 1
+        },
+        {
+          "GamepadIndex": "One",
+          "GamepadAxis": "RightStickX",
           "Scale": 1
         }
       ]

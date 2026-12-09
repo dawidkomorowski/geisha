@@ -33,6 +33,8 @@ public class Tests
             "Engine API Injected Into SceneBehavior", "Geisha.Engine.Core.TimeSystem");
         E2EAssert.MessagePublished(output, "CAEACD21-47B1-4A13-AC3B-60996483D771",
             "Engine API Injected Into SceneBehavior", "Geisha.Engine.Rendering.Systems.RenderingSystem");
+        E2EAssert.MessagePublished(output, "CDE2B910-DD4F-46D1-B356-41056272D873",
+            "Engine API Injected Into SceneBehavior", "Geisha.Engine.Input.InputSystem");
 
         // Engine API Injected Into Component
         E2EAssert.MessagePublished(output, "484E1AFA-EEFE-4E3A-9D8E-A304847C8C16",
@@ -57,6 +59,8 @@ public class Tests
             "Engine API Injected Into Component", "Geisha.Engine.Core.TimeSystem");
         E2EAssert.MessagePublished(output, "D469C835-DDEC-4920-9E78-0B8F5D2DB7C0",
             "Engine API Injected Into Component", "Geisha.Engine.Rendering.Systems.RenderingSystem");
+        E2EAssert.MessagePublished(output, "CABCFD98-8A74-410A-80A4-28EAF6FD54D1",
+            "Engine API Injected Into Component", "Geisha.Engine.Input.InputSystem");
 
         // Engine API Injected Into System
         E2EAssert.MessagePublished(output, "E7691D98-AF87-4268-9C39-43822A790377",
@@ -81,5 +85,7 @@ public class Tests
             "Engine API Injected Into System", "Geisha.Engine.Core.TimeSystem");
         E2EAssert.MessagePublished(output, "0A9DCF17-1510-456D-8551-78CCD61196EE",
             "Engine API Injected Into System", "Geisha.Engine.Rendering.Systems.RenderingSystem");
+        E2EAssert.MessagePublished(output, "E7A0A772-F835-42F4-9672-FF7009FF152C",
+            "Engine API Injected Into System", "Geisha.Engine.Input.InputSystem");
     }
 }

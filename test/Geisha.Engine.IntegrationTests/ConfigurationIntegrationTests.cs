@@ -41,6 +41,8 @@ public class ConfigurationIntegrationTests
         Assert.That(configuration.Core.StartUpScene, Is.Empty);
         Assert.That(configuration.Core.StartUpSceneBehavior, Is.Empty);
 
+        Assert.That(configuration.Input.UseDefaultDeadZones, Is.True);
+
         Assert.That(configuration.Physics.Substeps, Is.EqualTo(1));
         Assert.That(configuration.Physics.VelocityIterations, Is.EqualTo(4));
         Assert.That(configuration.Physics.PositionIterations, Is.EqualTo(4));
@@ -88,6 +90,8 @@ public class ConfigurationIntegrationTests
         Assert.That(configuration.Core.ShowGameLoopStatistics, Is.True);
         Assert.That(configuration.Core.StartUpScene, Is.EqualTo("Path to start up scene file"));
         Assert.That(configuration.Core.StartUpSceneBehavior, Is.EqualTo("Name of scene behavior for empty start up scene"));
+
+        Assert.That(configuration.Input.UseDefaultDeadZones, Is.False);
 
         Assert.That(configuration.Physics.Substeps, Is.EqualTo(12));
         Assert.That(configuration.Physics.VelocityIterations, Is.EqualTo(34));

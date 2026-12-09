@@ -59,6 +59,7 @@ Your job is to generate, review, and improve documentation for the public API of
 - Avoid repeating type names unnecessarily.
 - For complex APIs, explain the common use case first.
 - For engine concepts, preserve domain terminology consistently.
+- Review related overloads and type families together for parallel terminology and phrasing, while documenting real behavioral differences where they exist.
 
 ### C# / XML Documentation Guidance
 
@@ -82,6 +83,10 @@ Your job is to generate, review, and improve documentation for the public API of
 - When public APIs use performance-oriented signatures (for example, generic struct constraints with ref handler parameters), document those requirements and their intent when they are externally visible.
 
 ## Module-Specific Addenda
+
+### Input API Addendum
+
+  - When documenting logical input controls, explain their meaning and qualify examples of physical mappings; do not imply all devices map identically.
 
 ### Physics API Addendum
 

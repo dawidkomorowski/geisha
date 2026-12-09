@@ -1,15 +1,14 @@
 ﻿using Geisha.Engine.Core.Assets;
 
-namespace Geisha.Engine.Input.Assets
+namespace Geisha.Engine.Input.Assets;
+
+/// <summary>
+///     Defines <see cref="AssetType" /> values for input assets used by engine.
+/// </summary>
+public static class InputAssetTypes
 {
     /// <summary>
-    ///     Defines <see cref="AssetType" /> values for input assets used by engine.
+    ///     <see cref="AssetType"/> of input mapping asset.
     /// </summary>
-    public static class InputAssetTypes
-    {
-        /// <summary>
-        ///     <see cref="AssetType"/> of input mapping asset.
-        /// </summary>
-        public static AssetType InputMapping { get; } = new AssetType("Geisha.Engine.Input.InputMapping");
-    }
+    public static AssetType InputMapping { get; } = new("Geisha.Engine.Input.InputMapping");
 }

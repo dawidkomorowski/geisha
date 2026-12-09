@@ -6,6 +6,7 @@ using Geisha.Engine.Core.Coroutines;
 using Geisha.Engine.Core.Diagnostics;
 using Geisha.Engine.Core.SceneModel;
 using Geisha.Engine.Core.SceneModel.Serialization;
+using Geisha.Engine.Input;
 using Geisha.Engine.Physics.Systems;
 using Geisha.Engine.Rendering.Systems;
 
@@ -24,6 +25,7 @@ internal sealed class TestComponent : BehaviorComponent
     private readonly IPhysicsSystem _physicsSystem;
     private readonly ITimeSystem _timeSystem;
     private readonly IRenderingSystem _renderingSystem;
+    private readonly IInputSystem _inputSystem;
 
     public TestComponent
     (
@@ -38,7 +40,9 @@ internal sealed class TestComponent : BehaviorComponent
         ICoroutineSystem coroutineSystem,
         IPhysicsSystem physicsSystem,
         ITimeSystem timeSystem,
-        IRenderingSystem renderingSystem) : base(entity)
+        IRenderingSystem renderingSystem,
+        IInputSystem inputSystem
+    ) : base(entity)
     {
         _audioBackend = audioBackend;
         _engineManager = engineManager;
@@ -51,6 +55,7 @@ internal sealed class TestComponent : BehaviorComponent
         _physicsSystem = physicsSystem;
         _timeSystem = timeSystem;
         _renderingSystem = renderingSystem;
+        _inputSystem = inputSystem;
     }
 
     public override void OnStart()
@@ -77,6 +82,8 @@ internal sealed class TestComponent : BehaviorComponent
             "Engine API Injected Into Component", _timeSystem.GetType().ToString());
         E2ETestApi.PublishMessage("D469C835-DDEC-4920-9E78-0B8F5D2DB7C0",
             "Engine API Injected Into Component", _renderingSystem.GetType().ToString());
+        E2ETestApi.PublishMessage("CABCFD98-8A74-410A-80A4-28EAF6FD54D1",
+            "Engine API Injected Into Component", _inputSystem.GetType().ToString());
     }
 }
 
@@ -93,6 +100,7 @@ internal sealed class TestComponentFactory : ComponentFactory<TestComponent>
     private readonly IPhysicsSystem _physicsSystem;
     private readonly ITimeSystem _timeSystem;
     private readonly IRenderingSystem _renderingSystem;
+    private readonly IInputSystem _inputSystem;
 
     public TestComponentFactory
     (
@@ -106,7 +114,9 @@ internal sealed class TestComponentFactory : ComponentFactory<TestComponent>
         ICoroutineSystem coroutineSystem,
         IPhysicsSystem physicsSystem,
         ITimeSystem timeSystem,
-        IRenderingSystem renderingSystem)
+        IRenderingSystem renderingSystem,
+        IInputSystem inputSystem
+    )
     {
         _audioBackend = audioBackend;
         _engineManager = engineManager;
@@ -119,6 +129,7 @@ internal sealed class TestComponentFactory : ComponentFactory<TestComponent>
         _physicsSystem = physicsSystem;
         _timeSystem = timeSystem;
         _renderingSystem = renderingSystem;
+        _inputSystem = inputSystem;
     }
 
     protected override TestComponent CreateComponent(Entity entity) =>
@@ -134,6 +145,7 @@ internal sealed class TestComponentFactory : ComponentFactory<TestComponent>
             _coroutineSystem,
             _physicsSystem,
             _timeSystem,
-            _renderingSystem
+            _renderingSystem,
+            _inputSystem
         );
 }

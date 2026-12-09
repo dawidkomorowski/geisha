@@ -3,7 +3,6 @@ using System.Collections.Immutable;
 using Geisha.Engine.Core.Assets;
 using Geisha.Engine.Core.FileSystem;
 using Geisha.Engine.Input.Assets.Serialization;
-using Geisha.Engine.Input.Mapping;
 
 namespace Geisha.Engine.Input.Assets;
 
@@ -40,7 +39,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
             {
                 switch (serializableHardwareAction)
                 {
-                    case { Key: not null, MouseButton: null }:
+                    case { Key: not null, MouseButton: null, GamepadIndex: null, GamepadButton: null, GamepadAxis: null }:
                     {
                         hardwareActions.Add(new HardwareAction
                         {
@@ -48,7 +47,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
-                    case { Key: null, MouseButton: not null }:
+                    case { Key: null, MouseButton: not null, GamepadIndex: null, GamepadButton: null, GamepadAxis: null }:
                     {
                         hardwareActions.Add(new HardwareAction
                         {
@@ -56,8 +55,31 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
+                    case { Key: null, MouseButton: null, GamepadIndex: not null, GamepadButton: not null, GamepadAxis: null }:
+                    {
+                        hardwareActions.Add(new HardwareAction
+                        {
+                            InputSource = InputSource.Create(
+                                serializableHardwareAction.GamepadIndex.Value,
+                                serializableHardwareAction.GamepadButton.Value
+                            )
+                        });
+                        break;
+                    }
+                    case { Key: null, MouseButton: null, GamepadIndex: not null, GamepadButton: null, GamepadAxis: not null }:
+                    {
+                        hardwareActions.Add(new HardwareAction
+                        {
+                            InputSource = InputSource.Create(
+                                serializableHardwareAction.GamepadIndex.Value,
+                                serializableHardwareAction.GamepadAxis.Value
+                            ),
+                            Threshold = serializableHardwareAction.Threshold ?? 0d
+                        });
+                        break;
+                    }
                     default:
-                        throw new InvalidOperationException("Hardware action must specify exactly one input device key or button.");
+                        throw new InvalidOperationException("Hardware action must specify exactly one input device key, button or axis.");
                 }
             }
 
@@ -78,7 +100,7 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
             {
                 switch (serializableHardwareAxis)
                 {
-                    case { Key: not null, MouseAxis: null }:
+                    case { Key: not null, MouseAxis: null, GamepadIndex: null, GamepadAxis: null }:
                     {
                         hardwareAxes.Add(new HardwareAxis
                         {
@@ -87,11 +109,24 @@ internal sealed class InputMappingAssetLoader : IAssetLoader
                         });
                         break;
                     }
-                    case { Key: null, MouseAxis: not null }:
+                    case { Key: null, MouseAxis: not null, GamepadIndex: null, GamepadAxis: null }:
                     {
                         hardwareAxes.Add(new HardwareAxis
                         {
                             InputSource = InputSource.Create(serializableHardwareAxis.MouseAxis.Value),
+                            Scale = serializableHardwareAxis.Scale
+                        });
+                        break;
+                    }
+                    case { Key: null, MouseAxis: null, GamepadIndex: not null, GamepadAxis: not null }:
+                    {
+                        hardwareAxes.Add(new HardwareAxis
+                        {
+                            InputSource = InputSource.Create
+                            (
+                                serializableHardwareAxis.GamepadIndex.Value,
+                                serializableHardwareAxis.GamepadAxis.Value
+                            ),
                             Scale = serializableHardwareAxis.Scale
                         });
                         break;

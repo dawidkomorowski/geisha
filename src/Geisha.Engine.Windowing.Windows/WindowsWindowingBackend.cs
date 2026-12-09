@@ -15,6 +15,8 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
     private readonly RenderForm _renderForm;
     private DisplayMode _displayMode = DisplayMode.Windowed;
     private bool _cursorVisible = true;
+    private CursorLockMode _cursorLockMode = CursorLockMode.None;
+    private bool _cursorLockedHandledExternally;
     private WindowState _windowState;
 
     /// <summary>
@@ -27,6 +29,11 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
         _renderForm = new RenderForm();
         _renderForm.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
+        _renderForm.ClientSizeChanged += RenderForm_ClientSizeChanged;
+        _renderForm.LocationChanged += RenderForm_LocationChanged;
+        _renderForm.GotFocus += RenderForm_GotFocus;
+        _renderForm.LostFocus += RenderForm_LostFocus;
+
         SaveWindowState();
     }
 
@@ -34,6 +41,18 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
     ///     Gets the WinForms window managed by this backend.
     /// </summary>
     public Form Window => _renderForm;
+
+    /// <summary>
+    ///     Gets or sets a callback that can handle locked-cursor positioning.
+    /// </summary>
+    /// <remarks>
+    ///     The callback is invoked when <see cref="CursorLockMode" /> changes. Its argument is <see langword="true" />
+    ///     when the new mode is <see cref="CursorLockMode.Locked" />, and <see langword="false" /> otherwise. Return
+    ///     <see langword="true" /> when the callback handles cursor positioning in locked mode; the backend then skips
+    ///     its own cursor-centering behavior. This allows input handling to calculate mouse movement deltas while the
+    ///     cursor is locked.
+    /// </remarks>
+    public Func<bool, bool>? CursorLockedCallback;
 
     /// <inheritdoc />
     public string WindowTitle
@@ -126,10 +145,39 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
     }
 
     /// <inheritdoc />
+    /// <remarks>
+    ///     In <see cref="CursorLockMode.Locked" /> mode, while the window is focused, the backend moves the cursor to
+    ///     the center of the window on each update-loop iteration unless <see cref="CursorLockedCallback" /> handles
+    ///     locked-cursor positioning. In <see cref="CursorLockMode.Confined" /> mode, the cursor is confined to the
+    ///     window's client area while the window is focused. The confinement is released when the window loses focus
+    ///     or the mode changes.
+    /// </remarks>
+    public CursorLockMode CursorLockMode
+    {
+        get => _cursorLockMode;
+        set
+        {
+            if (_cursorLockMode == value)
+            {
+                return;
+            }
+
+            _cursorLockMode = value;
+
+            var cursorLocked = _cursorLockMode is CursorLockMode.Locked;
+            _cursorLockedHandledExternally = CursorLockedCallback?.Invoke(cursorLocked) ?? false;
+
+            HandleCursorConfinedMode();
+        }
+    }
+
+    /// <inheritdoc />
     public void RunUpdateLoop(Func<bool> updateCallback)
     {
         RenderLoop.Run(_renderForm, () =>
         {
+            HandleCursorLockedMode();
+
             var shouldContinue = updateCallback();
             if (!shouldContinue) _renderForm.Close();
         });
@@ -140,6 +188,13 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
     /// </summary>
     public void Dispose()
     {
+        ReleaseCursorClip();
+
+        _renderForm.ClientSizeChanged -= RenderForm_ClientSizeChanged;
+        _renderForm.LocationChanged -= RenderForm_LocationChanged;
+        _renderForm.GotFocus -= RenderForm_GotFocus;
+        _renderForm.LostFocus -= RenderForm_LostFocus;
+
         _renderForm.Dispose();
     }
 
@@ -168,5 +223,60 @@ public sealed class WindowsWindowingBackend : IWindowingBackend, IDisposable
         public FormWindowState State { get; init; }
         public System.Drawing.Size ClientSize { get; init; }
         public Point Location { get; init; }
+    }
+
+    private void HandleCursorLockedMode()
+    {
+        if (!_renderForm.Focused) return;
+
+        if (CursorLockMode is CursorLockMode.Locked && !_cursorLockedHandledExternally)
+        {
+            var clientSize = _renderForm.ClientSize;
+            var windowCenter = new Point(clientSize.Width / 2, clientSize.Height / 2);
+            var screeMouseTarget = _renderForm.PointToScreen(windowCenter);
+            Cursor.Position = screeMouseTarget;
+        }
+    }
+
+    private void HandleCursorConfinedMode()
+    {
+        if (_cursorLockMode is CursorLockMode.Confined && _renderForm.Focused)
+        {
+            ClipCursorToWindow(_renderForm);
+        }
+        else
+        {
+            ReleaseCursorClip();
+        }
+    }
+
+    private void RenderForm_ClientSizeChanged(object? sender, EventArgs e)
+    {
+        HandleCursorConfinedMode();
+    }
+
+    private void RenderForm_LocationChanged(object? sender, EventArgs e)
+    {
+        HandleCursorConfinedMode();
+    }
+
+    private void RenderForm_GotFocus(object? sender, EventArgs e)
+    {
+        HandleCursorConfinedMode();
+    }
+
+    private void RenderForm_LostFocus(object? sender, EventArgs e)
+    {
+        HandleCursorConfinedMode();
+    }
+
+    private static void ClipCursorToWindow(Form window)
+    {
+        Cursor.Clip = window.RectangleToScreen(window.ClientRectangle);
+    }
+
+    private static void ReleaseCursorClip()
+    {
+        Cursor.Clip = Rectangle.Empty;
     }
 }
