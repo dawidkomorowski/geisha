@@ -50,6 +50,7 @@ internal sealed class GameLoop : IGameLoop
         if (sceneManagerEvents.NewSceneLoaded)
         {
             _timeToSimulate = TimeSpan.Zero;
+            timeStep = new TimeStep(TimeSpan.Zero, timeStep.TimeScale);
         }
 
         var fixedUpdatesPerFrame = 0;
