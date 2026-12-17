@@ -417,6 +417,44 @@ public class GameLoopTests
         _behaviorStep.Received(expectedFixedTimeSteps).ProcessBehaviorFixedUpdate();
     }
 
+    [Test]
+    public void Update_ShouldUseZeroTimeStep_WhenNewSceneLoadedThisFrame()
+    {
+        // Arrange 1
+        var timeStep = new TimeStep(TimeSpan.FromSeconds(0.15), 0.5);
+        _timeSystem.Configure().NextTimeStep().Returns(timeStep);
+        _timeSystem.Configure().FixedDeltaTime.Returns(TimeSpan.FromSeconds(0.1));
+
+        var scene = TestSceneFactory.Create();
+        _sceneManager.CurrentScene.Returns(scene);
+
+        _sceneManager.OnNextFrame().Returns(new SceneManagerEvents
+        {
+            NewSceneLoaded = true
+        });
+
+        var gameLoop = GetGameLoop();
+
+        // Act 1
+        gameLoop.Update(); // First time step should be zero.
+
+        // Arrange 2
+        _sceneManager.OnNextFrame().Returns(new SceneManagerEvents
+        {
+            NewSceneLoaded = false
+        });
+
+        // Act 2
+        gameLoop.Update(); // Second time step should be non-zero.
+
+        // Assert
+        Received.InOrder(() =>
+        {
+            _behaviorStep.Received().ProcessBehaviorUpdate(new TimeStep(TimeSpan.Zero, 0.5));
+            _behaviorStep.Received().ProcessBehaviorUpdate(timeStep);
+        });
+    }
+
     #region Entities removal
 
     [Test]
